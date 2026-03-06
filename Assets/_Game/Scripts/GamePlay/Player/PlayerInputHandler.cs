@@ -14,7 +14,7 @@ namespace Game.Input
         public Vector2 Move;
         public Vector2 Look;
         public bool Jump;
-
+        
         [Header("Look Sensitivity")]
         public float LookSensitivity = 0.22f;
 
@@ -30,7 +30,8 @@ namespace Game.Input
         private bool IsMobileBuild;
         private LeanFinger _lookFinger;
         private bool _canSwipeLook;
-
+        
+        public Vector2 SwipeLook => _swipeLook;
 #if ENABLE_INPUT_SYSTEM
         private PlayerInputActions _actions;
 #endif

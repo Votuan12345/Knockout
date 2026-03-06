@@ -29,5 +29,6 @@ public class NpcMoveState : NpcBaseState
     {
         animator.SetBool(IsMove, false);
         agent.ResetPath();
+        agent.velocity = Vector3.zero;
     }
 }

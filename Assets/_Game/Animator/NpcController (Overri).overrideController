@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: NpcController (Overri)
+  m_Controller: {fileID: 9100000, guid: ace29836f951bf34ea0e8863bf0c2e1c, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: aa0fddcc0b2e9d34b85de5de2ac8eafb, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 257515258ec263e48a89d47e73cb2ab1, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0d78441b136ec3b4c985ff18860d45da, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0d78441b136ec3b4c985ff18860d45da, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 9a124071a47a7684d85cc63d796f56c3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9a124071a47a7684d85cc63d796f56c3, type: 2}

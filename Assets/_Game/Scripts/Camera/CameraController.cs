@@ -5,12 +5,13 @@ namespace Game.Camera
 {
     public class CameraController : MonoBehaviour
     {
-        [Header("References")]
-        [SerializeField] private Transform cinemachineTarget;
+        [Header("References")] [SerializeField]
+        private Transform playerCharacter;
+
+        [SerializeField] private Transform playerPenguin;
         [SerializeField] private PlayerInputHandler input;
 
-        [Header("Camera Settings")]
-        public float TopClamp = 70f;
+        [Header("Camera Settings")] public float TopClamp = 70f;
         public float BottomClamp = -10f;
         public float CameraAngleOverride = 0f;
         public bool LockCameraPosition;
@@ -21,8 +22,11 @@ namespace Game.Camera
 
         private const float _threshold = 0.01f;
 
+        private Transform cinemachineTarget;
+
         private void Start()
         {
+            cinemachineTarget = playerCharacter;
             _yaw = cinemachineTarget.rotation.eulerAngles.y;
         }
 
@@ -57,6 +61,16 @@ namespace Game.Camera
             if (angle < -360f) angle += 360f;
             if (angle > 360f) angle -= 360f;
             return Mathf.Clamp(angle, min, max);
+        }
+
+        public void SwitchCamera(bool character)
+        {
+            if (character == null) return;
+
+            if (character) cinemachineTarget = playerCharacter;
+            else cinemachineTarget = playerPenguin;
+
+            cinemachineTarget.localRotation = Quaternion.identity;
         }
 
         public float CurrentYaw => _yaw;

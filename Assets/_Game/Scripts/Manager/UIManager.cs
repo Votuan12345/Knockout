@@ -8,6 +8,8 @@ public class UIManager : Singleton<UIManager>
 {
     [SerializeField] private InGameUI inGameUI;
 
+    public InGameUI InGameUI => inGameUI;
+    
     private void Start()
     {
    

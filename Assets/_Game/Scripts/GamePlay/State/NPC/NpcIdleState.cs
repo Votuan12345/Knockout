@@ -5,9 +5,9 @@ public class NpcIdleState : NpcBaseState
 {
     private float _idleTimer;
     private float _idleDuration;
-    private float _minIdleTime = 2f;
-    private float _maxIdleTime = 4f;
-    private float _wanderRadius = 4.5f;
+    private float _minIdleTime = 1f;
+    private float _maxIdleTime = 2.5f;
+    private float _wanderRadius = 9f;
 
     public NpcIdleState(NpcStateMachine sm) : base(sm) { }
 

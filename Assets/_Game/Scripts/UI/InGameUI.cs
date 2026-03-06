@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using Game.Input;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,9 +11,51 @@ public class InGameUI : PopupUI
 {
     [SerializeField] private PlayerInputHandler inputHandler;
     [SerializeField] private Button jumpButton;
+    [SerializeField] private TextMeshProUGUI countDownText;
+    [SerializeField] private List<GameObject> characterPhaseListObjects = new List<GameObject>();
+
+    private WorldCounter worldCounter;
+    private bool isCountingDown;
+
+    private void Awake()
+    {
+        worldCounter = new WorldCounter(countDownText);
+    }
 
     private void Start()
     {
         jumpButton.onClick.AddListener(inputHandler.OnJumpButtonClick);
+    }
+
+    public void ShowCharacterPhaseUI(bool isShow)
+    {
+        foreach (GameObject obj in characterPhaseListObjects)
+        {
+            if (obj != null)
+            {
+                if (obj.activeSelf != isShow) obj.SetActive(isShow);
+            }
+        }
+    }
+
+    public async UniTask StartCountDown(MatchState matchState, float startTime, float endTime, Action callback = null)
+    {
+        if (isCountingDown) return;
+        isCountingDown = true;
+
+        countDownText.gameObject.SetActive(true);
+        countDownText.SetText(string.Empty);
+
+        await worldCounter.Start(startTime, endTime, CounterMode.CountDown, CounterUnit.TimeSeconds, onCompleted: callback);
+
+        countDownText.gameObject.SetActive(false);
+        countDownText.SetText(string.Empty);
+        isCountingDown = false;
+    }
+
+    public void StopCountDown()
+    {
+        worldCounter.Stop();
+        isCountingDown = false;
     }
 }

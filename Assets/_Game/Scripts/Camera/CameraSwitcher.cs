@@ -1,5 +1,6 @@
 
 using System;
+using UnityEngine.Serialization;
 
 namespace Game.Camera
 {
@@ -10,7 +11,8 @@ namespace Game.Camera
     {
         [Header("Virtual Cameras")]
         [SerializeField] private CinemachineVirtualCamera cameraFollow;
-        [SerializeField] private CinemachineVirtualCamera cameraShop;
+        [SerializeField] private CinemachineVirtualCamera cameraPenguin;
+        [SerializeField] private CameraController cameraController;
         
         [Header("Priority Settings")]
         [SerializeField] private int activePriority = 10;
@@ -27,36 +29,40 @@ namespace Game.Camera
 
         private void Start()
         {
-            SwitchToCameraFollow();
+            SwitchToCameraCharacter();
         }
 
-        public void SwitchToCameraFollow()
+        public void SwitchToCameraCharacter()
         {
-            if (cameraFollow != null && cameraShop != null)
+            if (cameraFollow != null && cameraPenguin != null)
             {
                 cameraFollow.Priority = activePriority;
-                cameraShop.Priority = inactivePriority;
+                cameraPenguin.Priority = inactivePriority;
+                
+                cameraController.SwitchCamera(true);
             }
         }
 
-        public void SwitchToCameraShop()
+        public void SwitchToCameraPenguin()
         {
-            if (cameraFollow != null && cameraShop != null)
+            if (cameraFollow != null && cameraPenguin != null)
             {
                 cameraFollow.Priority = inactivePriority;
-                cameraShop.Priority = activePriority;
+                cameraPenguin.Priority = activePriority;
+                
+                cameraController.SwitchCamera(false);
             }
         }
 
         public void ToggleCamera()
         {
-            if (cameraFollow.Priority > cameraShop.Priority)
+            if (cameraFollow.Priority > cameraPenguin.Priority)
             {
-                SwitchToCameraShop();
+                SwitchToCameraPenguin();
             }
             else
             {
-                SwitchToCameraFollow();
+                SwitchToCameraCharacter();
             }
         }
 
@@ -65,10 +71,10 @@ namespace Game.Camera
             switch (cameraType)
             {
                 case CameraType.Follow:
-                    SwitchToCameraFollow();
+                    SwitchToCameraCharacter();
                     break;
                 case CameraType.Shop:
-                    SwitchToCameraShop();
+                    SwitchToCameraPenguin();
                     break;
             }
         }

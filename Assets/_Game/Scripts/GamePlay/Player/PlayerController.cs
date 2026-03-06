@@ -28,12 +28,11 @@ namespace Game.Player
         
         [Header("Movement")]
         public float baseSpeed = 6f;
-        public float sprintSpeed = 20f;
         public float rotationSmoothTime = 0.12f;
         public float speedChangeRate = 10f;
 
         [Header("Jump & Gravity")]
-        public float JumpHeight = 2.5f;
+        public float JumpHeight = 1.8f;
         public float Gravity = -13f;
         public float JumpTimeout = 0.1f;
         public float FallTimeout = 0.15f;
