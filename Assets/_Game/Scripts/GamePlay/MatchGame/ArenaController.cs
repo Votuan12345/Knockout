@@ -1,20 +1,8 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using UnityEngine;
 using System.Threading;
-using UnityEngine;
+using Cysharp.Threading.Tasks;
 
-public class ArenaController : MonoBehaviour
+public abstract class ArenaController : MonoBehaviour
 {
-    public async UniTask ShrinkArena(CancellationToken token)
-    {
-        Debug.Log("Arena shrinking");
-
-        await UniTask.Delay(3000, cancellationToken: token);
-    }
-
-    public async UniTask DestroyPlatforms(CancellationToken token)
-    {
-        Debug.Log("Final collapse");
-
-        await UniTask.Delay(2000, cancellationToken: token);
-    }
+    public abstract UniTask OnTurnEnd(int turn, CancellationToken token);
 }

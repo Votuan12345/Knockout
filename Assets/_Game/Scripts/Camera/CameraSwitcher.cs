@@ -1,5 +1,6 @@
 
 using System;
+using Sirenix.OdinInspector;
 using UnityEngine.Serialization;
 
 namespace Game.Camera
@@ -27,11 +28,7 @@ namespace Game.Camera
             _oldDampingCameraFollow = _3RdPersonFollow.Damping;
         }
 
-        private void Start()
-        {
-            SwitchToCameraCharacter();
-        }
-
+        [Button("SwitchToCameraCharacter")]
         public void SwitchToCameraCharacter()
         {
             if (cameraFollow != null && cameraPenguin != null)
@@ -43,6 +40,7 @@ namespace Game.Camera
             }
         }
 
+        [Button("SwitchToCameraPenguin")]
         public void SwitchToCameraPenguin()
         {
             if (cameraFollow != null && cameraPenguin != null)

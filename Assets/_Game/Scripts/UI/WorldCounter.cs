@@ -17,7 +17,9 @@ public sealed class WorldCounter : IDisposable
     private float targetValue;
 
     private CounterMode mode;
-    private CounterUnit unit;
+
+    private string prefix;
+    private string suffix;
 
     private Action<float> onTick;
     private Action onCompleted;
@@ -41,7 +43,8 @@ public sealed class WorldCounter : IDisposable
         float startValue,
         float targetValue,
         CounterMode mode,
-        CounterUnit unit,
+        string prefix = "",
+        string suffix = "",
         Action<float> onTick = null,
         Action onCompleted = null
     )
@@ -51,7 +54,8 @@ public sealed class WorldCounter : IDisposable
         this.currentValue = startValue;
         this.targetValue = targetValue;
         this.mode = mode;
-        this.unit = unit;
+        this.prefix = prefix ?? "";
+        this.suffix = suffix ?? "";
         this.onTick = onTick;
         this.onCompleted = onCompleted;
 
@@ -118,69 +122,22 @@ public sealed class WorldCounter : IDisposable
     // =================================================
     // Text
     // =================================================
-
     private int lastIntValue = int.MinValue;
 
     private void UpdateText()
     {
-        if (text == null)
-            return;
+        if (text == null) return;
 
-        int displayValue = unit == CounterUnit.Money
-            ? Mathf.FloorToInt(currentValue)
-            : Mathf.CeilToInt(currentValue);
+        int displayValue = Mathf.CeilToInt(currentValue);
 
-        if (displayValue == lastIntValue)
-            return;
-
+        if (displayValue == lastIntValue) return;
         lastIntValue = displayValue;
-
-        switch (unit)
-        {
-            case CounterUnit.TimeSeconds:
-                using (var sb = ZString.CreateStringBuilder())
-                {
-                    sb.Append(displayValue);
-                    sb.Append("s");
-                    text.SetText(sb);
-                }
-                break;
-
-            case CounterUnit.TimeMMSS:
-                UpdateMMSS(displayValue);
-                break;
-
-            case CounterUnit.Money:
-                using (var sb = MoneyFormatter.Format(displayValue, "$"))
-                {
-                    text.SetText(sb);
-                }
-                break;
-        }
-    }
-
-    private int lastMinute = -1;
-    private int lastSecond = -1;
-
-    private void UpdateMMSS(int totalSeconds)
-    {
-        int minutes = totalSeconds / 60;
-        int seconds = totalSeconds % 60;
-
-        if (minutes == lastMinute && seconds == lastSecond)
-            return;
-
-        lastMinute = minutes;
-        lastSecond = seconds;
 
         using (var sb = ZString.CreateStringBuilder())
         {
-            if (minutes < 10) sb.Append('0');
-            sb.Append(minutes);
-            sb.Append(':');
-            if (seconds < 10) sb.Append('0');
-            sb.Append(seconds);
-
+            sb.Append(prefix);
+            sb.Append(displayValue);
+            sb.Append(suffix);
             text.SetText(sb);
         }
     }
@@ -204,13 +161,6 @@ public sealed class WorldCounter : IDisposable
     {
         Stop();
     }
-}
-
-public enum CounterUnit
-{
-    TimeSeconds,   // s
-    TimeMMSS, // mm:ss
-    Money          // $
 }
 
 public enum CounterMode

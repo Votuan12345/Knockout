@@ -10,6 +10,7 @@ public class CharacterPhase : MonoBehaviour
 
         //await Countdown(12, token);
         await UIManager.Instance.InGameUI.StartCountDown(MatchState.CharacterCountdown, 12f, 0f);
+        UIManager.Instance.InGameUI.ShowCharacterPhaseUI(false);
     }
 
     public async UniTask ReturnToCharacter(CancellationToken token)

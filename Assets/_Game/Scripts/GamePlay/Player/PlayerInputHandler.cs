@@ -173,5 +173,10 @@ namespace Game.Input
 
             Look = Vector2.zero;
         }
+
+        public void ChangeLookSensitivity(float sensitivity)
+        {
+            LookSensitivity = sensitivity;
+        }
     }
 }

@@ -1,13 +1,13 @@
-﻿using Game.Input;
+﻿using System;
+using Game.Input;
 using UnityEngine;
 
 namespace Game.Camera
 {
     public class CameraController : MonoBehaviour
     {
-        [Header("References")] [SerializeField]
-        private Transform playerCharacter;
-
+        [Header("References")] 
+        [SerializeField] private Transform playerCharacter;
         [SerializeField] private Transform playerPenguin;
         [SerializeField] private PlayerInputHandler input;
 
@@ -16,17 +16,22 @@ namespace Game.Camera
         public float CameraAngleOverride = 0f;
         public bool LockCameraPosition;
         public bool InvertY = false;
-
+        public float sensitivityCharacter = 0.22f;
+        public float sensitivityPenguin = 0.15f;
+        
         private float _yaw;
         private float _pitch;
 
         private const float _threshold = 0.01f;
 
         private Transform cinemachineTarget;
-
+        
+        public bool PenguinRotation { get; set; }
+        
         private void Start()
         {
             cinemachineTarget = playerCharacter;
+
             _yaw = cinemachineTarget.rotation.eulerAngles.y;
         }
 
@@ -48,12 +53,27 @@ namespace Game.Camera
 
             _yaw = ClampAngle(_yaw, float.MinValue, float.MaxValue);
             _pitch = ClampAngle(_pitch, BottomClamp, TopClamp);
-
-            cinemachineTarget.rotation = Quaternion.Euler(
-                _pitch + CameraAngleOverride,
-                _yaw,
-                0f
-            );
+            
+            if (cinemachineTarget == playerPenguin && PenguinRotation)
+            {
+                cinemachineTarget.rotation = Quaternion.Euler(
+                    _pitch + CameraAngleOverride,
+                    playerPenguin.parent.eulerAngles.y,
+                    0f
+                );
+                
+                Vector3 rot = playerPenguin.parent.eulerAngles;
+                rot.y = _yaw;
+                playerPenguin.parent.eulerAngles = rot;
+            }
+            else
+            {
+                cinemachineTarget.rotation = Quaternion.Euler(
+                    _pitch + CameraAngleOverride,
+                    _yaw,
+                    0f
+                );
+            }
         }
 
         private static float ClampAngle(float angle, float min, float max)
@@ -65,12 +85,21 @@ namespace Game.Camera
 
         public void SwitchCamera(bool character)
         {
-            if (character == null) return;
-
-            if (character) cinemachineTarget = playerCharacter;
-            else cinemachineTarget = playerPenguin;
+            if (character)
+            {
+                cinemachineTarget = playerCharacter;
+                input.ChangeLookSensitivity(sensitivityCharacter);
+            }
+            else
+            {
+                PenguinRotation = true;
+                cinemachineTarget = playerPenguin;
+                input.ChangeLookSensitivity(sensitivityPenguin);
+            }
 
             cinemachineTarget.localRotation = Quaternion.identity;
+            _yaw = cinemachineTarget.rotation.eulerAngles.y;;
+            _pitch = 0f;
         }
 
         public float CurrentYaw => _yaw;

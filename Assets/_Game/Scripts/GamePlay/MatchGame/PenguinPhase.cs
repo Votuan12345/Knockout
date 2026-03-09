@@ -1,54 +1,110 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using System.Threading;
+using Game.Penguin;
+using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class PenguinPhase : MonoBehaviour
 {
-    [SerializeField] private GameObject penguinCamera;
-    [SerializeField] private GameObject[] penguins;
+    [SerializeField] private List<PenguinNpcController> penguinNpcs = new List<PenguinNpcController>();
+    [SerializeField] private PenguinPlayerController penguinPlayerController;
 
+    [Button("Find Npcs")]
+    private void FindNpcs()
+    {
+        penguinNpcs.Clear();
+        penguinNpcs.AddRange(FindObjectsOfType<PenguinNpcController>());
+    }
+    
     public void EnablePenguins()
     {
         GameManager.Instance.CameraSwitcher.SwitchToCameraPenguin();
 
-        foreach (var p in penguins)
-            p.SetActive(true);
+        foreach (var p in penguinNpcs)
+            p.gameObject.SetActive(true);
+        
+        penguinPlayerController.gameObject.SetActive(true);
     }
 
     public async UniTask DisablePenguins()
     {
-        foreach (var p in penguins)
-            p.SetActive(false);
+        foreach (var p in penguinNpcs)
+        {
+            p.gameObject.SetActive(false);
+            p.ResetGame();
+        }
 
+        penguinPlayerController.gameObject.SetActive(false);
+        penguinPlayerController.ResetGame();
+        
         await UniTask.Yield();
     }
 
     public async UniTask RunTurn(CancellationToken token)
     {
+        GameManager.Instance.CameraController.PenguinRotation = true;
+        
         await PlanningPhase(token);
+        
+        UIManager.Instance.InGameUI.ShowPlanUI(false);
+        GameManager.Instance.CameraController.PenguinRotation = false;
+        
         await ExecutePhase(token);
     }
 
     private async UniTask PlanningPhase(CancellationToken token)
     {
-        Debug.Log("Planning phase");
-        
+        GameLogger.Log("Planning phase");
+        penguinPlayerController.ShowArrow(true);
+        foreach (var p in penguinNpcs)
+        {
+            if(!p.IsAlive) continue;
+            p.RandomDirAndForce();
+            p.ShowArrow(false);
+        }
         //await Countdown(5, token);
         await UIManager.Instance.InGameUI.StartCountDown(MatchState.TurnPlanning, 5f, 0f);
     }
 
     private async UniTask ExecutePhase(CancellationToken token)
     {
-        Debug.Log("Execute phase");
+        GameLogger.Log("Execute phase");
 
+        foreach (var p in penguinNpcs)
+        {
+            if(!p.IsAlive) continue;
+            p.ShowArrow(true); 
+            p.ConfirmAndRotate();
+        }
+        
+        await UniTask.Delay(2000, cancellationToken: token);
+
+        foreach (var p in penguinNpcs)
+        {
+            p.ExecuteAction();
+            p.ShowArrow(false);
+        }   
+        
+        penguinPlayerController.ShowArrow(false);
+        penguinPlayerController.ExecuteAction();
+        
         await UniTask.Delay(5000, cancellationToken: token);
+        
+        foreach (var p in penguinNpcs)
+        {
+            p.StopVelocity();
+        }   
+        
+        penguinPlayerController.StopVelocity();
     }
 
     private async UniTask Countdown(int seconds, CancellationToken token)
     {
         for (int i = seconds; i > 0; i--)
         {
-            Debug.Log($"Turn countdown {i}");
+            GameLogger.Log($"Turn countdown {i}");
             await UniTask.Delay(1000, cancellationToken: token);
         }
     }

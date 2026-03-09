@@ -4,13 +4,14 @@ namespace Game.Penguin
 {
     public class PenguinCollision : MonoBehaviour
     {
-        [SerializeField] private float pushForce = 5f;
+        [SerializeField] private float forceMultiplier = 1.3f;
+        [SerializeField] private float minImpact = 0.5f;
 
-        private Rigidbody _rb;
+        private PenguinController _self;
 
         private void Awake()
         {
-            _rb = GetComponent<Rigidbody>();
+            _self = GetComponent<PenguinController>();
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -18,11 +19,18 @@ namespace Game.Penguin
             if (!collision.gameObject.TryGetComponent<PenguinController>(out var other))
                 return;
 
-            var dir = (other.transform.position - transform.position).normalized;
-
-            var otherRb = other.Rigidbody;
-
-            otherRb.AddForce(dir * pushForce, ForceMode.Impulse);
+            float impact = collision.relativeVelocity.magnitude;
+            if (impact < minImpact)
+                return;
+            
+            if (_self.GetInstanceID() > other.GetInstanceID())
+                return;
+            
+            Vector3 direction = collision.GetContact(0).normal;
+            float force = impact * forceMultiplier;
+            
+            _self.Rigidbody.AddForce(-direction * force, ForceMode.Impulse);
+            other.Rigidbody.AddForce(direction * force, ForceMode.Impulse);
         }
     }
 }

@@ -1,18 +1,23 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using System.Threading;
+using Game.Penguin;
+using Game.Player;
 using UnityEngine;
 
 public class MatchGameController : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private CharacterPhase characterPhase;
+    [Header("References")] [SerializeField]
+    private CharacterPhase characterPhase;
+
     [SerializeField] private PenguinPhase penguinPhase;
     [SerializeField] private ArenaController arena;
     [SerializeField] private MatchResultChecker resultChecker;
-
+    [SerializeField] private GameObject player;
+    
     private CancellationTokenSource _cts;
     private MatchState currentState;
-    
+
     private int _turn = 0;
 
     private void Start()
@@ -23,8 +28,12 @@ public class MatchGameController : MonoBehaviour
 
     private async UniTaskVoid RunMatchLoop(CancellationToken token)
     {
+        player.SetActive(true);
+        await penguinPhase.DisablePenguins();
+        
         await characterPhase.Run(token);
-
+        
+        player.SetActive(false);
         penguinPhase.EnablePenguins();
 
         _turn = 0;
@@ -43,22 +52,14 @@ public class MatchGameController : MonoBehaviour
                 break;
             }
 
-            if (_turn % 3 == 0)
-            {
-                await arena.ShrinkArena(token);
-            }
-
-            if (_turn >= 11)
-            {
-                await arena.DestroyPlatforms(token);
-            }
+            await arena.OnTurnEnd(_turn, token);
         }
     }
 
     private async UniTask HandleGameOver(MatchResult result, CancellationToken token)
     {
         //await penguinPhase.DisablePenguins();
-
+        GameLogger.Log(result.ToString());
         //await characterPhase.ReturnToCharacter(token);
     }
 }

@@ -13,7 +13,8 @@ public class InGameUI : PopupUI
     [SerializeField] private Button jumpButton;
     [SerializeField] private TextMeshProUGUI countDownText;
     [SerializeField] private List<GameObject> characterPhaseListObjects = new List<GameObject>();
-
+    [SerializeField] private PenguinUI penguinUI;
+    
     private WorldCounter worldCounter;
     private bool isCountingDown;
 
@@ -38,15 +39,41 @@ public class InGameUI : PopupUI
         }
     }
 
+    public void ShowPlanUI(bool isShow)
+    {
+        if(penguinUI.gameObject.activeSelf != isShow) penguinUI.gameObject.SetActive(isShow);
+    }
+
     public async UniTask StartCountDown(MatchState matchState, float startTime, float endTime, Action callback = null)
     {
         if (isCountingDown) return;
         isCountingDown = true;
 
+        string prefix = string.Empty;
+        string suffix = string.Empty;
+
+        switch (matchState)
+        {
+            case MatchState.CharacterCountdown:
+                prefix = "Game starts in ";
+                suffix = " s";
+                ShowCharacterPhaseUI(true);
+                break;
+            case MatchState.TurnPlanning:
+                prefix = "Aim revealing in ";
+                ShowPlanUI(true);
+                break;
+            case MatchState.TurnExecute:
+                break;
+            case MatchState.ShrinkArena:
+                break;
+            case MatchState.GameOver:
+                break;  
+        }
         countDownText.gameObject.SetActive(true);
         countDownText.SetText(string.Empty);
 
-        await worldCounter.Start(startTime, endTime, CounterMode.CountDown, CounterUnit.TimeSeconds, onCompleted: callback);
+        await worldCounter.Start(startTime, endTime, CounterMode.CountDown, prefix, suffix, onCompleted: callback);
 
         countDownText.gameObject.SetActive(false);
         countDownText.SetText(string.Empty);
