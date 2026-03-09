@@ -1,51 +1,63 @@
-﻿using UnityEngine;
+﻿using Unity.VisualScripting;
+using UnityEngine;
 
 public class PenguinAIDirectionEvaluator
 {
-    private readonly ArenaTileGrid grid;
+    private readonly ArenaTileGrid _grid;
 
+    private const int DIRECTION_COUNT = 16;
     private const int CHECK_DISTANCE = 3;
-    private float randomness;
-    
-    static readonly Vector2Int[] Directions =
-    {
-        new(1,0),
-        new(1,1),
-        new(0,1),
-        new(-1,1),
-        new(-1,0),
-        new(-1,-1),
-        new(0,-1),
-        new(1,-1)
-    };
-    
+    private const float SAFE_SCORE_PER_STEP = 1f;
+    private const float HOLE_PENALTY = 999f;
+
+    private readonly Vector2Int[] _directions;
+    private readonly float[] _scores;
+
     public PenguinAIDirectionEvaluator(ArenaTileGrid grid)
     {
-        this.grid = grid;
-        //this.randomness = Random.Range(0.1f, 0.3f);
+        _grid = grid;
+
+        _directions = new Vector2Int[DIRECTION_COUNT];
+        _scores = new float[DIRECTION_COUNT];
+
+        // Precompute 16 dir
+        for (int i = 0; i < DIRECTION_COUNT; i++)
+        {
+            float angle = i * (360f / DIRECTION_COUNT) * Mathf.Deg2Rad;
+            _directions[i] = new Vector2Int(
+                Mathf.RoundToInt(Mathf.Sin(angle)),
+                Mathf.RoundToInt(Mathf.Cos(angle))
+            );
+        }
     }
 
-    public Vector3 GetBestDirection(Vector3 position)
+    /// <summary>
+    /// Returns the best direction of movement in Vector3 form.
+    /// </summary>
+    public Vector3 GetBestDirection(Vector3 worldPos, float randomness = 0.2f)
     {
-        Vector2Int origin = grid.WorldToGrid(position);
+        Vector2Int origin = _grid.WorldToGrid(worldPos);
 
         float bestScore = float.MinValue;
-        Vector3 bestDir = Vector3.forward;
-        
-        foreach (var d in Directions)
+        int bestIndex = 0;
+
+        for (int i = 0; i < DIRECTION_COUNT; i++)
         {
-            float score = EvaluateDirection(origin, d);
+            _scores[i] = EvaluateDirection(origin, _directions[i]);
+            _scores[i] += Random.Range(0f, randomness);
 
-            score += Random.Range(-randomness, randomness);
-
-            if (score > bestScore)
+            if (_scores[i] > bestScore)
             {
-                bestScore = score;
-
-                bestDir = new Vector3(d.x, 0, d.y).normalized;
+                bestScore = _scores[i];
+                bestIndex = i;
             }
         }
-        return bestDir;
+
+        // If all directions are dangerous → stay still
+        if (bestScore < 0f) return Vector3.zero;
+
+        var d = _directions[bestIndex];
+        return new Vector3(d.x, 0f, d.y).normalized;
     }
 
     private float EvaluateDirection(Vector2Int origin, Vector2Int dir)
@@ -54,17 +66,19 @@ public class PenguinAIDirectionEvaluator
 
         for (int step = 1; step <= CHECK_DISTANCE; step++)
         {
-            int x = origin.x + dir.x * step;
-            int z = origin.y + dir.y * step;
+            var checkPos = new Vector2Int(
+                origin.x + dir.x * step,
+                origin.y + dir.y * step
+            );
 
-            if (!grid.IsTileActive(x, z))
+            if (!_grid.IsTileActive(checkPos))
             {
-                GameLogger.Log("Cell " + origin.x + " " + origin.y + " " + dir.x + " " + dir.y);
-                score -= 100f;
-                break;
+                // ✅ Return immediately upon encountering a hole; no further action will be considered.
+                return -(HOLE_PENALTY / step);// The closer the hole → the bigger the penalty
             }
 
-            score += 1f;
+            // The farther the square → the higher the point (to go further)
+            score += SAFE_SCORE_PER_STEP * step;
         }
 
         return score;

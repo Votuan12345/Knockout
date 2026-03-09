@@ -1,8 +1,4 @@
-﻿// =============================================
-// ArenaTile.cs
-// =============================================
-
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
 
 public class ArenaTile : MonoBehaviour
@@ -11,8 +7,8 @@ public class ArenaTile : MonoBehaviour
     [SerializeField] private Collider tileCollider;
     [SerializeField] private Color warningColor = Color.red;
 
-    public Vector2Int TilePos;
-    
+    public Vector2Int GridPos;
+
     private Color _originalColor;
     private MaterialPropertyBlock _mpb;
 
@@ -41,7 +37,7 @@ public class ArenaTile : MonoBehaviour
     public void Deactivate()
     {
         IsActive = false;
-        tileCollider.enabled = false;  
+        tileCollider.enabled = false;
         rend.enabled = false;
     }
 
@@ -50,5 +46,11 @@ public class ArenaTile : MonoBehaviour
     {
         rend = GetComponent<Renderer>();
         tileCollider = GetComponent<Collider>();
+    }
+
+    [Button("Tile Size")]
+    public float TileSize()
+    {
+        return tileCollider.bounds.size.x;
     }
 }

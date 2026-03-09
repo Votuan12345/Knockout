@@ -7,11 +7,18 @@ namespace Game.Penguin
         [SerializeField] private float forceMultiplier = 1.3f;
         [SerializeField] private float minImpact = 0.5f;
 
+        private const float BALANCE_THRESHOLD = 0.5f;
         private PenguinController _self;
+        private Rigidbody _rb;
 
         private void Awake()
         {
             _self = GetComponent<PenguinController>();
+        }
+
+        private void Start()
+        {
+            _rb = _self.Rigidbody;
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -19,18 +26,44 @@ namespace Game.Penguin
             if (!collision.gameObject.TryGetComponent<PenguinController>(out var other))
                 return;
 
-            float impact = collision.relativeVelocity.magnitude;
-            if (impact < minImpact)
-                return;
-            
             if (_self.GetInstanceID() > other.GetInstanceID())
                 return;
-            
-            Vector3 direction = collision.GetContact(0).normal;
-            float force = impact * forceMultiplier;
-            
-            _self.Rigidbody.AddForce(-direction * force, ForceMode.Impulse);
-            other.Rigidbody.AddForce(direction * force, ForceMode.Impulse);
+
+            float impact = collision.relativeVelocity.magnitude;
+            if (impact < minImpact) return;
+
+            Rigidbody otherRb = other.Rigidbody;
+
+            Vector3 collisionAxis = (_rb.position - otherRb.position);
+            collisionAxis.y = 0f;
+            if (collisionAxis.sqrMagnitude < 0.001f)
+                collisionAxis = transform.forward;
+            collisionAxis.Normalize();
+
+            float selfMomentum = Vector3.Dot(_rb.velocity, collisionAxis) * _rb.mass;
+            float otherMomentum = Vector3.Dot(otherRb.velocity, -collisionAxis) * otherRb.mass;
+
+            // netForce > 0: self mạnh hơn | netForce < 0: other mạnh hơn
+            float netForce = (selfMomentum - otherMomentum) * forceMultiplier;
+
+            if (Mathf.Abs(netForce) <= BALANCE_THRESHOLD)
+            {
+                // ✅ Cân bằng → cả 2 bật ra đều nhau
+                _rb.AddForce(collisionAxis * impact, ForceMode.Impulse);
+                otherRb.AddForce(-collisionAxis * impact, ForceMode.Impulse);
+            }
+            else if (netForce > 0f)
+            {
+                // Self thắng: other bị đẩy lùi mạnh, self bị chậm lại ít
+                otherRb.AddForce(-collisionAxis * (impact + netForce), ForceMode.Impulse);
+                _rb.AddForce(collisionAxis * (impact - netForce) * 0.3f, ForceMode.Impulse);
+            }
+            else
+            {
+                // Other thắng: self bị đẩy lùi mạnh, other bị chậm lại ít
+                _rb.AddForce(collisionAxis * (impact - netForce), ForceMode.Impulse);
+                otherRb.AddForce(-collisionAxis * (impact + netForce) * 0.3f, ForceMode.Impulse);
+            }
         }
     }
 }

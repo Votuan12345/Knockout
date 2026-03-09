@@ -33,7 +33,7 @@ public class IceArena : ArenaController
     {
         await shrink.Shrink(token);
 
-        var (minX, maxX, minZ, maxZ) = shrink.GetCurrentBounds(gridSizeX, gridSizeZ);
+        var (minX, maxX, minZ, maxZ) = shrink.GetCurrentBounds();
 
         foreach (var penguin in _penguins)
         {
