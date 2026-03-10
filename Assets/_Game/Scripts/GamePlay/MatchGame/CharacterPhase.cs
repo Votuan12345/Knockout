@@ -6,16 +6,16 @@ public class CharacterPhase : MonoBehaviour
 {
     public async UniTask Run(CancellationToken token)
     {
-        GameManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
+        GameplayManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
 
         //await Countdown(12, token);
-        await UIManager.Instance.InGameUI.StartCountDown(MatchState.CharacterCountdown, 12f, 0f);
-        UIManager.Instance.InGameUI.ShowCharacterPhaseUI(false);
+        await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.CharacterCountdown, 12f, 0f);
+        GameplayUIManager.Instance.InGameUI.ShowCharacterPhaseUI(false);
     }
 
     public async UniTask ReturnToCharacter(CancellationToken token)
     {
-        GameManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
+        GameplayManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
         await Countdown(12, token);
     }
 

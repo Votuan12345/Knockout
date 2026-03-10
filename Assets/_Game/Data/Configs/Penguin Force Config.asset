@@ -15,4 +15,4 @@ MonoBehaviour:
   minTier: 1
   maxTier: 9
   baseForce: 5
-  tierMultiplier: 1.25
+  tierMultiplier: 1.2

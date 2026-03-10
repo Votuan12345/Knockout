@@ -1,0 +1,21 @@
+﻿using UnityEngine;
+
+public abstract class SkinDataSO : ScriptableObject
+{
+    [Header("Identity")]
+    [SerializeField] private string id;
+
+    [Header("Visual")]
+    [SerializeField] private Sprite icon;
+    [SerializeField] private Sprite background;
+
+    [Header("Unlock")]
+    [Tooltip("Number of ad views required to unlock. If 0, it's free.")]
+    [SerializeField] private int adsToUnlock;
+
+    public string Id             => id;
+    public Sprite Icon           => icon;
+    public Sprite Background     => background;
+    public int    AdsToUnlock    => adsToUnlock;
+    public bool   IsFree         => adsToUnlock <= 0;
+}

@@ -20,7 +20,7 @@ public class PenguinUI : MonoBehaviour
     private void OnEnable()
     {
         currentPower = 3;
-        GameManager.Instance.ChangeTier(currentPower);
+        GameplayManager.Instance.ChangeTier(currentPower);
         UpdateUI();
     }
 
@@ -35,7 +35,7 @@ public class PenguinUI : MonoBehaviour
         if (currentPower <= 1) return;
         
         currentPower = Mathf.Clamp(currentPower - 1, 1, 9);
-        GameManager.Instance.ChangeTier(currentPower);
+        GameplayManager.Instance.ChangeTier(currentPower);
         UpdateUI();
     }
 
@@ -44,7 +44,7 @@ public class PenguinUI : MonoBehaviour
         if (currentPower >= 9) return;
         
         currentPower = Mathf.Clamp(currentPower + 1, 1, 9);
-        GameManager.Instance.ChangeTier(currentPower);
+        GameplayManager.Instance.ChangeTier(currentPower);
         UpdateUI();
     }
 

@@ -13,6 +13,8 @@ public class ArenaTileGrid : MonoBehaviour
     private readonly Dictionary<Vector2Int, ArenaTile> _tileMap = new();
     private readonly List<ArenaTile> _ringCache = new();
 
+    public Dictionary<Vector2Int, ArenaTile> GetTiles => _tileMap;
+    public float TileSize => tileSize;
     // =============================================
     // Init
     // =============================================
@@ -105,7 +107,14 @@ public class ArenaTileGrid : MonoBehaviour
     {
         return (ring, gridSizeX - ring - 1, ring, gridSizeZ - ring - 1);
     }
-
+    
+    public Vector3 GetGridCenter()
+    {
+        Vector3 min = GridToWorld(new Vector2Int(0, 0));
+        Vector3 max = GridToWorld(new Vector2Int(gridSizeX - 1, gridSizeZ - 1));
+        return (min + max) * 0.5f;
+    }
+    
     // =============================================
     // Editor helper
     // =============================================

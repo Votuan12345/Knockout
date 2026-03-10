@@ -1,16 +1,27 @@
 ﻿using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System.Threading;
+using Sirenix.OdinInspector;
 using UnityEngine;
+using Game.Penguin;
 
 public class ArenaShrinkSystem : MonoBehaviour
 {
-    [SerializeField] private ArenaTileGrid grid;
+    [ShowInInspector, ReadOnly] private ArenaTileGrid grid;
+
+    [Header("Shrink Animation")]
+    [SerializeField] private float shrinkDuration = 0.6f;
 
     private int _currentRing = 0;
     private readonly List<ArenaTile> _warningTiles = new();
-
+    private readonly HashSet<PenguinController> pushedPenguins = new HashSet<PenguinController>();
+    
     public int CurrentRing => _currentRing;
+
+    public void Init(ArenaTileGrid grid)
+    {
+        this.grid = grid;
+    }
 
     public void WarningNextRing()
     {
@@ -20,7 +31,7 @@ public class ArenaShrinkSystem : MonoBehaviour
         _warningTiles.AddRange(grid.GetRingTiles(_currentRing));
         foreach (var t in _warningTiles) t.ShowWarning();
     }
-
+    
     public async UniTask Shrink(CancellationToken token)
     {
         foreach (var t in _warningTiles) t.ResetWarning();
@@ -30,10 +41,59 @@ public class ArenaShrinkSystem : MonoBehaviour
         foreach (var tile in tiles) tile.Deactivate();
 
         _currentRing++;
-
         await UniTask.Yield(token);
+    }
+    
+    public async UniTask ShrinkAnimated(IReadOnlyList<PenguinController> penguins, CancellationToken token)
+    {
+        foreach (var t in _warningTiles) t.ResetWarning();
+        _warningTiles.Clear();
+
+        var tiles = grid.GetRingTiles(_currentRing);
+        var (minX, maxX, minZ, maxZ) = grid.GetBoundsAfterShrink(_currentRing);
+
+        pushedPenguins.Clear();
+        
+        var tasks = new UniTask[tiles.Count];
+        
+        for (int i = 0; i < tiles.Count; i++)
+        {
+            var tile = tiles[i];
+            ShrinkEdge edge = GetEdge(tile.GridPos, minX, maxX, minZ, maxZ);
+            tasks[i] = tile.ShrinkAndDeactivate(edge, shrinkDuration, grid.TileSize, grid, penguins ,pushedPenguins, token);
+        }
+
+        await UniTask.WhenAll(tasks);
+        _currentRing++;
+    }
+    
+    private static ShrinkEdge GetEdge(
+        Vector2Int pos,
+        int minX, int maxX,
+        int minZ, int maxZ)
+    {
+        ShrinkEdge edge = ShrinkEdge.None;
+
+        if (pos.x == minX) edge |= ShrinkEdge.Left;
+        if (pos.x == maxX) edge |= ShrinkEdge.Right;
+        if (pos.y == minZ) edge |= ShrinkEdge.Bottom;
+        if (pos.y == maxZ) edge |= ShrinkEdge.Top;
+
+        return edge;
     }
 
     public (int minX, int maxX, int minZ, int maxZ) GetCurrentBounds()
         => grid.GetBoundsAfterShrink(_currentRing);
+    
+    public void Restart()
+    {
+        foreach (var t in _warningTiles) t.ResetWarning();
+        _warningTiles.Clear();
+
+        _currentRing = 0;
+
+        var allTiles = grid.GetTiles;
+        foreach (var tile in allTiles)
+            tile.Value.Restart();
+    }
 }

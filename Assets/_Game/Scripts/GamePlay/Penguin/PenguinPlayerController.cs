@@ -6,12 +6,12 @@ namespace Game.Penguin
     {
         private void OnEnable()
         {
-            GameManager.Instance.OnTierChange += force.SetTier;
+            GameplayManager.Instance.OnTierChange += force.SetTier;
         }
 
         private void OnDisable()
         {
-            GameManager.Instance.OnTierChange -= force.SetTier;
+            GameplayManager.Instance.OnTierChange -= force.SetTier;
         }
     }
 }

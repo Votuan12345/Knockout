@@ -8,19 +8,18 @@ using UnityEngine.Serialization;
 
 public class PenguinPhase : MonoBehaviour
 {
-    [SerializeField] private List<PenguinNpcController> penguinNpcs = new List<PenguinNpcController>();
-    [SerializeField] private PenguinPlayerController penguinPlayerController;
+    private readonly List<PenguinNpcController> penguinNpcs = new List<PenguinNpcController>();
+    private PenguinPlayerController penguinPlayerController;
 
-    [Button("Find Npcs")]
-    private void FindNpcs()
+    public void Init(IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController)
     {
-        penguinNpcs.Clear();
-        penguinNpcs.AddRange(FindObjectsOfType<PenguinNpcController>());
+        this.penguinNpcs.AddRange(penguinNpcs);
+        this.penguinPlayerController = penguinPlayerController;
     }
     
     public void EnablePenguins()
     {
-        GameManager.Instance.CameraSwitcher.SwitchToCameraPenguin();
+        GameplayManager.Instance.CameraSwitcher.SwitchToCameraPenguin();
 
         foreach (var p in penguinNpcs)
             p.gameObject.SetActive(true);
@@ -32,11 +31,12 @@ public class PenguinPhase : MonoBehaviour
     {
         foreach (var p in penguinNpcs)
         {
-            p.gameObject.SetActive(false);
+            if(p.gameObject.activeSelf) p.gameObject.SetActive(false);
             p.ResetGame();
         }
 
-        penguinPlayerController.gameObject.SetActive(false);
+        if(penguinPlayerController.gameObject.activeSelf) 
+            penguinPlayerController.gameObject.SetActive(false);
         penguinPlayerController.ResetGame();
         
         await UniTask.Yield();
@@ -44,12 +44,12 @@ public class PenguinPhase : MonoBehaviour
 
     public async UniTask RunTurn(CancellationToken token)
     {
-        GameManager.Instance.CameraController.PenguinRotation = true;
+        GameplayManager.Instance.CameraController.PenguinRotation = true;
         
         await PlanningPhase(token);
         
-        UIManager.Instance.InGameUI.ShowPlanUI(false);
-        GameManager.Instance.CameraController.PenguinRotation = false;
+        GameplayUIManager.Instance.InGameUI.ShowPlanUI(false);
+        GameplayManager.Instance.CameraController.PenguinRotation = false;
         
         await ExecutePhase(token);
     }
@@ -65,7 +65,7 @@ public class PenguinPhase : MonoBehaviour
             p.ShowArrow(false);
         }
         //await Countdown(5, token);
-        await UIManager.Instance.InGameUI.StartCountDown(MatchState.TurnPlanning, 5f, 0f);
+        await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.TurnPlanning, 5f, 0f);
     }
 
     private async UniTask ExecutePhase(CancellationToken token)

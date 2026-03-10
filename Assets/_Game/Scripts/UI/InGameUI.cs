@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Game.Input;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -84,5 +85,15 @@ public class InGameUI : PopupUI
     {
         worldCounter.Stop();
         isCountingDown = false;
+    }
+
+    private void OnDisable()
+    {
+        StopCountDown();
+    }
+
+    private void OnDestroy()
+    {
+        StopCountDown();
     }
 }

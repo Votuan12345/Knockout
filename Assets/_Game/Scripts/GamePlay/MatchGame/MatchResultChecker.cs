@@ -2,6 +2,7 @@
 using Game.Penguin;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using System;
 
 public enum MatchResult
 {
@@ -12,8 +13,33 @@ public enum MatchResult
 
 public class MatchResultChecker : MonoBehaviour
 {
-    [SerializeField] private List<PenguinNpcController> npcs = new List<PenguinNpcController>();
-    [SerializeField] private PenguinPlayerController player;
+    private readonly List<PenguinNpcController> npcs = new List<PenguinNpcController>();
+    private PenguinPlayerController player;
+
+    public event Action<MatchResult> OnResultChanged;
+    
+    public void Init(IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController)
+    {
+        this.npcs.AddRange(penguinNpcs);
+        this.player = penguinPlayerController;
+        
+        player.OnDeath += HandlePlayerDeath;
+    }
+    
+    private void HandlePlayerDeath()
+    {
+        OnResultChanged?.Invoke(MatchResult.PlayerLose);
+    }
+    
+    private void HandleNpcDeath()
+    {
+        bool allDead = true;
+        foreach (var npc in npcs)
+            if (npc.IsAlive) { allDead = false; break; }
+
+        if (allDead)
+            OnResultChanged?.Invoke(MatchResult.PlayerWin);
+    }
     
     public MatchResult CheckResult()
     {
@@ -35,6 +61,13 @@ public class MatchResultChecker : MonoBehaviour
         if(checkNpcDead)  return MatchResult.PlayerWin;
         
         return MatchResult.None;
+    }
+
+    public void OnDisable()
+    {
+        player.OnDeath -= HandlePlayerDeath;
+        foreach (var npc in npcs)
+            npc.OnDeath -= HandleNpcDeath;
     }
 
     [Button("Find Penguins")]

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 
-public class UIManager : Singleton<UIManager>
+public class GameplayUIManager : Singleton<GameplayUIManager>
 {
     [SerializeField] private InGameUI inGameUI;
 

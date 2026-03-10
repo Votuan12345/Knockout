@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 1731513483970206643}
   - component: {fileID: 2846115576164476795}
   - component: {fileID: 3006521206557423432}
-  - component: {fileID: 7318500133091209299}
   m_Layer: 0
   m_Name: Weapon
   m_TagString: Untagged
@@ -84,20 +83,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7318500133091209299
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2098224670163858911}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5dcf2706ea07d4d4f811e20f13acffb3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  meshFilter: {fileID: 2846115576164476795}
-  meshRenderer: {fileID: 3006521206557423432}
 --- !u!1001 &2072655268663887377
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -748,10 +733,6 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 6187252333110302092}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5c6b5d7d051edbb40b5038e7bb15cce0,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7922247253284073716}
   m_SourcePrefab: {fileID: 100100000, guid: 5c6b5d7d051edbb40b5038e7bb15cce0, type: 3}
 --- !u!1 &1153736438722902848 stripped
 GameObject:
@@ -770,7 +751,7 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 5c6b5d7d051edbb40b5038e7bb15cce0, type: 3}
   m_Controller: {fileID: 9100000, guid: ace29836f951bf34ea0e8863bf0c2e1c, type: 2}
-  m_CullingMode: 0
+  m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
@@ -780,18 +761,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7922247253284073716
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1153736438722902848}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd589d3c647e0724eafb5dfc66c2bee3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &6597951591755200134 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -4083868761637572457, guid: 5c6b5d7d051edbb40b5038e7bb15cce0,

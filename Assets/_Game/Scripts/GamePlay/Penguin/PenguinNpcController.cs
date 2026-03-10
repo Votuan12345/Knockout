@@ -1,17 +1,21 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
+using Cysharp.Threading.Tasks;
+using System.Threading;
 
 namespace Game.Penguin
 {
     public class PenguinNpcController : PenguinController
     {
-        [Header("NPC Settings")]
-        [SerializeField] private float rotateSpeed = 720f;
+        [Header("NPC Settings")] [SerializeField]
+        private float rotateSpeed = 720f;
+
         [SerializeField] private float safeCheckDistance = 3f;
         [SerializeField] private LayerMask groundLayer;
         [SerializeField] private int maxRetryCount = 8;
-        [SerializeField] private ArenaTileGrid grid;
-        
+        [ShowInInspector, ReadOnly] private ArenaTileGrid grid;
+
         private PenguinAIDirectionEvaluator evaluator;
         private Vector3 _chosenDirection;
         private Quaternion _targetRotation;
@@ -20,12 +24,13 @@ namespace Game.Penguin
         // =============================================
         // Public API
         // =============================================
-        protected override void Awake()
+
+        public void SetTileGrid(ArenaTileGrid tileGrid)
         {
-            base.Awake();
+            grid = tileGrid;
             evaluator = new PenguinAIDirectionEvaluator(grid);
         }
-        
+
         public void RandomDirAndForce()
         {
             int tier = Random.Range(1, 10);
@@ -33,7 +38,7 @@ namespace Game.Penguin
 
             _chosenDirection = ChooseDirection();
         }
-        
+
         public void ConfirmAndRotate()
         {
             _targetRotation = Quaternion.LookRotation(_chosenDirection, Vector3.up);
@@ -41,30 +46,51 @@ namespace Game.Penguin
         }
 
         public Vector3 ChosenDirection => _chosenDirection;
-        
+
         public Vector3 ChooseDirection()
         {
             return evaluator.GetBestDirection(transform.position);
         }
-        
-        // =============================================
-        // Update
-        // =============================================
 
-        private void Update()
+        private void FixedUpdate()
         {
             if (!_isRotating) return;
 
-            transform.rotation = Quaternion.RotateTowards(
-                transform.rotation,
+            Quaternion next = Quaternion.RotateTowards(
+                _rb.rotation,
                 _targetRotation,
-                rotateSpeed * Time.deltaTime
+                rotateSpeed * Time.fixedDeltaTime
             );
 
-            if (Quaternion.Angle(transform.rotation, _targetRotation) < 0.5f)
+            _rb.MoveRotation(next);
+
+            if (Quaternion.Angle(_rb.rotation, _targetRotation) < 0.5f)
             {
-                transform.rotation = _targetRotation;
+                _rb.MoveRotation(_targetRotation);
                 _isRotating = false;
+            }
+        }
+
+        public override void Kill()
+        {
+            base.Kill();
+            StartDeathSequence().Forget();
+        }
+
+        private async UniTaskVoid StartDeathSequence()
+        {
+            var token = this.destroyCancellationToken;
+
+            try
+            {
+                gameObject.SetActive(false);
+
+                await UniTask.Delay(5000, cancellationToken: token);
+
+                gameObject.SetActive(false);
+            }
+            catch (System.OperationCanceledException)
+            {
             }
         }
     }

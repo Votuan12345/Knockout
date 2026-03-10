@@ -4,8 +4,8 @@ namespace Game.Penguin
 {
     public class PenguinCollision : MonoBehaviour
     {
-        [SerializeField] private float forceMultiplier = 1.3f;
-        [SerializeField] private float minImpact = 0.5f;
+        [SerializeField] private float forceMultiplier = 0.5f;
+        [SerializeField] private float minImpact = 1.5f;
 
         private const float BALANCE_THRESHOLD = 0.5f;
         private PenguinController _self;
@@ -50,19 +50,19 @@ namespace Game.Penguin
             {
                 // ✅ Cân bằng → cả 2 bật ra đều nhau
                 _rb.AddForce(collisionAxis * impact, ForceMode.Impulse);
-                otherRb.AddForce(-collisionAxis * impact, ForceMode.Impulse);
+                otherRb.AddForce(-collisionAxis * impact * 0.2f, ForceMode.Impulse);
             }
             else if (netForce > 0f)
             {
                 // Self thắng: other bị đẩy lùi mạnh, self bị chậm lại ít
                 otherRb.AddForce(-collisionAxis * (impact + netForce), ForceMode.Impulse);
-                _rb.AddForce(collisionAxis * (impact - netForce) * 0.3f, ForceMode.Impulse);
+                _rb.AddForce(collisionAxis * (impact - netForce) * 0.2f, ForceMode.Impulse);
             }
             else
             {
                 // Other thắng: self bị đẩy lùi mạnh, other bị chậm lại ít
                 _rb.AddForce(collisionAxis * (impact - netForce), ForceMode.Impulse);
-                otherRb.AddForce(-collisionAxis * (impact + netForce) * 0.3f, ForceMode.Impulse);
+                otherRb.AddForce(-collisionAxis * (impact + netForce) * 0.2f, ForceMode.Impulse);
             }
         }
     }

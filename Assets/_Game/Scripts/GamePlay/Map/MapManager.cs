@@ -1,0 +1,64 @@
+using System;
+using System.Collections.Generic;
+using Game.Penguin;
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+public class MapManager : MonoBehaviour
+{
+    [SerializeField] private MapDatabase mapDatabase;
+    [SerializeField] private List<PenguinNpcController> penguinNpcs;
+    [SerializeField] private PenguinPlayerController penguinPlayer;
+    [SerializeField] private Transform mapSpawnPoint;
+    
+    private ArenaController currentMap;
+    private readonly List<PenguinNpcController> currentPenguinNpcs = new List<PenguinNpcController>();
+    public ArenaController CurrentMap => currentMap;
+    public IReadOnlyList<PenguinNpcController> PenguinNpcs => currentPenguinNpcs;
+    public PenguinPlayerController PenguinPlayer => penguinPlayer;
+    
+    public void SpawnMap(MapId mapId)
+    {
+        var mapPrefab = mapDatabase.GetMap(mapId);
+        currentPenguinNpcs.Clear();
+        
+        if (mapPrefab == null)
+        {
+            GameLogger.LogError($"Map {mapId} not found");
+            return;
+        }
+
+        currentMap = Instantiate(mapPrefab, mapSpawnPoint);
+        currentMap.transform.localPosition = Vector3.zero;
+        currentMap.transform.localRotation = Quaternion.identity;
+        
+        if (penguinNpcs.Count > currentMap.npcSpawns.Count)
+            GameLogger.LogWarning($"NPC count ({penguinNpcs.Count}) > spawn points ({currentMap.npcSpawns.Count})");
+
+        for (int i = 0; i < penguinNpcs.Count; i++)
+        {
+            var p = penguinNpcs[i];
+
+            if (i >= currentMap.npcSpawns.Count)
+                break;
+            
+            p.transform.position = currentMap.npcSpawns[i].position;
+            p.transform.rotation = currentMap.npcSpawns[i].rotation;
+            p.gameObject.SetActive(false);
+            currentPenguinNpcs.Add(p);
+        }
+
+        penguinPlayer.transform.position = currentMap.playerSpawn.position;
+        penguinPlayer.transform.rotation = currentMap.playerSpawn.rotation;
+        penguinPlayer.gameObject.SetActive(false);
+    }
+
+    [Button("Find Penguin")]
+    private void FindPenguin()
+    {
+        penguinPlayer = FindObjectOfType<PenguinPlayerController>();
+        
+        penguinNpcs.Clear();
+        penguinNpcs.AddRange(FindObjectsOfType<PenguinNpcController>(true));
+    }
+}

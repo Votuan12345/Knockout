@@ -18,13 +18,49 @@ MonoBehaviour:
     values:
     - goDatas_byGlobalId:
         keys:
-        - globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-177393402-0
+        - globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-450438915-0
+        - globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-1838614963-0
+        - globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-702170405-0
+        - globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-2100322332-0
+        - globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-452020283-0
+        - globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-1196227477-0
+        - globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-1226493561-0
         values:
+        - colorIndex: 8
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
+        - colorIndex: 5
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
         - colorIndex: 7
           iconNameOrGuid: 
           isIconRecursive: 0
           isColorRecursive: 1
-  bookmarks: []
+        - colorIndex: 9
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
+        - colorIndex: 6
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
+        - colorIndex: 2
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
+        - colorIndex: 2
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
+  bookmarks:
+  - _go: {fileID: 0}
+    globalId:
+      globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-1266035314-0
+  - _go: {fileID: 0}
+    globalId:
+      globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-1057019369-0
   bookmarkedScenePaths:
   - Assets/_Game/Scenes/Main.unity
   - Assets/_Game/Scenes/Loading.unity

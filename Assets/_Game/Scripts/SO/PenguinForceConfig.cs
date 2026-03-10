@@ -8,7 +8,7 @@ public class PenguinForceConfig : ScriptableObject
 
     public float baseForce = 5f;
 
-    public float tierMultiplier = 1.25f;
+    public float tierMultiplier = 1.2f;
 
     public float GetForce(int tier)
     {

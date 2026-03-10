@@ -18,11 +18,16 @@ namespace Game.Penguin
         
         private Vector3 startPosition;
         private Vector3 startRotation;
+
+        public event Action OnDeath;
         
         protected virtual void Awake()
         {
             _rb = GetComponent<Rigidbody>();
-            
+        }
+
+        public virtual void Init()
+        {
             startPosition = transform.position;
             startRotation = transform.eulerAngles;
         }
@@ -55,6 +60,7 @@ namespace Game.Penguin
 
             _rb.velocity = Vector3.zero;
             ShowArrow(false);
+            OnDeath?.Invoke();
         }
 
         public virtual void ResetGame()

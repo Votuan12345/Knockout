@@ -6,16 +6,11 @@ using System;
 
 public class GameManager : Singleton<GameManager>
 {
-    [SerializeField] private CameraSwitcher cameraSwitcher;
-    [SerializeField] private CameraController cameraController;
-    
-    public event Action<int> OnTierChange;
-    
-    public CameraController CameraController => cameraController;
-    public CameraSwitcher CameraSwitcher => cameraSwitcher;
-    
-    public void ChangeTier(int tier)
+    public MapId CurrentMapId { get; private set; } = MapId.IceArena;
+
+    protected override void Awake()
     {
-        OnTierChange?.Invoke(tier);
+        base.Awake();
+        DontDestroyOnLoad(gameObject);
     }
 }
