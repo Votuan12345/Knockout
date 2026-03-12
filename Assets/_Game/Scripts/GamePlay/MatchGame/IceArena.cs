@@ -9,8 +9,6 @@ public class IceArena : ArenaController
     public enum IceMode { PullNoWarning, ShrinkWithWarning }
 
     [SerializeField] private IceMode mode;
-    [SerializeField] private int gridSizeX;
-    [SerializeField] private int gridSizeZ;
     [SerializeField] private float pullForce = 8f;
 
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)

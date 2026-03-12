@@ -47,40 +47,6 @@ public class DataManager : Singleton<DataManager>
         Init();
     }
 
-#if UNITY_EDITOR
-
-    [Button("Open Folder")]
-    private void GetFolder()
-    {
-        OpenFolder(BasePath);
-        GameLogger.Log(BasePath);
-    }
-
-    private static void OpenFolder(string folderPath)
-    {
-        folderPath = Path.GetFullPath(folderPath);
-
-        if (!Directory.Exists(folderPath))
-        {
-            GameLogger.LogWarning("Folder not found: " + folderPath);
-            return;
-        }
-
-        try
-        {
-            Process.Start(new ProcessStartInfo()
-            {
-                FileName = folderPath,
-                UseShellExecute = true
-            });
-        }
-        catch (System.Exception ex)
-        {
-            GameLogger.LogError("Failed to open folder: " + ex);
-        }
-    }
-#endif
-
     private void Init()
     {
         LoadPlayerData();
@@ -274,5 +240,43 @@ public class DataManager : Singleton<DataManager>
         return data;
     }
 
+    #endregion
+
+    #region Open Folder
+
+#if UNITY_EDITOR
+    
+    [Button("Open Folder")]
+    private void GetFolder()
+    {
+        OpenFolder(BasePath);
+        GameLogger.Log(BasePath);
+    }
+
+    private static void OpenFolder(string folderPath)
+    {
+        folderPath = Path.GetFullPath(folderPath);
+
+        if (!Directory.Exists(folderPath))
+        {
+            GameLogger.LogWarning("Folder not found: " + folderPath);
+            return;
+        }
+
+        try
+        {
+            Process.Start(new ProcessStartInfo()
+            {
+                FileName = folderPath,
+                UseShellExecute = true
+            });
+        }
+        catch (System.Exception ex)
+        {
+            GameLogger.LogError("Failed to open folder: " + ex);
+        }
+    }
+#endif
+    
     #endregion
 }

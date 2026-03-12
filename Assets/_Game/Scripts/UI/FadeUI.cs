@@ -2,6 +2,7 @@ using UnityEngine;
 using DG.Tweening;
 using System;
 using Cysharp.Threading.Tasks;
+using Sirenix.OdinInspector;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class FadeUI : MonoBehaviour
@@ -22,9 +23,11 @@ public class FadeUI : MonoBehaviour
         canvasGroup = GetComponent<CanvasGroup>();
     }
 
+    [Button("FadeIn")]
     public void FadeIn(float duration = 0.5f, float delay = 0f, Action onComplete = null)
     => FadeInAsync(duration, delay, onComplete).Forget();
 
+    [Button("FadeOut")]
     public void FadeOut(float duration = 0.5f, float delay = 0f, Action onComplete = null)
         => FadeOutAsync(duration, delay, onComplete).Forget();
 
@@ -39,13 +42,14 @@ public class FadeUI : MonoBehaviour
             fadeState = FadeState.FadingIn;
 
             currentTween?.Kill();
-            if (delay > 0f)
-                await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: token);
-
+            
             canvasGroup.gameObject.SetActive(true);
             canvasGroup.interactable = true;
             canvasGroup.blocksRaycasts = true;
             canvasGroup.alpha = 0f;
+            
+            if (delay > 0f)
+                await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: token);
 
             currentTween = canvasGroup.DOFade(1f, duration).SetEase(Ease.Linear)
                 .SetLink(canvasGroup.gameObject)
@@ -72,13 +76,14 @@ public class FadeUI : MonoBehaviour
             fadeState = FadeState.FadingOut;
 
             currentTween?.Kill();
-            if (delay > 0f)
-                await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: token);
 
             canvasGroup.interactable = false;
             canvasGroup.blocksRaycasts = false;
             canvasGroup.alpha = 1f;
-
+            
+            if (delay > 0f)
+                await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: token);
+            
             currentTween = canvasGroup.DOFade(0f, duration).SetEase(Ease.Linear)
                 .SetLink(canvasGroup.gameObject)
                 .OnComplete(() =>

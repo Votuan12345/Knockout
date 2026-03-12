@@ -1,7 +1,8 @@
-﻿namespace Game.Penguin
+﻿using UnityEngine;
+
+public struct PenguinSnapshot
 {
-    public class PenguinSnapshot
-    {
-        
-    }
+    public Vector3 Position;
+    public Quaternion Rotation;
+    public bool IsAlive;
 }

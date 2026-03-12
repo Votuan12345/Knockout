@@ -40,7 +40,7 @@ namespace Game.Penguin
             Vector3 direction = transform.forward;
 
             direction.y = 0f;
-
+            
             if (direction.sqrMagnitude < 0.001f)
                 return;
 
@@ -59,6 +59,7 @@ namespace Game.Penguin
             IsAlive = false;
 
             _rb.velocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
             ShowArrow(false);
             OnDeath?.Invoke();
         }
@@ -67,6 +68,7 @@ namespace Game.Penguin
         {
             IsAlive = true;
             _rb.velocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
             
             transform.position = startPosition;
             transform.eulerAngles = startRotation;
@@ -84,6 +86,12 @@ namespace Game.Penguin
         {
             if (!IsAlive) return;
             _rb.velocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+        }
+
+        public virtual void ReviveReset()
+        {
+            IsAlive = true;
         }
     }
 }

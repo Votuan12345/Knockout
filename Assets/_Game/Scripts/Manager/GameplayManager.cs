@@ -28,4 +28,24 @@ public class GameplayManager : Singleton<GameplayManager>
     {
         OnTierChange?.Invoke(tier);
     }
+
+    public void OnReviveDecision(bool acceptRevive)
+    {
+        matchGameController.OnReviveDecision(acceptRevive);
+    }
+    
+    public void SetUpRestartGame()
+    {
+        matchGameController.SetupBeforeStartGame();
+    }
+
+    public void RestartGame()
+    {
+        matchGameController.StartMatch();
+    }
+
+    public void ReturnToHome()
+    {
+        
+    }
 }

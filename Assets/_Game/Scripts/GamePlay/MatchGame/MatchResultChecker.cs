@@ -24,6 +24,9 @@ public class MatchResultChecker : MonoBehaviour
         this.player = penguinPlayerController;
         
         player.OnDeath += HandlePlayerDeath;
+        
+        foreach (var npc in npcs)
+            npc.OnDeath += HandleNpcDeath;
     }
     
     private void HandlePlayerDeath()
@@ -31,6 +34,7 @@ public class MatchResultChecker : MonoBehaviour
         OnResultChanged?.Invoke(MatchResult.PlayerLose);
     }
     
+    [Button("Check Win/Lose")]
     private void HandleNpcDeath()
     {
         bool allDead = true;
@@ -38,7 +42,13 @@ public class MatchResultChecker : MonoBehaviour
             if (npc.IsAlive) { allDead = false; break; }
 
         if (allDead)
-            OnResultChanged?.Invoke(MatchResult.PlayerWin);
+        {
+            if (player.IsAlive)
+            {
+                OnResultChanged?.Invoke(MatchResult.PlayerWin);
+            }
+            else OnResultChanged?.Invoke(MatchResult.PlayerLose);
+        }
     }
     
     public MatchResult CheckResult()

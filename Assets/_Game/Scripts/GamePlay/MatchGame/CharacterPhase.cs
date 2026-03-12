@@ -6,8 +6,6 @@ public class CharacterPhase : MonoBehaviour
 {
     public async UniTask Run(CancellationToken token)
     {
-        GameplayManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
-
         //await Countdown(12, token);
         await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.CharacterCountdown, 12f, 0f);
         GameplayUIManager.Instance.InGameUI.ShowCharacterPhaseUI(false);

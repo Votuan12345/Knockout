@@ -16,6 +16,10 @@ public class ArenaShrinkSystem : MonoBehaviour
     private readonly List<ArenaTile> _warningTiles = new();
     private readonly HashSet<PenguinController> pushedPenguins = new HashSet<PenguinController>();
     
+    // _snapshot => Revive
+    private int _snapshotRing = 0;
+    private Dictionary<Vector2Int, TileSnapshot> _tileSnapshot = new();
+    
     public int CurrentRing => _currentRing;
 
     public void Init(ArenaTileGrid grid)
@@ -84,6 +88,43 @@ public class ArenaShrinkSystem : MonoBehaviour
 
     public (int minX, int maxX, int minZ, int maxZ) GetCurrentBounds()
         => grid.GetBoundsAfterShrink(_currentRing);
+
+    #region Snapping
+    public void TakeSnapshot()
+    {
+        _snapshotRing = _currentRing;
+        _tileSnapshot.Clear();
+
+        foreach (var (pos, tile) in grid.GetTiles)
+        {
+            _tileSnapshot[pos] = new TileSnapshot
+            {
+                IsActive  = tile.IsActive,
+                IsWarning = tile.IsWarning
+            };
+        }
+    }
+    
+    public void RestoreSnapshot()
+    {
+        foreach (var t in _warningTiles) t.ResetWarning();
+        _warningTiles.Clear();
+
+        _currentRing = _snapshotRing;
+
+        foreach (var (pos, snapshot) in _tileSnapshot)
+        {
+            var tile = grid.GetTile(pos);
+            if (tile == null) continue;
+
+            tile.RestoreFromSnapshot(snapshot);
+            
+            if (snapshot.IsWarning)
+                _warningTiles.Add(tile);
+        }
+    }
+    
+    #endregion
     
     public void Restart()
     {

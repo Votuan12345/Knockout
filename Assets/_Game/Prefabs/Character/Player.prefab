@@ -42,7 +42,6 @@ GameObject:
   - component: {fileID: 2520054462922580614}
   - component: {fileID: 3578342238027280922}
   - component: {fileID: 2874749306992001145}
-  - component: {fileID: 2923385560549058228}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -106,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56a1ef23c349a3f439ce1ed7dee0e001, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  input: {fileID: 2923385560549058228}
+  input: {fileID: 0}
   cameraController: {fileID: 0}
   animator: {fileID: 3946369906027040830}
   checkGround: {fileID: 4046148174176115822}
@@ -126,24 +125,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   castDistance: 0.15
---- !u!114 &2923385560549058228
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8704765760639409365}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b2f1ff84c7dc8d4cb7d000ee2999bfa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Move: {x: 0, y: 0}
-  Look: {x: 0, y: 0}
-  Jump: 0
-  LookSensitivity: 0.22
-  AnalogMovement: 0
-  MoveJoystick: {fileID: 0}
 --- !u!1 &8832643751743842039
 GameObject:
   m_ObjectHideFlags: 0
@@ -187,21 +168,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: CFXR Magic Poof
-      objectReference: {fileID: 0}
-    - target: {fileID: 7286543453636614610, guid: 5c58cbc8faaa3654d9d6382677b591ec,
-        type: 3}
-      propertyPath: m_LocalScale.x
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7286543453636614610, guid: 5c58cbc8faaa3654d9d6382677b591ec,
-        type: 3}
-      propertyPath: m_LocalScale.y
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7286543453636614610, guid: 5c58cbc8faaa3654d9d6382677b591ec,
-        type: 3}
-      propertyPath: m_LocalScale.z
-      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7286543453636614610, guid: 5c58cbc8faaa3654d9d6382677b591ec,
         type: 3}
@@ -252,11 +218,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7286543453636614610, guid: 5c58cbc8faaa3654d9d6382677b591ec,
-        type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

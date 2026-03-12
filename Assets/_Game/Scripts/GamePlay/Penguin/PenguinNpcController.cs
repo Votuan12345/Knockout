@@ -1,8 +1,10 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Cysharp.Threading.Tasks;
 using System.Threading;
+using Random = UnityEngine.Random;
 
 namespace Game.Penguin
 {
@@ -20,11 +22,13 @@ namespace Game.Penguin
         private Vector3 _chosenDirection;
         private Quaternion _targetRotation;
         private bool _isRotating;
-
+        
+        private CancellationTokenSource _deadCTS;
+        
         // =============================================
         // Public API
         // =============================================
-
+        
         public void SetTileGrid(ArenaTileGrid tileGrid)
         {
             grid = tileGrid;
@@ -41,6 +45,8 @@ namespace Game.Penguin
 
         public void ConfirmAndRotate()
         {
+            if(_chosenDirection == Vector3.zero)  return;
+            
             _targetRotation = Quaternion.LookRotation(_chosenDirection, Vector3.up);
             _isRotating = true;
         }
@@ -79,19 +85,28 @@ namespace Game.Penguin
 
         private async UniTaskVoid StartDeathSequence()
         {
-            var token = this.destroyCancellationToken;
-
+            _deadCTS?.Cancel();
+            _deadCTS?.Dispose();
+            
+            _deadCTS = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+            
             try
             {
-                gameObject.SetActive(false);
-
-                await UniTask.Delay(5000, cancellationToken: token);
+                await UniTask.Delay(5000, cancellationToken: _deadCTS.Token);
 
                 gameObject.SetActive(false);
             }
             catch (System.OperationCanceledException)
             {
             }
+        }
+
+        public override void ReviveReset()
+        {
+            base.ReviveReset();
+            _deadCTS?.Cancel();
+            _deadCTS?.Dispose();
+            _deadCTS = null;
         }
     }
 }

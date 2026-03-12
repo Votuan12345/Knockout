@@ -398,7 +398,7 @@ GameObject:
   - component: {fileID: 2399277185005920157}
   - component: {fileID: 4455059397256673945}
   - component: {fileID: 7788968686656475648}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: AI
   m_TagString: Penguin
   m_Icon: {fileID: 0}
@@ -418,7 +418,6 @@ Transform:
   m_LocalScale: {x: 1.1868759, y: 1.1868759, z: 1.1868759}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 462017470882286550}
   - {fileID: 457772452133062328}
   - {fileID: 1507464692931835953}
   m_Father: {fileID: 0}
@@ -436,7 +435,7 @@ Animator:
   m_Controller: {fileID: 0}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -563,34 +562,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   forceMultiplier: 0.5
   minImpact: 1.5
---- !u!1 &7722466769206724721
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 462017470882286550}
-  m_Layer: 0
-  m_Name: PlayerCameraRoot (1)
-  m_TagString: CinemachineTarget
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &462017470882286550
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7722466769206724721}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.009568133, z: -0, w: 0.9999542}
-  m_LocalPosition: {x: 0.021344945, y: 1.1559758, z: -0.0032100899}
-  m_LocalScale: {x: 0.842548, y: 0.842548, z: 0.842548}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 742565970378641907}
-  m_LocalEulerAnglesHint: {x: -0, y: -1.096444, z: 0}

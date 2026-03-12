@@ -8,114 +8,263 @@ using UnityEngine;
 
 public class MatchGameController : MonoBehaviour
 {
-    [Header("References")] [SerializeField]
-    private CharacterPhase characterPhase;
-
+    [Header("References")] 
+    [SerializeField] private CharacterPhase characterPhase;
     [SerializeField] private PenguinPhase penguinPhase;
     [SerializeField, ReadOnly] private ArenaController arena;
     [SerializeField] private MatchResultChecker resultChecker;
     [SerializeField] private ArenaShrinkSystem arenaShrinkSystem;
     [SerializeField] private GameObject playerCharacter;
-    
+
+    [Header("Revive")] [SerializeField] private int maxReviveCount = 1;
+
     private CancellationTokenSource _cts;
-    private MatchState currentState;
+    private CancellationTokenSource _turnCts;
+    private UniTaskCompletionSource _reviveDecisionSource;
+    
     private MatchResult _pendingResult = MatchResult.None;
-    
+    private bool _isReviving = false;
+    private int _reviveCount = 0;
     private int _turn = 0;
-    private bool isRevive;
+
+    // Penguin snapshots
+    private IReadOnlyList<PenguinNpcController> _npcs;
+    private PenguinPlayerController             _penguinPlayer;
+    private PenguinSnapshot[]                   _npcSnapshots;
+    private PenguinSnapshot                     _playerSnapshot;
     
-    public void Initialize(ArenaController arena, IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController)
+    public void Initialize(ArenaController arena, IReadOnlyList<PenguinNpcController> penguinNpcs,
+        PenguinPlayerController penguinPlayerController)
     {
+        this._npcs = penguinNpcs;
+        this._penguinPlayer = penguinPlayerController;
+        _npcSnapshots  = new PenguinSnapshot[penguinNpcs.Count];
+        
         arenaShrinkSystem.Init(arena.Grid);
         this.arena = arena;
         this.arena.Init(arenaShrinkSystem, penguinNpcs, penguinPlayerController);
         penguinPhase.Init(penguinNpcs, penguinPlayerController);
         resultChecker.Init(penguinNpcs, penguinPlayerController);
         resultChecker.OnResultChanged += OnResultChanged;
-        
+
         foreach (var penguinNpcController in penguinNpcs)
         {
             penguinNpcController.Init();
             penguinNpcController.SetTileGrid(arena.Grid);
         }
-        
+
         penguinPlayerController.Init();
     }
 
     private void OnResultChanged(MatchResult result)
     {
-        if (_pendingResult != MatchResult.None) return; 
+        if (_pendingResult != MatchResult.None) return;
         
-        if (!isRevive && result == MatchResult.PlayerLose)
+        switch (result)
         {
+            case MatchResult.PlayerLose:
+                if (_reviveCount < maxReviveCount)
+                {
+                    _turnCts?.Cancel();
+                    _reviveDecisionSource = new UniTaskCompletionSource();
+                    GameplayUIManager.Instance.ReviveUI.Show();
+                }
+                else
+                {
+                    _pendingResult = result;
+                    _turnCts?.Cancel();
+                    _cts?.Cancel();
+                }
+                break;
             
+            case MatchResult.PlayerWin:
+                _pendingResult = result;
+                _turnCts.Cancel();
+                _cts?.Cancel();
+                break;
         }
-        
-        _pendingResult = result;
-        _cts?.Cancel();
     }
-    
+
     public void StartGame()
     {
-        _cts?.Cancel();
-        _cts?.Dispose();
-        _cts = new CancellationTokenSource();
-
-        RunMatchLoop(_cts.Token).Forget();
+        SetupBeforeStartGame();
+        StartMatch();
     }
 
-    private async UniTaskVoid RunMatchLoop(CancellationToken token)
+    public void SetupBeforeStartGame()
+    {
+        GameplayManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
+        if(!playerCharacter.activeSelf) playerCharacter.SetActive(true);
+        
+        _cts?.Cancel();
+        _cts?.Dispose();
+        _cts = new CancellationTokenSource(); 
+    }
+
+    public void StartMatch()
+    {
+        RunMatchLoop(_cts.Token).Forget();
+    }
+    
+    private async UniTaskVoid RunMatchLoop(CancellationToken matchToken)
     {
         _pendingResult = MatchResult.None;
-        isRevive = false;
-        
+        _isReviving = false;
+        _reviveCount = 0;
+        _turn = 0;
+
         arenaShrinkSystem.Restart();
-        playerCharacter.SetActive(true);
-        
+
         await penguinPhase.DisablePenguins();
-        
-        await characterPhase.Run(token);
-        
+
+        await characterPhase.Run(matchToken);
+
         playerCharacter.SetActive(false);
         penguinPhase.EnablePenguins();
-
-        _turn = 0;
 
         while (true)
         {
             _turn++;
-
+            
+            arenaShrinkSystem.TakeSnapshot();
+            TakePenguinSnapshot();
+            
+            _turnCts?.Dispose();
+            _turnCts = CancellationTokenSource.CreateLinkedTokenSource(matchToken);
+            
             try
             {
-                await penguinPhase.RunTurn(token);
-                await arena.OnTurnEnd(_turn, token);
+                await penguinPhase.RunTurn(_turnCts.Token);
+                await arena.OnTurnEnd(_turn, _turnCts.Token);
             }
             catch (System.OperationCanceledException)
             {
+                // Match cancel → game over
+                if (matchToken.IsCancellationRequested) break;
+
+                if (_reviveDecisionSource != null)
+                {
+                    await _reviveDecisionSource.Task;
+                    _reviveDecisionSource = null;
+                }
+                
+                // Turn cancel → revive
+                if (_isReviving)
+                {
+                    await DoRevive(matchToken);
+                    continue;
+                }
+
                 break;
             }
         }
-        
+
         if (_pendingResult != MatchResult.None)
             await HandleGameOver(_pendingResult, CancellationToken.None);
     }
+
+    // button call
+    public void OnReviveDecision(bool acceptRevive)
+    {
+        if (acceptRevive)
+        {
+            _isReviving = true;
+            _reviveCount++;
+        }
+        else
+        {
+            _pendingResult = MatchResult.PlayerLose;
+            _turnCts?.Cancel();
+            _cts?.Cancel();
+        }
+        
+        _reviveDecisionSource?.TrySetResult();
+    }
+    
+    private async UniTask DoRevive(CancellationToken matchToken)
+    {
+        // delay 1 frame => top unitask
+        await UniTask.Yield(matchToken);
+
+        // Restore map
+        arenaShrinkSystem.RestoreSnapshot();
+
+        // Restore penguin
+        RestorePenguinSnapshot();
+
+        // Reset state
+        _isReviving    = false;
+        _pendingResult = MatchResult.None;
+        _turn--;
+    }
+    
+    #region Penguin Snapshot
+    private void TakePenguinSnapshot()
+    {
+        var prb = _penguinPlayer.Rigidbody;
+        _playerSnapshot = new PenguinSnapshot
+        {
+            Position = prb.position,
+            Rotation = prb.rotation,
+            IsAlive = true
+        };
+
+        for (int i = 0; i < _npcs.Count; i++)
+        {
+            var rb = _npcs[i].Rigidbody;
+            _npcSnapshots[i] = new PenguinSnapshot
+            {
+                Position = rb.position,
+                Rotation = rb.rotation,
+                IsAlive = _npcs[i].IsAlive
+            };
+        }
+    }
+    
+    private void RestorePenguinSnapshot()
+    {
+        RestorePenguin(_penguinPlayer.Rigidbody, _playerSnapshot);
+        _penguinPlayer.ReviveReset();
+
+        for (int i = 0; i < _npcs.Count; i++)
+        {
+            if(!_npcSnapshots[i].IsAlive)  continue;
+            RestorePenguin(_npcs[i].Rigidbody, _npcSnapshots[i]);
+            _npcs[i].ReviveReset();
+        }
+    }
+
+    private static void RestorePenguin(Rigidbody rb, PenguinSnapshot snap)
+    {
+        rb.velocity        = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.MovePosition(snap.Position);
+        rb.MoveRotation(snap.Rotation);
+    }
+    #endregion
 
     private async UniTask HandleGameOver(MatchResult result, CancellationToken token)
     {
         //await penguinPhase.DisablePenguins();
         GameLogger.Log(result.ToString());
         //await characterPhase.ReturnToCharacter(token);
+
+        if (result == MatchResult.PlayerWin)
+        {
+            GameplayUIManager.Instance.WinUI.Show();
+        }
+        else if (result == MatchResult.PlayerLose)
+        {
+            GameplayUIManager.Instance.LoseUI.Show();
+        }
     }
-    
+
     private void OnDestroy()
     {
         resultChecker.OnResultChanged -= OnResultChanged;
         _cts?.Cancel();
         _cts?.Dispose();
-    }
-
-    private void Revive()
-    {
-        
+        _turnCts?.Cancel();
+        _turnCts?.Dispose();
     }
 }

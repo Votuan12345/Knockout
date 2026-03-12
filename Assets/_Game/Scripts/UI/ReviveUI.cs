@@ -1,0 +1,38 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class ReviveUI : PopupUI
+{
+    [SerializeField] private Button noThanksButton;
+    [SerializeField] private Button reviveButton;
+    
+    private void Start()
+    {
+        noThanksButton.onClick.AddListener(() => OnClickNoThanksButton());
+        reviveButton.onClick.AddListener(() => OnClickReviveButton());
+    }
+
+    private void OnClickNoThanksButton()
+    {
+        Time.timeScale = 1;
+        GameplayManager.Instance.OnReviveDecision(false);
+        Hide();
+    }
+
+    private void OnClickReviveButton()
+    {
+        Time.timeScale = 1; 
+        GameplayManager.Instance.OnReviveDecision(true);
+        Hide();
+    }
+
+    public override void Show(Action callback = null)
+    {
+        Time.timeScale = 0;
+        base.Show(callback);
+    }
+    
+}

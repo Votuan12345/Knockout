@@ -19,6 +19,8 @@ public class ArenaTile : MonoBehaviour
     private Vector3 _originalPosition;
 
     public bool IsActive { get; private set; } = true;
+    public bool IsWarning { get; private set; } = false;
+    
     public Vector3 WorldPosition => transform.position;
 
     private void Awake()
@@ -30,11 +32,13 @@ public class ArenaTile : MonoBehaviour
 
     public void ShowWarning()
     {
+        IsWarning = true;
         rend.sharedMaterial = warningMaterial;
     }
 
     public void ResetWarning()
     {
+        IsWarning = false;
         if (rend.sharedMaterial != _originalMaterial)
             rend.sharedMaterial = _originalMaterial;
     }
@@ -95,7 +99,7 @@ public class ArenaTile : MonoBehaviour
             Vector3 penguinTarget = penguin.Rigidbody.position + pushOffset;
             penguinTarget.y = penguin.Rigidbody.position.y;
 
-            PushPenguinSmooth(penguin, penguinTarget, duration, token).Forget();
+            PushPenguinSmooth(penguin, penguinTarget, duration, token);
         }
 
         // Animate tile
@@ -115,32 +119,59 @@ public class ArenaTile : MonoBehaviour
         transform.position = WorldPosition;
     }
 
-    private static async UniTaskVoid PushPenguinSmooth(
+    private static void PushPenguinSmooth(
         PenguinController penguin,
         Vector3 targetPos,
         float duration,
         CancellationToken token)
     {
-        float elapsed = 0f;
-        Vector3 startPos = penguin.Rigidbody.position;
+        penguin.Rigidbody.isKinematic = true;
+        penguin.Rigidbody.useGravity  = false;
 
-        while (elapsed < duration)
+        penguin.transform
+            .DOMove(targetPos, duration)
+            .SetEase(Ease.InCubic)
+            .SetLink(penguin.gameObject)
+            .OnKill(() =>
+            {
+                if (penguin == null) return;
+                penguin.Rigidbody.isKinematic = false;
+                penguin.Rigidbody.useGravity  = true;
+            })
+            .OnComplete(() =>
+            {
+                penguin.Rigidbody.isKinematic = false;
+                penguin.Rigidbody.useGravity  = true;
+            });
+
+        // ✅ Handle token cancel → kill tween
+        token.Register(() =>
         {
-            await UniTask.Yield(PlayerLoopTiming.FixedUpdate, token);
-            elapsed += Time.fixedDeltaTime;
-
-            float t = Mathf.Clamp01(elapsed / duration);
-            Vector3 next = Vector3.Lerp(startPos, targetPos, t);
-            next.y = penguin.Rigidbody.position.y;
-
-            penguin.Rigidbody.MovePosition(next);
-        }
-
-        Vector3 final = targetPos;
-        final.y = penguin.Rigidbody.position.y;
-        penguin.Rigidbody.MovePosition(final);
+            if (penguin == null) return;
+            DOTween.Kill(penguin.transform);
+        });
     }
 
+    public void RestoreFromSnapshot(TileSnapshot snapshot)
+    {
+        DOTween.Kill(transform);
+
+        // Restore transform
+        if(transform.localScale != _originalScale) transform.localScale = _originalScale;
+        if(transform.position != _originalPosition) transform.position   = _originalPosition;
+
+        // Restore active state
+        IsActive = snapshot.IsActive;
+        if(tileCollider.enabled != snapshot.IsActive) tileCollider.enabled = snapshot.IsActive;
+        if(rend.enabled != snapshot.IsActive) rend.enabled = snapshot.IsActive;
+
+        // Restore warning state
+        if (snapshot.IsWarning)
+            ShowWarning();
+        else
+            ResetWarning();
+    }
+    
     public void Restart()
     {
         DOTween.Kill(transform);
@@ -148,8 +179,10 @@ public class ArenaTile : MonoBehaviour
         IsActive = true;
         if (!tileCollider.enabled) tileCollider.enabled = true;
         if (!rend.enabled) rend.enabled = true;
-        if (transform.localScale != _originalPosition) transform.localScale = _originalScale;
-        if (transform.localPosition != _originalPosition) transform.position = _originalPosition;
+        if (transform.localScale != _originalScale)
+            transform.localScale = _originalScale;
+        if (transform.position != _originalPosition)
+            transform.position = _originalPosition;
 
         ResetWarning();
     }

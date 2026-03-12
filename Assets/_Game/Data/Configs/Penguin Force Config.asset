@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minTier: 1
   maxTier: 9
-  baseForce: 5
+  baseForce: 6.5
   tierMultiplier: 1.2
