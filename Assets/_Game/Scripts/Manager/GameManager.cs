@@ -7,14 +7,77 @@ using System;
 public class GameManager : Singleton<GameManager>
 {
     [SerializeField] private bool enableLog = true;
+    [SerializeField] private OutfitDatabaseSO outfitDatabase;
+    [SerializeField] private ArrowSkinDatabaseSO arrowSkinDatabase;
+    [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabase;
     
     public MapId CurrentMapId { get; private set; } = MapId.IceArena;
-
+    public PlayerData PlayerData { get; private set; }
+    
     protected override void Awake()
     {
         base.Awake();
         DontDestroyOnLoad(gameObject);
         
         GameLogger.EnableLogging = enableLog;
+    }
+
+    private void Start()
+    {
+        PlayerData = DataManager.Instance.PlayerData;
+    }
+
+    public void EquipSkin(string id, SkinType type)
+    {
+        switch (type)
+        {
+            case SkinType.ArrowSkin:
+                PlayerData.SetEquippedArrowSkinId(id);
+                break;
+            case SkinType.CharacterSkin:
+                PlayerData.SetEquippedOutfitId(id);
+                break;
+            case SkinType.PenguinSkin:
+                PlayerData.SetEquippedPenguinSkinId(id);
+                break;
+        }
+    }
+
+    public void UnlockSkin(string id, SkinType type)
+    {
+        switch (type)
+        {
+            case SkinType.ArrowSkin:
+                var arrowSkin = DataManager.Instance.GetArrowSkin(id);
+                var arrowConfig = arrowSkinDatabase.GetById(arrowSkin.Id);
+
+                arrowSkin.AddAdsProgress(1, arrowConfig);
+                if (arrowSkin.IsUnlocked(arrowConfig))
+                {
+                    PlayerData.SetEquippedArrowSkinId(id);
+                }
+                break;
+            case SkinType.CharacterSkin:
+                var outfit = DataManager.Instance.GetOutfit(id);
+                var outfitConfig = outfitDatabase.GetById(outfit.Id);
+                
+                outfit.AddAdsProgress(1, outfitConfig);
+                if (outfit.IsUnlocked(outfitConfig))
+                {
+                    PlayerData.SetEquippedOutfitId(id);
+                }
+                
+                break;
+            case SkinType.PenguinSkin:
+                var penguinSkin = DataManager.Instance.GetPenguinSkin(id);
+                var penguinConfig = penguinSkinDatabase.GetById(penguinSkin.Id);
+                
+                penguinSkin.AddAdsProgress(1, penguinConfig);
+                if (penguinSkin.IsUnlocked(penguinConfig))
+                {
+                    PlayerData.SetEquippedPenguinSkinId(id);
+                }
+                break;
+        }
     }
 }

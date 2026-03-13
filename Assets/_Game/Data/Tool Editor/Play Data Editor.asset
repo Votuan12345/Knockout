@@ -17,6 +17,6 @@ MonoBehaviour:
     isMusicOn: 1
     isVibrateOn: 1
     money: 0
-    equippedOutfitId: 
+    equippedOutfitId: o1
     equippedPenguinSkinId: 
-    equippedArrowSkinId: 
+    equippedArrowSkinId: a1

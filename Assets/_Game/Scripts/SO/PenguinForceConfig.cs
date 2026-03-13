@@ -6,7 +6,7 @@ public class PenguinForceConfig : ScriptableObject
     public int minTier = 1;
     public int maxTier = 9;
 
-    public float baseForce = 6.5f;
+    public float baseForce = 5.5f;
 
     public float tierMultiplier = 1.2f;
 

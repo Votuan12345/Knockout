@@ -15,4 +15,5 @@ MonoBehaviour:
   id: p1
   icon: {fileID: 0}
   background: {fileID: 0}
+  type: 2
   adsToUnlock: 0

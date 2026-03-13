@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class SkinDatabaseSO<T> : ScriptableObject, ISkinDatabase
+public abstract class SkinDatabaseSO<T> : SkinDatabaseSOBase
     where T : SkinDataSO
 {
     [SerializeField] private List<T> skins = new();
@@ -33,20 +33,28 @@ public abstract class SkinDatabaseSO<T> : ScriptableObject, ISkinDatabase
             _idMap.Add(skin.Id, skin);
         }
     }
-
-    public T GetById(string id)
+    
+    public IReadOnlyList<T> GetAllTyped() => skins;
+    
+    public T GetByIdTyped(string id)
     {
         if (string.IsNullOrEmpty(id)) return null;
         if (_idMap == null) Build();
-
         _idMap.TryGetValue(id, out var skin);
         return skin;
     }
     
-    public T GetFirst() => skins.Count > 0 ? skins[0] : null;
+    public override IReadOnlyList<SkinDataSO> GetAll()
+        => skins as IReadOnlyList<SkinDataSO> ?? new List<SkinDataSO>(skins);
     
-    public IReadOnlyList<T> GetAll() => skins;
-    
-    IReadOnlyList<SkinDataSO> ISkinDatabase.GetAll() => skins as IReadOnlyList<SkinDataSO>
-                                                        ?? new List<SkinDataSO>(skins);
+    public override SkinDataSO GetById(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        if (_idMap == null) Build();
+        _idMap.TryGetValue(id, out var skin);
+        return skin;
+    }
+
+    public override SkinDataSO GetFirst()
+        => skins.Count > 0 ? skins[0] : null;
 }

@@ -214,7 +214,7 @@ public class DataManager : Singleton<DataManager>
 
     private OutfitDataSO GetDefaultFreeOutfitSO()
     {
-        foreach (var so in outfitDatabaseSO.GetAll())
+        foreach (var so in outfitDatabaseSO.GetAllTyped())
         {
             if (so.IsFree)
                 return so;

@@ -24,7 +24,7 @@ namespace Game.Player
         [SerializeField] private PlayerEvents events;
         [SerializeField] private GameObject smokeEffect;
         
-        [SerializeField] private Transform deadPoint;
+        [SerializeField] private PlayerOutFitManager outfitManager;
         
         [Header("Movement")]
         public float baseSpeed = 6f;
@@ -82,6 +82,8 @@ namespace Game.Player
             PlayerFsm = new PlayerStateMachine(this, animator);
 
             PlayerFsm.ChangeState(PlayerFsm.IdleState);
+            
+            outfitManager.Init();
         }
 
         public void SetId(string id)

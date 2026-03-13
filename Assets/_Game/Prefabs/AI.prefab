@@ -394,10 +394,9 @@ GameObject:
   - component: {fileID: 5203897018784109571}
   - component: {fileID: 2170022291948213311}
   - component: {fileID: 983700511805891740}
-  - component: {fileID: 2763392046458078196}
   - component: {fileID: 2399277185005920157}
   - component: {fileID: 4455059397256673945}
-  - component: {fileID: 7788968686656475648}
+  - component: {fileID: 1154257687960349804}
   m_Layer: 8
   m_Name: AI
   m_TagString: Penguin
@@ -435,7 +434,7 @@ Animator:
   m_Controller: {fileID: 0}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 0
+  m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -452,8 +451,8 @@ Rigidbody:
   m_GameObject: {fileID: 6330135563364062644}
   serializedVersion: 4
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.2
+  m_Drag: 0.5
+  m_AngularDrag: 2
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -487,33 +486,12 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.3297866
   m_Height: 1.3727872
   m_Direction: 1
   m_Center: {x: 0.013019351, y: 0.7004843, z: 0.007254398}
---- !u!65 &2763392046458078196
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6330135563364062644}
-  m_Material: {fileID: 13400000, guid: befd2ed2c3d5ac14d83cf317660e76ec, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.7548136, y: 1.2041104, z: 0.6414984}
-  m_Center: {x: 0.008896133, y: 0.58097976, z: 0.014443836}
 --- !u!114 &2399277185005920157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -548,7 +526,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   maxRetryCount: 8
---- !u!114 &7788968686656475648
+--- !u!114 &1154257687960349804
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

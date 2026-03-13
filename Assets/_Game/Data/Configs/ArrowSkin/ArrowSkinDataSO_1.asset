@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ArrowSkinDataSO_1
   m_EditorClassIdentifier: 
   id: a1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8fd87874da8adb343853cd09926896c7, type: 3}
   background: {fileID: 0}
+  type: 1
   adsToUnlock: 0

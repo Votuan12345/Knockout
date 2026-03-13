@@ -1,7 +1,10 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 [CreateAssetMenu(
     menuName = "DataConfig/Skin/Arrow Skin",
     fileName = "ArrowSkinDataSO_"
 )]
-public class ArrowSkinDataSO : SkinDataSO { }
+public class ArrowSkinDataSO : SkinDataSO
+{
+}

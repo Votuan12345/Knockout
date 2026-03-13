@@ -20,6 +20,9 @@ public class PlayerData
     public bool IsMusicOn { get => isMusicOn; set => isMusicOn = value; }
     public bool IsVibrateOn { get => isVibrateOn; set => isVibrateOn = value; }
     public int Money => money;
+    public string EquippedOutfitId => equippedOutfitId;
+    public string EquippedPenguinSkinId => equippedPenguinSkinId;
+    public string EquippedArrowSkinId => equippedArrowSkinId;
     
     public PlayerData()
     {

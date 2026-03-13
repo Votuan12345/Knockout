@@ -12,4 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a6e8f8723907134ba41d76618476cab, type: 3}
   m_Name: OutfitDatabase
   m_EditorClassIdentifier: 
-  skins: []
+  skins:
+  - {fileID: 11400000, guid: b1868dfd776634c4482f4d96f6f6ce34, type: 2}
+  - {fileID: 11400000, guid: f6c71b38deea3f8499c716b587d4a0be, type: 2}
+  - {fileID: 11400000, guid: 79828b4e9661291488cb1f8a0bac8a45, type: 2}
+  - {fileID: 11400000, guid: a0ed0466055df304e8c787c4c7672b19, type: 2}
+  - {fileID: 11400000, guid: 39dfaaadd791a6c4fba394c5750a394c, type: 2}
+  - {fileID: 11400000, guid: e8a17954243fa044ba251cd6c32102a4, type: 2}
+  - {fileID: 11400000, guid: 8511a3d9cf20f0741bf40e3ca426b7f3, type: 2}
+  - {fileID: 11400000, guid: 161ce313459a41b459190f29f5c97b1b, type: 2}

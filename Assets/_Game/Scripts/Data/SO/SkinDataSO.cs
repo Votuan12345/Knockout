@@ -4,11 +4,14 @@ public abstract class SkinDataSO : ScriptableObject
 {
     [Header("Identity")]
     [SerializeField] private string id;
-
+    
     [Header("Visual")]
     [SerializeField] private Sprite icon;
     [SerializeField] private Sprite background;
 
+    [Header("Type")]
+    [SerializeField] private SkinType type;
+    
     [Header("Unlock")]
     [Tooltip("Number of ad views required to unlock. If 0, it's free.")]
     [SerializeField] private int adsToUnlock;
@@ -18,4 +21,5 @@ public abstract class SkinDataSO : ScriptableObject
     public Sprite Background     => background;
     public int    AdsToUnlock    => adsToUnlock;
     public bool   IsFree         => adsToUnlock <= 0;
+    public SkinType Type          => type;
 }
