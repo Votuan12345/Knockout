@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,17 +15,23 @@ public class SkinPanel : PopupUI
     private SkinTap _currentTap;
     private ItemSkinUI _currentEquippedUI;
     private GameObject _currentPreview;
+    private HomeNavigator navigator;
 
     // =============================================
     // Init
     // =============================================
 
-    public void Init()
+    public void Init(HomeNavigator navigator)
     {
-        exitButton.onClick.AddListener(() => Hide());
+        this.navigator = navigator;
+
+        exitButton.onClick.AddListener(() => this.navigator.GoToMenu());
 
         foreach (var tap in skinTaps)
+        {
+            tap.Init();
             tap.OnTapClicked += OnTapClicked;
+        }
         
         int maxCount = 0;
         foreach (var tap in skinTaps)
@@ -41,7 +48,7 @@ public class SkinPanel : PopupUI
             ShowTab(skinTaps[0]);
     }
 
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
         foreach (var tap in skinTaps)
             tap.OnTapClicked -= OnTapClicked;
@@ -199,4 +206,15 @@ public class SkinPanel : PopupUI
 
     private SkinDataSO GetSkinSO(string id)
         => _currentTap?.SkinDatabase.GetById(id);
+
+    public override void Show(Action callback = null)
+    {
+        base.Show(callback);
+        panel.SetActive(true);
+    }
+
+    public override void Hide(Action callback = null)
+    {
+        panel.SetActive(false);
+    }
 }

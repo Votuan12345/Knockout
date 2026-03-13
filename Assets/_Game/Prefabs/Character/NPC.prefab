@@ -100,10 +100,12 @@ MonoBehaviour:
   - {fileID: 2358629278339542496}
   - {fileID: 8269474261040205845}
   - {fileID: 603714132668567039}
+  - {fileID: 2076834879563125672}
   - {fileID: 123072634351899097}
   - {fileID: 8812910607987348192}
   - {fileID: 2552056695568188578}
   - {fileID: 2368095214599938390}
+  nameTxt: {fileID: 0}
 --- !u!1 &7983996303583684752
 GameObject:
   m_ObjectHideFlags: 0
@@ -385,6 +387,12 @@ GameObject:
 --- !u!1 &603714132668567039 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8355180728133297094, guid: 66813d6b1870b1943acd7c2c1d4e6537,
+    type: 3}
+  m_PrefabInstance: {fileID: 8904533820293049913}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2076834879563125672 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7440267663630450065, guid: 66813d6b1870b1943acd7c2c1d4e6537,
     type: 3}
   m_PrefabInstance: {fileID: 8904533820293049913}
   m_PrefabAsset: {fileID: 0}

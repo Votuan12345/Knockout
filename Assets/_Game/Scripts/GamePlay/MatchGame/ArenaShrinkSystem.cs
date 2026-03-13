@@ -11,8 +11,12 @@ public class ArenaShrinkSystem : MonoBehaviour
 
     [Header("Shrink Animation")]
     [SerializeField] private float shrinkDuration = 0.6f;
-
+    
+    [Header("Deactivate Animation")]
+    [SerializeField] private float deactivateDuration = 0.6f;
+    
     private int _currentRing = 0;
+    private IShrinkStrategy _strategy;
     private readonly List<ArenaTile> _warningTiles = new();
     private readonly HashSet<PenguinController> pushedPenguins = new HashSet<PenguinController>();
     
@@ -27,13 +31,35 @@ public class ArenaShrinkSystem : MonoBehaviour
         this.grid = grid;
     }
 
-    public void WarningNextRing()
+    public void WarningNextRing(IReadOnlyList<ArenaTile> tilesRandom = null)
+    {
+        foreach (var t in _warningTiles) t.ResetWarning();
+        _warningTiles.Clear();
+        
+        var tiles = _strategy?.GetNextTiles(grid)
+                    ?? grid.GetRingTiles(_currentRing++);
+        
+        _warningTiles.AddRange(tiles);
+        foreach (var t in _warningTiles) t.ShowWarning();
+    }
+    
+    public void SetStrategy(IShrinkStrategy strategy)
+    {
+        _strategy = strategy;
+    }
+
+    public async UniTask ShrinkDown(CancellationToken token)
     {
         foreach (var t in _warningTiles) t.ResetWarning();
         _warningTiles.Clear();
 
-        _warningTiles.AddRange(grid.GetRingTiles(_currentRing));
-        foreach (var t in _warningTiles) t.ShowWarning();
+        // Use strategy 
+        var tiles = _strategy?.GetTileShrinks()
+                    ?? grid.GetRingTiles(_currentRing++); // fallback ring
+
+        await UniTask.WhenAll(
+            tiles.Select(tile => tile.DeactivateAnimated(deactivateDuration, token))
+        );
     }
     
     public async UniTask Shrink(CancellationToken token)
@@ -48,6 +74,7 @@ public class ArenaShrinkSystem : MonoBehaviour
         await UniTask.Yield(token);
     }
     
+    #region Shrink
     public async UniTask ShrinkAnimated(IReadOnlyList<PenguinController> penguins, CancellationToken token)
     {
         foreach (var t in _warningTiles) t.ResetWarning();
@@ -86,6 +113,8 @@ public class ArenaShrinkSystem : MonoBehaviour
         return edge;
     }
 
+    #endregion
+    
     public (int minX, int maxX, int minZ, int maxZ) GetCurrentBounds()
         => grid.GetBoundsAfterShrink(_currentRing);
 

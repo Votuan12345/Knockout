@@ -70,7 +70,7 @@ public class PopupUI : MonoBehaviour
         }
     }
 
-    protected void OnDestroy()
+    protected virtual void OnDestroy()
     {
         main.DOKill();
     }

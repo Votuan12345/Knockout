@@ -25,7 +25,7 @@ public class SkinTap : MonoBehaviour
 
     public event Action<SkinTap> OnTapClicked;
 
-    private void Awake()
+    public void Init()
     {
         foreach (var preview in previewModels)
         {

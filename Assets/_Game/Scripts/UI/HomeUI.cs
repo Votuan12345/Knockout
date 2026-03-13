@@ -5,12 +5,10 @@ using UnityEngine;
 
 public class HomeUI : MonoBehaviour
 {
-    [SerializeField] private SkinPanel skinPanel;
-    
-    public SkinPanel SkinPanel => skinPanel;
-    
-    private void Awake()
+    [SerializeField] private HomeNavigator navigator;
+
+    private void Start()
     {
-        skinPanel.Init();
+        navigator.Init();
     }
 }

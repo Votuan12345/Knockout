@@ -1,5 +1,63 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &344491335742987092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1570169653565554472}
+  - component: {fileID: 7559965025651157468}
+  m_Layer: 7
+  m_Name: ArrowSkinManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1570169653565554472
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 344491335742987092}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7800867486828240165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7559965025651157468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 344491335742987092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d91c1b6e2b46107428ef1b9eb999189f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _arrows:
+  - so: {fileID: 11400000, guid: 2f1bc976ad4fb7042b25c10dd86d8f85, type: 2}
+    material: {fileID: 2100000, guid: 97e37c2a773ec9e41a9ed815aead684c, type: 2}
+  - so: {fileID: 11400000, guid: 5e599ccfd56965845a2192905216c7bc, type: 2}
+    material: {fileID: 2100000, guid: f46edbd1ca9de4649ae70d572f3a3179, type: 2}
+  - so: {fileID: 11400000, guid: 718302be172abd342a5ec104ebbda67f, type: 2}
+    material: {fileID: 2100000, guid: c51cadf6667e31e4f9cbab6ccd04fb56, type: 2}
+  - so: {fileID: 11400000, guid: 7b0cb708d32745845a2e933ad4dbaee0, type: 2}
+    material: {fileID: 2100000, guid: 327d141dbbdf42a4c8ed0597dc54b3ef, type: 2}
+  - so: {fileID: 11400000, guid: 4ce7c99447d6a7b43a06acaccc9fb870, type: 2}
+    material: {fileID: 2100000, guid: eba2b7b84a68e3b40a1cb65cbecbba17, type: 2}
+  - so: {fileID: 11400000, guid: de1eca8e3ceeab446a6be6ff8767c9da, type: 2}
+    material: {fileID: 2100000, guid: 947d7721d2563fc40a50deb7feb69643, type: 2}
+  ren: {fileID: 7202749443918805091}
 --- !u!1 &1880583682461875722
 GameObject:
   m_ObjectHideFlags: 0
@@ -451,6 +509,7 @@ Transform:
   - {fileID: 4069177563651740945}
   - {fileID: 3476016374796749426}
   - {fileID: 7861499368850554875}
+  - {fileID: 1570169653565554472}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 180, y: 2.3901858, z: 180}
 --- !u!95 &7573678919262292840

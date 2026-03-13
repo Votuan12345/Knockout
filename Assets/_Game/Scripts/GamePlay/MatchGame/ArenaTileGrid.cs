@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -114,6 +115,12 @@ public class ArenaTileGrid : MonoBehaviour
         Vector3 max = GridToWorld(new Vector2Int(gridSizeX - 1, gridSizeZ - 1));
         return (min + max) * 0.5f;
     }
+    
+    public IEnumerable<ArenaTile> GetAllActiveTiles()
+        => _tileMap.Values.Where(t => t.IsActive);
+
+    public int GetActiveTileCount()
+        => _tileMap.Values.Count(t => t.IsActive);
     
     // =============================================
     // Editor helper

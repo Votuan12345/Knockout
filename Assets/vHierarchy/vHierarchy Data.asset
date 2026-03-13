@@ -62,6 +62,6 @@ MonoBehaviour:
     globalId:
       globalObjectIdString: GlobalObjectId_V1-2-2bf56f3c468b19c4091b2fab351df995-1057019369-0
   bookmarkedScenePaths:
-  - Assets/_Game/Scenes/Main.unity
   - Assets/_Game/Scenes/Loading.unity
   - Assets/_Game/Scenes/Home.unity
+  - Assets/_Game/Scenes/Gameplay.unity

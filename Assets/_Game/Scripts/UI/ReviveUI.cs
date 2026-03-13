@@ -18,15 +18,15 @@ public class ReviveUI : PopupUI
     private void OnClickNoThanksButton()
     {
         Time.timeScale = 1;
-        GameplayManager.Instance.OnReviveDecision(false);
         Hide();
+        GameplayUIManager.Instance.OnReviveDecisionUI(false);
     }
 
     private void OnClickReviveButton()
     {
         Time.timeScale = 1; 
-        GameplayManager.Instance.OnReviveDecision(true);
         Hide();
+        GameplayUIManager.Instance.OnReviveDecisionUI(true);
     }
 
     public override void Show(Action callback = null)

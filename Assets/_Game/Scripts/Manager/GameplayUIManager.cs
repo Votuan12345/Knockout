@@ -36,4 +36,9 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
             fadeUI.FadeOut(duration: 0.4f, delay: 0.15f, onComplete: () => GameplayManager.Instance.RestartGame());
         });
     }
+    
+    public void OnReviveDecisionUI(bool acceptRevive)
+    {
+        GameplayManager.Instance.OnReviveDecision(acceptRevive);
+    }
 }

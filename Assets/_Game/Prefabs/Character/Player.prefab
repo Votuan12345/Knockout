@@ -1,5 +1,68 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &377700836676948102
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7878171856497854478}
+  - component: {fileID: 4699940775194069242}
+  m_Layer: 7
+  m_Name: FitOut
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7878171856497854478
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 377700836676948102}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2520054462922580614}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4699940775194069242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 377700836676948102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b6d1d48e08d4774980f13a0c3a07da0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerOutFits:
+  - fitout: {fileID: 1634490531580628285}
+    outfitData: {fileID: 11400000, guid: b1868dfd776634c4482f4d96f6f6ce34, type: 2}
+  - fitout: {fileID: 1819353154629581394}
+    outfitData: {fileID: 11400000, guid: f6c71b38deea3f8499c716b587d4a0be, type: 2}
+  - fitout: {fileID: 7117699964081863019}
+    outfitData: {fileID: 11400000, guid: 79828b4e9661291488cb1f8a0bac8a45, type: 2}
+  - fitout: {fileID: 4314487946977521449}
+    outfitData: {fileID: 11400000, guid: a0ed0466055df304e8c787c4c7672b19, type: 2}
+  - fitout: {fileID: 4059911413785381597}
+    outfitData: {fileID: 11400000, guid: 39dfaaadd791a6c4fba394c5750a394c, type: 2}
+  - fitout: {fileID: 4049036453658805867}
+    outfitData: {fileID: 11400000, guid: e8a17954243fa044ba251cd6c32102a4, type: 2}
+  - fitout: {fileID: 7658805337242925982}
+    outfitData: {fileID: 11400000, guid: 8511a3d9cf20f0741bf40e3ca426b7f3, type: 2}
+  - fitout: {fileID: 1218869287501211252}
+    outfitData: {fileID: 11400000, guid: 161ce313459a41b459190f29f5c97b1b, type: 2}
+  - fitout: {fileID: 313281337411975203}
+    outfitData: {fileID: 11400000, guid: a773ad74d994dee4ca14c84781135b50, type: 2}
 --- !u!1 &4276236858910900998
 GameObject:
   m_ObjectHideFlags: 0
@@ -65,6 +128,7 @@ Transform:
   - {fileID: 301552898162696664}
   - {fileID: 4046148174176115822}
   - {fileID: 8669691186631894088}
+  - {fileID: 7878171856497854478}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -180, y: 0, z: 180}
 --- !u!143 &3578342238027280922
@@ -111,7 +175,7 @@ MonoBehaviour:
   checkGround: {fileID: 4046148174176115822}
   events: {fileID: 4061943659989697549}
   smokeEffect: {fileID: 1501339196816183847}
-  deadPoint: {fileID: 0}
+  outfitManager: {fileID: 4699940775194069242}
   baseSpeed: 6
   rotationSmoothTime: 0.12
   speedChangeRate: 10
@@ -864,9 +928,63 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4061943659989697549}
   m_SourcePrefab: {fileID: 100100000, guid: 66813d6b1870b1943acd7c2c1d4e6537, type: 3}
+--- !u!1 &313281337411975203 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7440267663630450065, guid: 66813d6b1870b1943acd7c2c1d4e6537,
+    type: 3}
+  m_PrefabInstance: {fileID: 7140980243798918578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1218869287501211252 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8355180728133297094, guid: 66813d6b1870b1943acd7c2c1d4e6537,
+    type: 3}
+  m_PrefabInstance: {fileID: 7140980243798918578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1634490531580628285 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8482314157518866575, guid: 66813d6b1870b1943acd7c2c1d4e6537,
+    type: 3}
+  m_PrefabInstance: {fileID: 7140980243798918578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1819353154629581394 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8801862969271599072, guid: 66813d6b1870b1943acd7c2c1d4e6537,
+    type: 3}
+  m_PrefabInstance: {fileID: 7140980243798918578}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &3946369906027040830 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 6187252333110302092, guid: 66813d6b1870b1943acd7c2c1d4e6537,
+    type: 3}
+  m_PrefabInstance: {fileID: 7140980243798918578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4049036453658805867 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6568722715497677785, guid: 66813d6b1870b1943acd7c2c1d4e6537,
+    type: 3}
+  m_PrefabInstance: {fileID: 7140980243798918578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4059911413785381597 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6579310840813244271, guid: 66813d6b1870b1943acd7c2c1d4e6537,
+    type: 3}
+  m_PrefabInstance: {fileID: 7140980243798918578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4314487946977521449 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6411428634681879195, guid: 66813d6b1870b1943acd7c2c1d4e6537,
+    type: 3}
+  m_PrefabInstance: {fileID: 7140980243798918578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7117699964081863019 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 134824132341628121, guid: 66813d6b1870b1943acd7c2c1d4e6537,
+    type: 3}
+  m_PrefabInstance: {fileID: 7140980243798918578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7658805337242925982 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 671125757938728492, guid: 66813d6b1870b1943acd7c2c1d4e6537,
     type: 3}
   m_PrefabInstance: {fileID: 7140980243798918578}
   m_PrefabAsset: {fileID: 0}

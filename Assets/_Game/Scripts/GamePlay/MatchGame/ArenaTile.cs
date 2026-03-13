@@ -11,7 +11,8 @@ public class ArenaTile : MonoBehaviour
     [SerializeField] private Renderer rend;
     [SerializeField] private Collider tileCollider;
     [SerializeField] private Material warningMaterial;
-
+    [SerializeField] private float sinkDistance = 2f; 
+    
     public Vector2Int GridPos;
 
     private Material _originalMaterial;
@@ -42,7 +43,8 @@ public class ArenaTile : MonoBehaviour
         if (rend.sharedMaterial != _originalMaterial)
             rend.sharedMaterial = _originalMaterial;
     }
-
+    
+    #region Deactivate
     public void Deactivate()
     {
         IsActive = false;
@@ -50,6 +52,64 @@ public class ArenaTile : MonoBehaviour
         rend.enabled = false;
     }
 
+    public async UniTask DeactivateAnimated(float duration, CancellationToken token)
+    {
+        IsActive = false;
+        tileCollider.enabled = false;
+        
+        await SinkDown(duration, token);
+        // await UniTask.WhenAll(
+        //     FadeOut(duration, token),
+        //     SinkDown(duration, token)
+        // );
+
+        rend.enabled = false;
+        transform.position   = _originalPosition;
+        transform.localScale = _originalScale;
+    }
+
+    private async UniTask FadeOut(float duration, CancellationToken token)
+    {
+        var block = new MaterialPropertyBlock();
+        float elapsed = 0f;
+        
+        rend.GetPropertyBlock(block);
+        Color color = block.GetColor("_Color");
+        if (color == default) color = Color.white;
+
+        while (elapsed < duration)
+        {
+            await UniTask.Yield(PlayerLoopTiming.Update, token);
+            elapsed += Time.deltaTime;
+
+            float alpha = Mathf.Lerp(1f, 0f, elapsed / duration);
+            color.a = alpha;
+            block.SetColor("_Color", color);
+            rend.SetPropertyBlock(block);
+        }
+    }
+
+    private async UniTask SinkDown(float duration, CancellationToken token)
+    {
+        float elapsed     = 0f;
+        Vector3 startPos  = transform.position;
+        Vector3 targetPos = startPos + Vector3.down * sinkDistance;
+
+        while (elapsed < duration)
+        {
+            await UniTask.Yield(PlayerLoopTiming.Update, token);
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.Clamp01(elapsed / duration);
+            float ease = t * t * t;
+            transform.position = Vector3.Lerp(startPos, targetPos, ease);
+        }
+
+        transform.position = targetPos;
+    }
+
+    #endregion
+    #region Shrink
     public async UniTask ShrinkAndDeactivate(
         ShrinkEdge edge,
         float duration,
@@ -151,6 +211,7 @@ public class ArenaTile : MonoBehaviour
             DOTween.Kill(penguin.transform);
         });
     }
+#endregion
 
     public void RestoreFromSnapshot(TileSnapshot snapshot)
     {

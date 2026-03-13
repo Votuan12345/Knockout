@@ -14,3 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skins:
   - {fileID: 11400000, guid: 2f1bc976ad4fb7042b25c10dd86d8f85, type: 2}
+  - {fileID: 11400000, guid: 5e599ccfd56965845a2192905216c7bc, type: 2}
+  - {fileID: 11400000, guid: 718302be172abd342a5ec104ebbda67f, type: 2}
+  - {fileID: 11400000, guid: 7b0cb708d32745845a2e933ad4dbaee0, type: 2}
+  - {fileID: 11400000, guid: 4ce7c99447d6a7b43a06acaccc9fb870, type: 2}
+  - {fileID: 11400000, guid: de1eca8e3ceeab446a6be6ff8767c9da, type: 2}

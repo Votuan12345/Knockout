@@ -200,6 +200,58 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2782812199385334886
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4285438929048854545}
+  - component: {fileID: 1424661044330873260}
+  m_Layer: 8
+  m_Name: SkinArrow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4285438929048854545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2782812199385334886}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 742565970378641907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1424661044330873260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2782812199385334886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 639ae395086c40c58fc49f32ea5ee2d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ren: {fileID: 959776079833113686}
+  arrowSkinMaterials:
+  - {fileID: 2100000, guid: 97e37c2a773ec9e41a9ed815aead684c, type: 2}
+  - {fileID: 2100000, guid: eb896e60cda6b8a4380a8819f7c0a0a3, type: 2}
+  - {fileID: 2100000, guid: c51cadf6667e31e4f9cbab6ccd04fb56, type: 2}
+  - {fileID: 2100000, guid: 55efec77820b8d14cab4d24ee00bfcdc, type: 2}
+  - {fileID: 2100000, guid: eba2b7b84a68e3b40a1cb65cbecbba17, type: 2}
+  - {fileID: 2100000, guid: 947d7721d2563fc40a50deb7feb69643, type: 2}
 --- !u!1 &2981173920678122616
 GameObject:
   m_ObjectHideFlags: 0
@@ -419,6 +471,7 @@ Transform:
   m_Children:
   - {fileID: 457772452133062328}
   - {fileID: 1507464692931835953}
+  - {fileID: 4285438929048854545}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 180, y: 2.3901858, z: 180}
 --- !u!95 &5203897018784109571

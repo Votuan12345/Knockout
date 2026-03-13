@@ -1,0 +1,128 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using Sirenix.OdinInspector;
+using TMPro;
+using UnityEngine;
+using Random = Unity.Mathematics.Random;
+
+public class MatchmakingUI : PopupUI
+{
+    [Header("Slots")]
+    [SerializeField] private PlayerSlotUI[] playerSlots; 
+
+    [Header("UI")]
+    [SerializeField] private TextMeshProUGUI findingText; 
+
+    [Header("Config")]
+    [SerializeField] private float minDelay = 0.3f;
+    [SerializeField] private float maxDelay = 1.2f;
+
+    private HomeNavigator _navigator;
+    private CancellationTokenSource _cts;
+    private readonly List<int> randomOrder = new  List<int>();
+    private int totalPlayers;
+
+    public void Init(HomeNavigator navigator)
+    {
+        _navigator = navigator;
+        totalPlayers = playerSlots.Length;
+    }
+
+    [Button("Test")]
+    public override void Show(Action callback = null)
+    {
+        panel.SetActive(true);
+        StartMatchmaking();
+    }
+
+    public override void Hide(Action callback = null)
+    {
+        panel.SetActive(false);
+        _cts?.Cancel();
+        _cts?.Dispose();
+        _cts = null;
+    }
+
+    // =============================================
+    // Matchmaking
+    // =============================================
+
+    private void StartMatchmaking()
+    {
+        foreach (var slot in playerSlots)
+            slot.Reset();
+
+        UpdateText(0);
+
+        _cts?.Cancel();
+        _cts?.Dispose();
+        _cts = new CancellationTokenSource();
+
+        RunMatchmaking(_cts.Token).Forget();
+    }
+
+    private async UniTaskVoid RunMatchmaking(CancellationToken token)
+    {
+        playerSlots[0].SetFound();
+        UpdateText(1);
+        
+        randomOrder.Clear();
+        for (int i = 1; i < totalPlayers; i++)
+            randomOrder.Add(i);
+
+        // Shuffle Fisher-Yates
+        for (int i = randomOrder.Count - 1; i > 0; i--)
+        {
+            int rand = UnityEngine.Random.Range(0, i + 1);
+            (randomOrder[i], randomOrder[rand]) = (randomOrder[rand], randomOrder[i]);
+        }
+
+        int foundCount = 1;
+        foreach (int index in randomOrder)
+        {
+            float delay = UnityEngine.Random.Range(minDelay, maxDelay);
+            await UniTask.Delay(
+                System.TimeSpan.FromSeconds(delay),
+                cancellationToken: token
+            );
+
+            playerSlots[index].SetFound();
+            UpdateText(++foundCount);
+        }
+
+        await UniTask.Delay(500, cancellationToken: token);
+
+        SceneLoader.Instance.LoadScene(SceneId.Gameplay).Forget();
+    }
+
+    private void UpdateText(int found)
+    {
+        findingText.text = found >= totalPlayers
+            ? "Ready!"
+            : $"Finding... {found}/{totalPlayers}";
+    }
+
+    private void OnDisable()
+    {
+        _cts?.Cancel();
+        _cts?.Dispose();
+        _cts = null;
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        
+        _cts?.Cancel();
+        _cts?.Dispose();
+        _cts = null;
+    }
+
+    [Button("Find Player Slots")]
+    private void FindPlayerSlots()
+    {
+        playerSlots = GetComponentsInChildren<PlayerSlotUI>();
+    }
+}

@@ -1,41 +1,40 @@
-﻿// =============================================
-// SplashScreen.cs — UI Overlay, dùng DOTween fade
-// =============================================
+﻿using System;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SplashScreen : MonoBehaviour, ISplashScreen
 {
-    [SerializeField] private CanvasGroup canvasGroup;
-    [SerializeField] private float fadeDuration = 0.4f;
+    [SerializeField] private GameObject loadingScreen;
+    [SerializeField] private Image loadingBar;
+    [SerializeField] private float duration = 3f;
 
     private void Awake()
     {
-        canvasGroup.alpha          = 0f;
-        canvasGroup.blocksRaycasts = false;
+        loadingScreen.SetActive(false);
         DontDestroyOnLoad(gameObject);
+    }
 
-        // ✅ Tự đăng ký với SceneLoader
+    private void Start()
+    {
         SceneLoader.Instance.RegisterSplash(this);
     }
 
     public async UniTask Show(CancellationToken token)
     {
-        canvasGroup.blocksRaycasts = true;
-        await canvasGroup
-            .DOFade(1f, fadeDuration)
-            .SetEase(Ease.OutQuad)
+        loadingBar.fillAmount = 0;
+        loadingScreen.SetActive(true);
+        
+        await loadingBar
+            .DOFillAmount(1f, duration)
+            .SetEase(Ease.InQuad)
             .ToUniTask(cancellationToken: token);
     }
 
-    public async UniTask Hide(CancellationToken token)
+    public void Hide()
     {
-        await canvasGroup
-            .DOFade(0f, fadeDuration)
-            .SetEase(Ease.InQuad)
-            .ToUniTask(cancellationToken: token);
-        canvasGroup.blocksRaycasts = false;
+        loadingScreen.SetActive(false);
     }
 }

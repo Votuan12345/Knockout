@@ -6,45 +6,23 @@ using Game.Penguin;
 
 public class IceArena : ArenaController
 {
-    public enum IceMode { PullNoWarning, ShrinkWithWarning }
-
-    [SerializeField] private IceMode mode;
     [SerializeField] private float pullForce = 8f;
 
+    private RingShrinkStrategy _ringShrink = new();
+
+    public override void Init(ArenaShrinkSystem arenaShrinkSystem, IReadOnlyList<PenguinController> penguinNpcs, PenguinController pengunPlayer)
+    {
+        base.Init(arenaShrinkSystem, penguinNpcs, pengunPlayer);
+        shrink.SetStrategy(_ringShrink);
+    }
+    
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
-        if (mode == IceMode.PullNoWarning)
-            await HandlePull(token);
-        else
-            await HandleWarning(turn, token);
+        await HandlePull(token);
     }
 
-    // -----------------------------------------------
-    // Mode 1: Pull — animate co + đẩy penguin dần
-    // -----------------------------------------------
     private async UniTask HandlePull(CancellationToken token)
     {
         await shrink.ShrinkAnimated(_penguins, token);
-    }
-
-    // -----------------------------------------------
-    // Mode 2: Warning — Previous turn warning
-    // -----------------------------------------------
-    private bool _warningShown;
-
-    private async UniTask HandleWarning(int turn, CancellationToken token)
-    {
-        if (!_warningShown)
-        {
-            shrink.WarningNextRing();
-            _warningShown = true;
-        }
-        else
-        {
-            await shrink.Shrink(token);
-            _warningShown = false;
-        }
-
-        await UniTask.Yield(token);
     }
 }

@@ -17,7 +17,7 @@ namespace Game.Penguin
         [SerializeField] private LayerMask groundLayer;
         [SerializeField] private int maxRetryCount = 8;
         [ShowInInspector, ReadOnly] private ArenaTileGrid grid;
-
+        
         private PenguinAIDirectionEvaluator evaluator;
         private Vector3 _chosenDirection;
         private Quaternion _targetRotation;

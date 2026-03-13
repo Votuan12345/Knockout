@@ -2,7 +2,7 @@
 using System.Threading;
 using UnityEngine;
 
-public class VolcanoArena : ArenaController
+public class VolcanoArena : RandomArena
 {
     // Turn 1: warning | Turn 2: shrink | Turn 3: warning | Turn 4: shrink...
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
@@ -12,6 +12,6 @@ public class VolcanoArena : ArenaController
         if (isWarningTurn)
             shrink.WarningNextRing();
         else
-            await shrink.Shrink(token);
+            await shrink.ShrinkDown(token);
     }
 }

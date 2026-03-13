@@ -10,9 +10,11 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private OutfitDatabaseSO outfitDatabase;
     [SerializeField] private ArrowSkinDatabaseSO arrowSkinDatabase;
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabase;
+    [SerializeField] private VibrationManager vibrationManager;
     
-    public MapId CurrentMapId { get; private set; } = MapId.IceArena;
+    public MapId CurrentMapId { get; private set; } = MapId.SnowIsland;
     public PlayerData PlayerData { get; private set; }
+    public VibrationManager VibrationManager => vibrationManager;
     
     protected override void Awake()
     {
@@ -79,5 +81,10 @@ public class GameManager : Singleton<GameManager>
                 }
                 break;
         }
+    }
+
+    public void SetMapId(MapId mapId)
+    {
+        CurrentMapId = mapId;
     }
 }

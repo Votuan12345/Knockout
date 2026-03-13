@@ -1,12 +1,10 @@
-// =============================================
-// LoadingScene.cs — Tách hoàn toàn khỏi SceneLoader
-// =============================================
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class LoadingScene : MonoBehaviour
 {
@@ -33,25 +31,15 @@ public class LoadingScene : MonoBehaviour
 
     private async UniTaskVoid RunLoading(CancellationToken token)
     {
+        var sceneOp = SceneManager.LoadSceneAsync(SceneId.Home.ToString());
+        sceneOp.allowSceneActivation = false; 
+        
         await UniTask.WhenAll(
             ShowAds(token),
             FillLoadingBar(minLoadTime, token)
         );
-
-        // Tất cả xong → vào Home
-        // Không dùng SceneLoader vì không cần splash
-        //await SceneManager.LoadSceneAsync(SceneId.Home.ToString())
-            //.ToUniTask(cancellationToken: token);
-    }
-
-    // =============================================
-    // Init
-    // =============================================
-
-    private async UniTask InitSystems(CancellationToken token)
-    {
-        //await DataManager.Instance.InitAsync(token);
-        // await AssetLoader.PreloadAsync(token);
+        
+        sceneOp.allowSceneActivation = true;
     }
 
     // =============================================
@@ -60,7 +48,6 @@ public class LoadingScene : MonoBehaviour
 
     private async UniTask ShowAds(CancellationToken token)
     {
-        // Chờ đủ thời gian rồi mới show ads
         await UniTask.Delay(
             TimeSpan.FromSeconds(adsShowDelay),
             cancellationToken: token
