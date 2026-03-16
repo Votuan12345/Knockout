@@ -16,12 +16,14 @@ public class MatchGameController : MonoBehaviour
     [SerializeField] private ArenaShrinkSystem arenaShrinkSystem;
     [SerializeField] private GameObject playerCharacter;
 
-    [Header("Revive")] [SerializeField] private int maxReviveCount = 1;
+    [Header("Revive")] 
+    [SerializeField] private int maxReviveCount = 1;
 
     private CancellationTokenSource _cts;
     private CancellationTokenSource _turnCts;
     private UniTaskCompletionSource _reviveDecisionSource;
     
+    private Vector3 playerStartPosition;
     private MatchResult _pendingResult = MatchResult.None;
     private bool _isReviving = false;
     private int _reviveCount = 0;
@@ -54,6 +56,8 @@ public class MatchGameController : MonoBehaviour
         }
 
         penguinPlayerController.Init();
+
+        playerStartPosition = playerCharacter.transform.position;
     }
 
     private void OnResultChanged(MatchResult result)
@@ -94,6 +98,7 @@ public class MatchGameController : MonoBehaviour
     public void SetupBeforeStartGame()
     {
         GameplayManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
+        
         if(!playerCharacter.activeSelf) playerCharacter.SetActive(true);
         
         _cts?.Cancel();
@@ -120,6 +125,11 @@ public class MatchGameController : MonoBehaviour
         await characterPhase.Run(matchToken);
 
         playerCharacter.SetActive(false);
+        
+        if (playerCharacter.transform.position != playerStartPosition)
+        {
+            playerCharacter.transform.position = playerStartPosition;
+        }
         penguinPhase.EnablePenguins();
 
         while (true)

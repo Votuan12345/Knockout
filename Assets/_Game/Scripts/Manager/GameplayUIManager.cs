@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Sirenix.OdinInspector;
 
 public class GameplayUIManager : Singleton<GameplayUIManager>
 {
@@ -11,7 +12,9 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     [SerializeField] private ReviveUI reviveUI;
     [SerializeField] private LoseUI loseUI;
     [SerializeField] private WinUI winUI;
+    [SerializeField] private GachaShopUI gachaShopUI;
     
+    public GachaShopUI GachaShopUI => gachaShopUI;
     public ReviveUI ReviveUI => reviveUI;
     public InGameUI InGameUI => inGameUI;
     public FadeUI FadeUI => fadeUI;
@@ -20,7 +23,7 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     
     private void Start()
     {
-   
+        gachaShopUI.Init();
     }
 
     public void PlaySFXButton()
@@ -40,5 +43,11 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     public void OnReviveDecisionUI(bool acceptRevive)
     {
         GameplayManager.Instance.OnReviveDecision(acceptRevive);
+    }
+
+    [Button("Test Gacha")]
+    public void TestGacha()
+    {
+        gachaShopUI.Show();
     }
 }

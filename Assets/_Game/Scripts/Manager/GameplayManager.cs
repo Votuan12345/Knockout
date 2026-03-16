@@ -9,6 +9,7 @@ public class GameplayManager : Singleton<GameplayManager>
     [SerializeField] private CameraSwitcher cameraSwitcher;
     [SerializeField] private CameraController cameraController;
     [SerializeField] private MatchGameController matchGameController;
+    [SerializeField] private Camera cameraRender;
     [SerializeField] private MapManager mapManager;
     
     public event Action<int> OnTierChange;
@@ -47,5 +48,10 @@ public class GameplayManager : Singleton<GameplayManager>
     public void ReturnToHome()
     {
         SceneLoader.Instance.LoadScene(SceneId.Home);
+    }
+
+    public void ShowCameraRender(bool show)
+    {
+        cameraRender.gameObject.SetActive(show);
     }
 }

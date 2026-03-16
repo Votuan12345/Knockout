@@ -83,8 +83,45 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
+    public void UnlockSkinDirect(string id, SkinType type)
+    {
+        switch (type)
+        {
+            case SkinType.CharacterSkin:
+                var outfit = DataManager.Instance.GetOutfit(id);
+                var outfitSO = outfitDatabase.GetById(id);
+                if (!outfit.IsUnlocked(outfitSO))
+                    outfit.ForceUnlock(); 
+                break;
+            case SkinType.ArrowSkin:
+                var arrow = DataManager.Instance.GetArrowSkin(id);
+                var arrowSO = arrowSkinDatabase.GetById(id);
+                if (!arrow.IsUnlocked(arrowSO))
+                    arrow.ForceUnlock();
+                break;
+            case SkinType.PenguinSkin:
+                var penguin = DataManager.Instance.GetPenguinSkin(id);
+                var penguinSO = penguinSkinDatabase.GetById(id);
+                if (!penguin.IsUnlocked(penguinSO))
+                    penguin.ForceUnlock();
+                break;
+        }
+    }
+    
     public void SetMapId(MapId mapId)
     {
         CurrentMapId = mapId;
+    }
+    
+
+    public SkinDataSO GetSkinSO(string id, SkinType type)
+    {
+        return type switch
+        {
+            SkinType.CharacterSkin => outfitDatabase.GetById(id),
+            SkinType.ArrowSkin     => arrowSkinDatabase.GetById(id),
+            SkinType.PenguinSkin   => penguinSkinDatabase.GetById(id),
+            _                      => null
+        };
     }
 }

@@ -69,5 +69,15 @@ public class PlayerData
     {
         this.equippedArrowSkinId = equippedArrowSkinId;
     }
+
+    public void AddMoney(int value)
+    {
+        money = Mathf.Clamp(money + value, 0, int.MaxValue);
+    }
+
+    public void SpendMoney(int value)
+    {
+        money = Mathf.Clamp(money - value, 0, int.MaxValue);
+    }
 }
 

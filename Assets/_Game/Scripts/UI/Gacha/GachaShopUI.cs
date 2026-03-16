@@ -1,0 +1,174 @@
+﻿using System;
+using System.Collections.Generic;
+using DG.Tweening;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class GachaShopUI : PopupUI
+{
+    [Header("References")]
+    [SerializeField] private GachaDatabaseSO database;
+    [SerializeField] private GachaTierUI tierPrefab;
+    [SerializeField] private RectTransform scrollContent;
+    [SerializeField] private GachaOpenUI gachaOpenUI;
+    [SerializeField] private RectTransform gachaContentPanel;
+    [SerializeField] private Button closeButton;
+    
+    [Header("Tabs")]
+    [SerializeField] private List<GachaTabUI> tabs;
+
+    [Header("Coin")]
+    [SerializeField] private TextMeshProUGUI coinText;
+
+    private readonly List<GachaTierUI> _tierUIs = new();
+    private GachaTabType _currentTab = GachaTabType.Penguin;
+
+    // =============================================
+    // Init
+    // =============================================
+
+    private void Start()
+    {
+        closeButton.onClick.AddListener(() => Hide());
+    }
+
+    public void Init()
+    {
+        if (tabs != null && tabs.Count > 0)
+        {
+            foreach (var tab in tabs)
+                tab.OnTabClicked += SwitchTab;
+        }
+    }
+
+    public override void Show(System.Action callback = null)
+    {
+        Time.timeScale = 0f;
+        base.Show(callback);
+        RefreshCoin();
+        SwitchTab(_currentTab);
+    }
+
+    public override void Hide(System.Action callback = null)
+    {
+        base.Hide(callback);
+        Time.timeScale = 1f;
+    }
+
+    private void OnDestroy()
+    {
+        foreach (var tab in tabs)
+            tab.OnTabClicked -= SwitchTab;
+
+        foreach (var tier in _tierUIs)
+            tier.OnGachaClicked -= OnGachaClicked;
+    }
+
+    // =============================================
+    // Tab
+    // =============================================
+
+    private void SwitchTab(GachaTabType type)
+    {
+        _currentTab = type;
+
+        if (tabs != null && tabs.Count > 0)
+        {
+            foreach (var tab in tabs)
+                tab.SetActive(tab.Type == type);
+        }
+
+        RefreshTierList(database.GetTiers(type));
+    }
+
+    // =============================================
+    // Tier list
+    // =============================================
+
+    private void RefreshTierList(List<GachaTierSO> tiers)
+    {
+        while (_tierUIs.Count < tiers.Count)
+        {
+            var ui = Instantiate(tierPrefab, scrollContent);
+            ui.OnGachaClicked += OnGachaClicked;
+            _tierUIs.Add(ui);
+        }
+
+        for (int i = 0; i < tiers.Count; i++)
+        {
+            _tierUIs[i].Setup(tiers[i]);
+            _tierUIs[i].gameObject.SetActive(true);
+        }
+
+        for (int i = tiers.Count; i < _tierUIs.Count; i++)
+            _tierUIs[i].gameObject.SetActive(false);
+    }
+
+    // =============================================
+    // Gacha
+    // =============================================
+
+    private void OnGachaClicked(GachaTierSO tier, bool isAds)
+    {
+        if (isAds)
+        {
+            var result = GachaManager.Instance.GachaByAds(tier);
+            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.EggMaterials);
+        }
+        else
+        {
+            var result = GachaManager.Instance.GachaByCoin(tier);
+            GameLogger.Log(result.IsSuccess);
+            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.EggMaterials);
+        }
+    }
+
+    private void HandleResult(GachaResult result, Sprite eggSprite, Mesh eggMesh, Material[] eggMaterials)
+    {
+        if (!result.IsSuccess)
+        {
+            HandleFail(result.FailReason);
+            return;
+        }
+
+        RefreshCoin();
+        
+        gachaContentPanel.DOScale(Vector3.zero, 0.2f)
+            .SetEase(Ease.InBack)
+            .SetLink(gameObject)
+            .SetUpdate(true)
+            .OnComplete(() =>
+            {
+                gachaContentPanel.gameObject.SetActive(false);
+                
+                gachaOpenUI.ShowGacha(result, eggSprite, eggMesh, eggMaterials, onClose: () =>
+                {
+                    gachaContentPanel.gameObject.SetActive(true);
+                    gachaContentPanel.DOScale(Vector3.one, 0.25f)
+                        .SetUpdate(true)
+                        .SetLink(gameObject)
+                        .SetEase(Ease.OutBack);
+                });
+            });
+    }
+
+    private void HandleFail(GachaFailReason reason)
+    {
+        switch (reason)
+        {
+            case GachaFailReason.NotEnoughCoin:
+                GameLogger.Log("Không đủ coin");
+                break;
+            case GachaFailReason.AdsNotReady:
+                GameLogger.Log("Ads chưa sẵn sàng");
+                break;
+        }
+    }
+
+    private void RefreshCoin()
+    {
+        if (coinText != null)
+            coinText.text = DataManager.Instance.PlayerData.Money.ToString();
+    }
+}

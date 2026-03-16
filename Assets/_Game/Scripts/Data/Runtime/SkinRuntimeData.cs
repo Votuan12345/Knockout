@@ -19,6 +19,7 @@ public class SkinRuntimeData
     public bool IsUnlocked(SkinDataSO config)
     {
         if (config == null) return false;
+        if (_isForceUnlocked) return true;
         if (config.IsFree) return true;
         return currentAdsWatched >= config.AdsToUnlock;
     }
@@ -30,4 +31,11 @@ public class SkinRuntimeData
         if (config != null)
             currentAdsWatched = Mathf.Clamp(currentAdsWatched, 0, config.AdsToUnlock);
     }
+    
+    public void ForceUnlock()
+    {
+        _isForceUnlocked = true;
+    }
+
+    private bool _isForceUnlocked = false;
 }

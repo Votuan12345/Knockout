@@ -1,0 +1,84 @@
+﻿using System.Collections.Generic;
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class GachaTierUI : MonoBehaviour
+{
+    [Header("Info")]
+    [SerializeField] private Image eggImage;
+    [SerializeField] private TextMeshProUGUI tierNameText;
+
+    [Header("Cost")]
+    [SerializeField] private TextMeshProUGUI coinCostText;
+    [SerializeField] private TextMeshProUGUI adsCostText;
+
+    [Header("Items")]
+    [SerializeField] private GachaItemUI itemPrefab;
+    [SerializeField] private RectTransform itemContent;
+
+    [Header("Buttons")]
+    [SerializeField] private Button coinButton;
+    [SerializeField] private Button adsButton;
+
+    private GachaTierSO _data;
+    private readonly List<GachaItemUI> _itemUIs = new();
+
+    public event Action<GachaTierSO, bool> OnGachaClicked; // bool = isAds
+
+    private void Awake()
+    {
+        coinButton.onClick.AddListener(() => OnGachaClicked?.Invoke(_data, false));
+        adsButton.onClick.AddListener(()  => OnGachaClicked?.Invoke(_data, true));
+    }
+
+    public void Setup(GachaTierSO data)
+    {
+        _data = data;
+
+        eggImage.sprite   = data.EggSprite;
+        tierNameText.text = data.TierName;
+        coinCostText.text = data.CoinCost.ToString();
+        adsCostText.text  = $"x{data.AdsCost}";
+
+        RefreshItems(data);
+    }
+
+    private void RefreshItems(GachaTierSO data)
+    {
+        while (_itemUIs.Count < data.Items.Count)
+            _itemUIs.Add(Instantiate(itemPrefab, itemContent));
+
+        for (int i = 0; i < data.Items.Count; i++)
+        {
+            var item    = data.Items[i];
+            float pct   = data.GetItemPercent(item);
+            bool owned  = IsOwned(item);
+
+            _itemUIs[i].Setup(item, pct, owned);
+            _itemUIs[i].gameObject.SetActive(true);
+        }
+
+        for (int i = data.Items.Count; i < _itemUIs.Count; i++)
+            _itemUIs[i].gameObject.SetActive(false);
+    }
+
+    private bool IsOwned(GachaItemSO item)
+    {
+        var skinSO  = GameManager.Instance.GetSkinSO(item.Id, item.SkinType);
+        var runtime = GetRuntime(item.Id, item.SkinType);
+        return skinSO != null && runtime != null && runtime.IsUnlocked(skinSO);
+    }
+
+    private SkinRuntimeData GetRuntime(string id, SkinType type)
+    {
+        return type switch
+        {
+            SkinType.CharacterSkin => DataManager.Instance.GetOutfit(id),
+            SkinType.ArrowSkin     => DataManager.Instance.GetArrowSkin(id),
+            SkinType.PenguinSkin   => DataManager.Instance.GetPenguinSkin(id),
+            _                      => null
+        };
+    }
+}

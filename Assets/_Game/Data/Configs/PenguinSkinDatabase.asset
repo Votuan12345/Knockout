@@ -12,4 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df8c6eca251c43808b2fa8be1b7bbfe2, type: 3}
   m_Name: PenguinSkinDatabase
   m_EditorClassIdentifier: 
-  skins: []
+  skins:
+  - {fileID: 11400000, guid: 15838fa5b0e3a574c9af3ad0871e8384, type: 2}
+  - {fileID: 11400000, guid: 25cee1b4391f0104894e07e8276fc77e, type: 2}
+  - {fileID: 11400000, guid: dbdf0e5127be78e4badaa1e9ceb3ef63, type: 2}
+  - {fileID: 11400000, guid: 36342dc7fdf545f4c9a9c55f770a7dcc, type: 2}
+  - {fileID: 11400000, guid: 178a665219335754da145d78793d0c40, type: 2}

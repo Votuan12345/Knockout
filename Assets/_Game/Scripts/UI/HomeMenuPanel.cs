@@ -74,7 +74,7 @@ public class HomeMenuPanel : PopupUI
     {
         int value = playerData.Money;
 
-        using(var sb = MoneyFormatter.Format(value, format: "0"))
+        using(var sb = MoneyFormatter.Format(value))
         {
             coinTxt.SetText(sb);
         }
