@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Cysharp.Text;
 using Cysharp.Threading.Tasks;
 using Game.Input;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,8 +13,10 @@ public class InGameUI : PopupUI
     [SerializeField] private PlayerInputHandler inputHandler;
     [SerializeField] private Button jumpButton;
     [SerializeField] private TextMeshProUGUI countDownText;
+    [SerializeField] private TextMeshProUGUI turnTxt;
     [SerializeField] private List<GameObject> characterPhaseListObjects = new List<GameObject>();
     [SerializeField] private PenguinUI penguinUI;
+    [SerializeField] private Button pauseButton;
     
     private WorldCounter worldCounter;
     private bool isCountingDown;
@@ -27,6 +29,7 @@ public class InGameUI : PopupUI
     private void Start()
     {
         jumpButton.onClick.AddListener(inputHandler.OnJumpButtonClick);
+        pauseButton.onClick.AddListener(() => GameplayUIManager.Instance.PauseUI.Show());
     }
 
     public void ShowCharacterPhaseUI(bool isShow)
@@ -45,7 +48,7 @@ public class InGameUI : PopupUI
         if(penguinUI.gameObject.activeSelf != isShow) penguinUI.gameObject.SetActive(isShow);
     }
 
-    public async UniTask StartCountDown(MatchState matchState, float startTime, float endTime, Action callback = null)
+    public async UniTask StartCountDown(MatchState matchState, float startTime, float endTime, int turn = 0, Action callback = null)
     {
         if (isCountingDown) return;
         isCountingDown = true;
@@ -62,6 +65,11 @@ public class InGameUI : PopupUI
                 break;
             case MatchState.TurnPlanning:
                 prefix = "Aim revealing in ";
+                if (turn > 0)
+                {
+                    if(!turnTxt.gameObject.activeSelf) turnTxt.gameObject.SetActive(true);
+                    turnTxt.SetText(ZString.Concat("Turn ", turn));
+                }
                 ShowPlanUI(true);
                 break;
             case MatchState.TurnExecute:
@@ -71,18 +79,35 @@ public class InGameUI : PopupUI
             case MatchState.GameOver:
                 break;  
         }
-        countDownText.gameObject.SetActive(true);
+        
+        if(!countDownText.gameObject.activeSelf) countDownText.gameObject.SetActive(true);
         countDownText.SetText(string.Empty);
 
         await worldCounter.Start(startTime, endTime, CounterMode.CountDown, prefix, suffix, onCompleted: callback);
 
         countDownText.gameObject.SetActive(false);
         countDownText.SetText(string.Empty);
+
+        if (matchState == MatchState.TurnPlanning)
+        {
+            turnTxt.SetText(string.Empty);
+            turnTxt.gameObject.SetActive(false);
+        }
+        
         isCountingDown = false;
     }
 
     public void StopCountDown()
     {
+        countDownText.gameObject.SetActive(false);
+        countDownText.SetText(string.Empty);
+        
+        turnTxt.SetText(string.Empty);
+        turnTxt.gameObject.SetActive(false);
+        
+        ShowCharacterPhaseUI(true);
+        ShowPlanUI(false);
+        
         worldCounter.Stop();
         isCountingDown = false;
     }

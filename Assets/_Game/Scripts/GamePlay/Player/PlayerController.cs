@@ -3,6 +3,7 @@ using Game.Camera;
 using Game.Input;
 using Sirenix.OdinInspector;
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Cysharp.Text;
@@ -24,7 +25,7 @@ namespace Game.Player
         [SerializeField] private PlayerEvents events;
         [SerializeField] private GameObject smokeEffect;
         
-        [SerializeField] private PlayerOutFitManager outfitManager;
+        [SerializeField] private List<PlayerSkinManager> skinManagers;
         
         [Header("Movement")]
         public float baseSpeed = 6f;
@@ -82,8 +83,14 @@ namespace Game.Player
             PlayerFsm = new PlayerStateMachine(this, animator);
 
             PlayerFsm.ChangeState(PlayerFsm.IdleState);
-            
-            outfitManager.Init();
+
+            if (skinManagers != null)
+            {
+                foreach (var skinManager in skinManagers)
+                {
+                    skinManager.Init();
+                }
+            }
         }
 
         public void SetId(string id)

@@ -31,13 +31,14 @@ public class ArenaShrinkSystem : MonoBehaviour
         this.grid = grid;
     }
 
-    public void WarningNextRing(IReadOnlyList<ArenaTile> tilesRandom = null)
+    public void WarningNextRing(IReadOnlyList<ArenaTile> currentTiles)
     {
         foreach (var t in _warningTiles) t.ResetWarning();
         _warningTiles.Clear();
+
+        var tiles = currentTiles;
         
-        var tiles = _strategy?.GetNextTiles(grid)
-                    ?? grid.GetRingTiles(_currentRing++);
+        if(currentTiles == null || currentTiles.Count == 0) tiles = grid.GetRingTiles(_currentRing);
         
         _warningTiles.AddRange(tiles);
         foreach (var t in _warningTiles) t.ShowWarning();
@@ -48,14 +49,15 @@ public class ArenaShrinkSystem : MonoBehaviour
         _strategy = strategy;
     }
 
-    public async UniTask ShrinkDown(CancellationToken token)
+    public async UniTask ShrinkDown(CancellationToken token, IReadOnlyList<ArenaTile> currentTiles)
     {
         foreach (var t in _warningTiles) t.ResetWarning();
         _warningTiles.Clear();
 
         // Use strategy 
-        var tiles = _strategy?.GetTileShrinks()
-                    ?? grid.GetRingTiles(_currentRing++); // fallback ring
+        var tiles = currentTiles;
+        
+        if(currentTiles == null || currentTiles.Count == 0) tiles = grid.GetRingTiles(_currentRing);
 
         await UniTask.WhenAll(
             tiles.Select(tile => tile.DeactivateAnimated(deactivateDuration, token))

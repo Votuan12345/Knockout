@@ -18,6 +18,6 @@ public class CustomArena : ArenaController
 
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
-        await shrink.ShrinkDown(token);
+        await shrink.ShrinkDown(token, _customShrink.GetTileShrinks());
     }
 }

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7878171856497854478}
-  - component: {fileID: 4699940775194069242}
+  - component: {fileID: 233526544804661770}
   m_Layer: 7
   m_Name: FitOut
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2520054462922580614}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4699940775194069242
+--- !u!114 &233526544804661770
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,28 +41,39 @@ MonoBehaviour:
   m_GameObject: {fileID: 377700836676948102}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b6d1d48e08d4774980f13a0c3a07da0, type: 3}
+  m_Script: {fileID: 11500000, guid: d91c1b6e2b46107428ef1b9eb999189f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerOutFits:
-  - fitout: {fileID: 1634490531580628285}
-    outfitData: {fileID: 11400000, guid: b1868dfd776634c4482f4d96f6f6ce34, type: 2}
-  - fitout: {fileID: 1819353154629581394}
-    outfitData: {fileID: 11400000, guid: f6c71b38deea3f8499c716b587d4a0be, type: 2}
-  - fitout: {fileID: 7117699964081863019}
-    outfitData: {fileID: 11400000, guid: 79828b4e9661291488cb1f8a0bac8a45, type: 2}
-  - fitout: {fileID: 4314487946977521449}
-    outfitData: {fileID: 11400000, guid: a0ed0466055df304e8c787c4c7672b19, type: 2}
-  - fitout: {fileID: 4059911413785381597}
-    outfitData: {fileID: 11400000, guid: 39dfaaadd791a6c4fba394c5750a394c, type: 2}
-  - fitout: {fileID: 4049036453658805867}
-    outfitData: {fileID: 11400000, guid: e8a17954243fa044ba251cd6c32102a4, type: 2}
-  - fitout: {fileID: 7658805337242925982}
-    outfitData: {fileID: 11400000, guid: 8511a3d9cf20f0741bf40e3ca426b7f3, type: 2}
-  - fitout: {fileID: 1218869287501211252}
-    outfitData: {fileID: 11400000, guid: 161ce313459a41b459190f29f5c97b1b, type: 2}
-  - fitout: {fileID: 313281337411975203}
-    outfitData: {fileID: 11400000, guid: a773ad74d994dee4ca14c84781135b50, type: 2}
+  _skinStructs:
+  - so: {fileID: 11400000, guid: b1868dfd776634c4482f4d96f6f6ce34, type: 2}
+    skinOb: {fileID: 1634490531580628285}
+    materials: []
+  - so: {fileID: 11400000, guid: f6c71b38deea3f8499c716b587d4a0be, type: 2}
+    skinOb: {fileID: 1819353154629581394}
+    materials: []
+  - so: {fileID: 11400000, guid: 79828b4e9661291488cb1f8a0bac8a45, type: 2}
+    skinOb: {fileID: 7117699964081863019}
+    materials: []
+  - so: {fileID: 11400000, guid: a0ed0466055df304e8c787c4c7672b19, type: 2}
+    skinOb: {fileID: 4314487946977521449}
+    materials: []
+  - so: {fileID: 11400000, guid: 39dfaaadd791a6c4fba394c5750a394c, type: 2}
+    skinOb: {fileID: 4059911413785381597}
+    materials: []
+  - so: {fileID: 11400000, guid: e8a17954243fa044ba251cd6c32102a4, type: 2}
+    skinOb: {fileID: 4049036453658805867}
+    materials: []
+  - so: {fileID: 11400000, guid: 8511a3d9cf20f0741bf40e3ca426b7f3, type: 2}
+    skinOb: {fileID: 7658805337242925982}
+    materials: []
+  - so: {fileID: 11400000, guid: 161ce313459a41b459190f29f5c97b1b, type: 2}
+    skinOb: {fileID: 1218869287501211252}
+    materials: []
+  - so: {fileID: 11400000, guid: a773ad74d994dee4ca14c84781135b50, type: 2}
+    skinOb: {fileID: 313281337411975203}
+    materials: []
+  ren: {fileID: 0}
+  skinType: 0
 --- !u!1 &4276236858910900998
 GameObject:
   m_ObjectHideFlags: 0
@@ -175,7 +186,8 @@ MonoBehaviour:
   checkGround: {fileID: 4046148174176115822}
   events: {fileID: 4061943659989697549}
   smokeEffect: {fileID: 1501339196816183847}
-  outfitManager: {fileID: 4699940775194069242}
+  skinManagers:
+  - {fileID: 233526544804661770}
   baseSpeed: 6
   rotationSmoothTime: 0.12
   speedChangeRate: 10

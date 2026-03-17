@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Game.Camera;
 using UnityEngine;
 using System;
+using System.Diagnostics;
 
 public class GameManager : Singleton<GameManager>
 {
@@ -31,80 +32,32 @@ public class GameManager : Singleton<GameManager>
 
     public void EquipSkin(string id, SkinType type)
     {
-        switch (type)
-        {
-            case SkinType.ArrowSkin:
-                PlayerData.SetEquippedArrowSkinId(id);
-                break;
-            case SkinType.CharacterSkin:
-                PlayerData.SetEquippedOutfitId(id);
-                break;
-            case SkinType.PenguinSkin:
-                PlayerData.SetEquippedPenguinSkinId(id);
-                break;
-        }
+        PlayerData.EquippedSkin(id, type);
     }
 
     public void UnlockSkin(string id, SkinType type)
     {
-        switch (type)
-        {
-            case SkinType.ArrowSkin:
-                var arrowSkin = DataManager.Instance.GetArrowSkin(id);
-                var arrowConfig = arrowSkinDatabase.GetById(arrowSkin.Id);
+        var dataRuntime = DataManager.Instance.GetRuntimeData(id, type);
+        var dataSo = GetSkinSO(id, type);
+        
+        dataRuntime.AddAdsProgress(1,  dataSo);
 
-                arrowSkin.AddAdsProgress(1, arrowConfig);
-                if (arrowSkin.IsUnlocked(arrowConfig))
-                {
-                    PlayerData.SetEquippedArrowSkinId(id);
-                }
-                break;
-            case SkinType.CharacterSkin:
-                var outfit = DataManager.Instance.GetOutfit(id);
-                var outfitConfig = outfitDatabase.GetById(outfit.Id);
-                
-                outfit.AddAdsProgress(1, outfitConfig);
-                if (outfit.IsUnlocked(outfitConfig))
-                {
-                    PlayerData.SetEquippedOutfitId(id);
-                }
-                
-                break;
-            case SkinType.PenguinSkin:
-                var penguinSkin = DataManager.Instance.GetPenguinSkin(id);
-                var penguinConfig = penguinSkinDatabase.GetById(penguinSkin.Id);
-                
-                penguinSkin.AddAdsProgress(1, penguinConfig);
-                if (penguinSkin.IsUnlocked(penguinConfig))
-                {
-                    PlayerData.SetEquippedPenguinSkinId(id);
-                }
-                break;
+        if (dataRuntime.IsUnlocked(dataSo))
+        {
+            PlayerData.EquippedSkin(id, type);
+            DataManager.Instance.UpdateSkinDataUnlock(id, type);
         }
     }
 
     public void UnlockSkinDirect(string id, SkinType type)
     {
-        switch (type)
+        var dataRuntime = DataManager.Instance.GetRuntimeData(id, type);
+        var dataSo = GetSkinSO(id, type);
+
+        if (!dataRuntime.IsUnlocked(dataSo))
         {
-            case SkinType.CharacterSkin:
-                var outfit = DataManager.Instance.GetOutfit(id);
-                var outfitSO = outfitDatabase.GetById(id);
-                if (!outfit.IsUnlocked(outfitSO))
-                    outfit.ForceUnlock(); 
-                break;
-            case SkinType.ArrowSkin:
-                var arrow = DataManager.Instance.GetArrowSkin(id);
-                var arrowSO = arrowSkinDatabase.GetById(id);
-                if (!arrow.IsUnlocked(arrowSO))
-                    arrow.ForceUnlock();
-                break;
-            case SkinType.PenguinSkin:
-                var penguin = DataManager.Instance.GetPenguinSkin(id);
-                var penguinSO = penguinSkinDatabase.GetById(id);
-                if (!penguin.IsUnlocked(penguinSO))
-                    penguin.ForceUnlock();
-                break;
+            dataRuntime.ForceUnlock(dataSo);
+            DataManager.Instance.UpdateSkinDataUnlock(id, type);
         }
     }
     
@@ -112,7 +65,6 @@ public class GameManager : Singleton<GameManager>
     {
         CurrentMapId = mapId;
     }
-    
 
     public SkinDataSO GetSkinSO(string id, SkinType type)
     {
@@ -123,5 +75,11 @@ public class GameManager : Singleton<GameManager>
             SkinType.PenguinSkin   => penguinSkinDatabase.GetById(id),
             _                      => null
         };
+    }
+
+
+    public void ClaimCoin(int value)
+    {
+        PlayerData.AddMoney(value);
     }
 }

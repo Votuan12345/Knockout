@@ -14,4 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   searchId: 
   skinCollection:
-    items: []
+    items:
+    - id: p1
+      currentAdsWatched: 0
+    - id: p2
+      currentAdsWatched: 0
+    - id: p3
+      currentAdsWatched: 1
+    - id: p4
+      currentAdsWatched: 0
+    - id: p5
+      currentAdsWatched: 0

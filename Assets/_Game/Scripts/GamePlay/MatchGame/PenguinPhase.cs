@@ -42,11 +42,11 @@ public class PenguinPhase : MonoBehaviour
         await UniTask.Yield();
     }
 
-    public async UniTask RunTurn(CancellationToken token)
+    public async UniTask RunTurn(int turn, CancellationToken token)
     {
         GameplayManager.Instance.CameraController.PenguinRotation = true;
         
-        await PlanningPhase(token);
+        await PlanningPhase(turn, token);
         
         GameplayUIManager.Instance.InGameUI.ShowPlanUI(false);
         GameplayManager.Instance.CameraController.PenguinRotation = false;
@@ -54,7 +54,7 @@ public class PenguinPhase : MonoBehaviour
         await ExecutePhase(token);
     }
 
-    private async UniTask PlanningPhase(CancellationToken token)
+    private async UniTask PlanningPhase(int turn, CancellationToken token)
     {
         GameLogger.Log("Planning phase");
         penguinPlayerController.ShowArrow(true);
@@ -65,7 +65,7 @@ public class PenguinPhase : MonoBehaviour
             p.ShowArrow(false);
         }
         //await Countdown(5, token);
-        await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.TurnPlanning, 5f, 0f);
+        await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.TurnPlanning, 5f, 0f, turn);
     }
 
     private async UniTask ExecutePhase(CancellationToken token)

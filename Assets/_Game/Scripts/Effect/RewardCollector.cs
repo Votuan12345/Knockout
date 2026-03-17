@@ -13,10 +13,10 @@ public class RewardCollector : MonoBehaviour
     [SerializeField] private float flyDuration = 0.5f;
 
     [Header("Random offset (world space)")]
-    [SerializeField] private float minX = -0.5f;
-    [SerializeField] private float maxX = 0.5f;
-    [SerializeField] private float minY = -0.5f;
-    [SerializeField] private float maxY = 0.5f;
+    [SerializeField] private float minX = -100f;
+    [SerializeField] private float maxX = 100f;
+    [SerializeField] private float minY = -100f;
+    [SerializeField] private float maxY = 100f;
 
     [Header("Timing")]
     [SerializeField] private float spawnStaggerDelay = 0.05f;
@@ -24,6 +24,7 @@ public class RewardCollector : MonoBehaviour
 
     private readonly List<RewardValue> activeRewards = new List<RewardValue>();
 
+    public bool IgnoreTimeScale { get; set; } = false;
     // Events
     public event Action OnAllRewardsCollected;
     public event Action<int> OnRewardCollected;
@@ -82,6 +83,7 @@ public class RewardCollector : MonoBehaviour
                     reward.transform
                         .DOPunchPosition(new Vector3(0, 10, 0), Random.Range(0.2f, 0.5f))
                         .SetLink(reward.gameObject)
+                        .SetUpdate(IgnoreTimeScale)
                         .SetEase(Ease.InOutElastic)
                         .ToUniTask()
                 );
@@ -89,7 +91,7 @@ public class RewardCollector : MonoBehaviour
                 activeRewards.Add(reward);
 
                 // Stagger spawn
-                await UniTask.Delay(TimeSpan.FromSeconds(spawnStaggerDelay), cancellationToken: cts);
+                await UniTask.Delay(TimeSpan.FromSeconds(spawnStaggerDelay), ignoreTimeScale: IgnoreTimeScale, cancellationToken: cts);
             }
 
             await UniTask.WhenAll(spawnTasks).AttachExternalCancellation(cts);
@@ -135,13 +137,14 @@ public class RewardCollector : MonoBehaviour
 
         try
         {
-            await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: ct);
+            await UniTask.Delay(TimeSpan.FromSeconds(delay), ignoreTimeScale: IgnoreTimeScale, cancellationToken: ct);
 
             if (reward == null || target == null) return;
 
             await reward.transform
                 .DOMove(target.position, flyDuration)
                 .SetLink(reward.gameObject)
+                .SetUpdate(IgnoreTimeScale)
                 .SetEase(Ease.InBack)
                 .ToUniTask()
                 .AttachExternalCancellation(ct);
@@ -159,7 +162,7 @@ public class RewardCollector : MonoBehaviour
             await target
                 .DOPunchScale(new Vector3(0.3f, 0.3f, 0.3f), 0.15f, 5, 0.5f)
                 .SetLink(target.gameObject)
-                .SetUpdate(true)
+                .SetUpdate(IgnoreTimeScale)
                 .ToUniTask()
                 .AttachExternalCancellation(ct);
 

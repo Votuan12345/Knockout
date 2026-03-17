@@ -40,7 +40,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 295306335995987583}
-  - component: {fileID: 8575707702874030563}
+  - component: {fileID: 5048595623618259892}
   m_Layer: 0
   m_Name: ColorArena
   m_TagString: Untagged
@@ -66,7 +66,7 @@ Transform:
   - {fileID: 5395280227539038621}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8575707702874030563
+--- !u!114 &5048595623618259892
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -75,7 +75,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 623446822615437268}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 37c878bf1c8a4b3ea63a512eb8d44a49, type: 3}
+  m_Script: {fileID: 11500000, guid: 8719e864e95d4c6795c1d6542988a088, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Grid: {fileID: 7959328277746679866}

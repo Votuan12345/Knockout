@@ -44,20 +44,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d91c1b6e2b46107428ef1b9eb999189f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _arrows:
+  _skinStructs:
   - so: {fileID: 11400000, guid: 2f1bc976ad4fb7042b25c10dd86d8f85, type: 2}
-    material: {fileID: 2100000, guid: 97e37c2a773ec9e41a9ed815aead684c, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: 947d7721d2563fc40a50deb7feb69643, type: 2}
   - so: {fileID: 11400000, guid: 5e599ccfd56965845a2192905216c7bc, type: 2}
-    material: {fileID: 2100000, guid: f46edbd1ca9de4649ae70d572f3a3179, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: 0e53bde4fad211b459f7d2ee2c49a828, type: 2}
   - so: {fileID: 11400000, guid: 718302be172abd342a5ec104ebbda67f, type: 2}
-    material: {fileID: 2100000, guid: c51cadf6667e31e4f9cbab6ccd04fb56, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: 4c6592f7e9c728b4db5b2e17998856be, type: 2}
   - so: {fileID: 11400000, guid: 7b0cb708d32745845a2e933ad4dbaee0, type: 2}
-    material: {fileID: 2100000, guid: 327d141dbbdf42a4c8ed0597dc54b3ef, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: c51cadf6667e31e4f9cbab6ccd04fb56, type: 2}
   - so: {fileID: 11400000, guid: 4ce7c99447d6a7b43a06acaccc9fb870, type: 2}
-    material: {fileID: 2100000, guid: eba2b7b84a68e3b40a1cb65cbecbba17, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: 97e37c2a773ec9e41a9ed815aead684c, type: 2}
   - so: {fileID: 11400000, guid: de1eca8e3ceeab446a6be6ff8767c9da, type: 2}
-    material: {fileID: 2100000, guid: 947d7721d2563fc40a50deb7feb69643, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: fb9722eb04ad5184183b3739839a7bbd, type: 2}
   ren: {fileID: 7202749443918805091}
+  skinType: 1
 --- !u!1 &1880583682461875722
 GameObject:
   m_ObjectHideFlags: 0
@@ -357,6 +370,73 @@ Transform:
   - {fileID: 7930447601041790395}
   m_Father: {fileID: 7800867486828240165}
   m_LocalEulerAnglesHint: {x: -90, y: -0, z: 0}
+--- !u!1 &4749192250304088537
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8796133431501617951}
+  - component: {fileID: 4047764868707869300}
+  m_Layer: 0
+  m_Name: PenguinSkinManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8796133431501617951
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4749192250304088537}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7800867486828240165}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4047764868707869300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4749192250304088537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d91c1b6e2b46107428ef1b9eb999189f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _skinStructs:
+  - so: {fileID: 11400000, guid: 15838fa5b0e3a574c9af3ad0871e8384, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: 2610b616334792940bd2f7ad534a3d12, type: 2}
+  - so: {fileID: 11400000, guid: 25cee1b4391f0104894e07e8276fc77e, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: 9dc0934f177eb2a43ab4af093d092b20, type: 2}
+  - so: {fileID: 11400000, guid: dbdf0e5127be78e4badaa1e9ceb3ef63, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: f3a6b5deec59d44448f4d65d86e53fca, type: 2}
+  - so: {fileID: 11400000, guid: 36342dc7fdf545f4c9a9c55f770a7dcc, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: 58dd9c05a5b91c8458450ad91a30914f, type: 2}
+  - so: {fileID: 11400000, guid: 178a665219335754da145d78793d0c40, type: 2}
+    skinOb: {fileID: 0}
+    materials:
+    - {fileID: 2100000, guid: c846ee0a17c0eee4cb3e4c69a47600db, type: 2}
+  ren: {fileID: 120065707535635669}
+  skinType: 2
 --- !u!1 &6847610086690409198
 GameObject:
   m_ObjectHideFlags: 0
@@ -485,7 +565,7 @@ GameObject:
   - component: {fileID: 361375857191547822}
   - component: {fileID: 4455515753659264879}
   - component: {fileID: 9050037240972725502}
-  - component: {fileID: 7027717675581911226}
+  - component: {fileID: 4071288439480773375}
   m_Layer: 7
   m_Name: PenguinPlayer
   m_TagString: Player
@@ -510,6 +590,7 @@ Transform:
   - {fileID: 3476016374796749426}
   - {fileID: 7861499368850554875}
   - {fileID: 1570169653565554472}
+  - {fileID: 8796133431501617951}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 180, y: 2.3901858, z: 180}
 --- !u!95 &7573678919262292840
@@ -611,7 +692,7 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: 61704737a1a7a464a90c463d3e5c46b6, type: 2}
   arrow: {fileID: 5998086952763858697}
   currentTier: 3
---- !u!114 &7027717675581911226
+--- !u!114 &4071288439480773375
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

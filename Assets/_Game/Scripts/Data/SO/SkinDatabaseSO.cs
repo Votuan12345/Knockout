@@ -4,8 +4,9 @@ using UnityEngine;
 public abstract class SkinDatabaseSO<T> : SkinDatabaseSOBase
     where T : SkinDataSO
 {
+    [SerializeField] private SkinType skinType;
     [SerializeField] private List<T> skins = new();
-
+    
     private Dictionary<string, T> _idMap;
 
     private void OnEnable() => Build();
@@ -57,4 +58,9 @@ public abstract class SkinDatabaseSO<T> : SkinDatabaseSOBase
 
     public override SkinDataSO GetFirst()
         => skins.Count > 0 ? skins[0] : null;
+
+    public override SkinType GetSkinType()
+    {
+        return skinType;
+    }
 }

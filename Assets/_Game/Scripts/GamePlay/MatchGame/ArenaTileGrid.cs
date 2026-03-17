@@ -118,7 +118,7 @@ public class ArenaTileGrid : MonoBehaviour
     
     public IEnumerable<ArenaTile> GetAllActiveTiles()
         => _tileMap.Values.Where(t => t.IsActive);
-
+    
     public int GetActiveTileCount()
         => _tileMap.Values.Count(t => t.IsActive);
     

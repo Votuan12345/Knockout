@@ -13,6 +13,7 @@ public class PauseUI : PopupUI
     {
         homeButton.onClick.AddListener(OnClickHomeButton);
         restartButton.onClick.AddListener(OnClickRestartButton);
+        resumeButton.onClick.AddListener(OnClickResumeButton);
     }
 
     private void OnClickHomeButton()
@@ -27,6 +28,12 @@ public class PauseUI : PopupUI
         Time.timeScale = 1;
         Hide();
         GameplayUIManager.Instance.RestartGameUI();
+    }
+
+    private void OnClickResumeButton()
+    {
+        Time.timeScale = 1;
+        Hide();
     }
     
     public override void Show(System.Action callback = null)

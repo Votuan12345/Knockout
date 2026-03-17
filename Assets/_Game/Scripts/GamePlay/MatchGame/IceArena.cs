@@ -2,6 +2,7 @@
 using System.Threading;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 using Game.Penguin;
 
 public class IceArena : ArenaController
@@ -18,7 +19,11 @@ public class IceArena : ArenaController
     
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
-        await HandlePull(token);
+        if (turn >= 11)
+        {
+            await shrink.ShrinkDown(token, Grid.GetAllActiveTiles().ToList());
+        }
+        else await HandlePull(token);
     }
 
     private async UniTask HandlePull(CancellationToken token)

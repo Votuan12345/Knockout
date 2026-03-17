@@ -14,7 +14,7 @@ public class HomeMenuPanel : PopupUI
     [SerializeField] private Button skinPenguinButton;
     [SerializeField] private Button removeAdsButton;
     [SerializeField] private TextMeshProUGUI coinTxt;
-
+    
     private HomeNavigator homeNavigator;
     private PlayerData playerData => DataManager.Instance.PlayerData;
 
@@ -51,7 +51,7 @@ public class HomeMenuPanel : PopupUI
 
     private void OnClickSkinPenguin()
     {
-        
+        homeNavigator.GoToPenguinSkin();
     }
 
     private void OnClickSkinShop()

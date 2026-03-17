@@ -24,7 +24,7 @@ public class GachaOpenUI : MonoBehaviour
 
     [Header("Egg Spawn")] 
     [SerializeField] private float eggSpawnY = 800f;
-    [SerializeField] private float eggLandY = -60f;
+    [SerializeField] private float eggLandY = -40f;
     [SerializeField] private float fallDuration = 0.6f;
     [SerializeField] private float rotateDuration = 2f;
 
@@ -48,8 +48,6 @@ public class GachaOpenUI : MonoBehaviour
     public void ShowGacha(GachaResult result, Sprite eggSprite, Mesh eggMesh, Material[] materials,
         System.Action onClose)
     {
-        
-        GameLogger.Log("Check");
         _result = result;
         _onClose = onClose;
 
@@ -149,6 +147,7 @@ public class GachaOpenUI : MonoBehaviour
             // Click lần 3 → reveal
             _isRevealed = true;
             clickArea.interactable = false;
+            
             Reveal(_cts.Token).Forget();
         }
     }

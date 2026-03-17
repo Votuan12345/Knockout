@@ -144,7 +144,7 @@ public class MatchGameController : MonoBehaviour
             
             try
             {
-                await penguinPhase.RunTurn(_turnCts.Token);
+                await penguinPhase.RunTurn(_turn, _turnCts.Token);
                 await arena.OnTurnEnd(_turn, _turnCts.Token);
             }
             catch (System.OperationCanceledException)
@@ -259,6 +259,8 @@ public class MatchGameController : MonoBehaviour
         GameLogger.Log(result.ToString());
         //await characterPhase.ReturnToCharacter(token);
 
+        await UniTask.Delay(1000, cancellationToken: token);
+        
         if (result == MatchResult.PlayerWin)
         {
             GameplayUIManager.Instance.WinUI.Show();

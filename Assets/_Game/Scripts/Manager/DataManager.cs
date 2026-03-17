@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 public class DataManager : Singleton<DataManager>
 {
@@ -17,20 +18,23 @@ public class DataManager : Singleton<DataManager>
     [SerializeField] private OutfitDatabaseSO outfitDatabaseSO;
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabaseSO;
     [SerializeField] private ArrowSkinDatabaseSO arrowSkinDatabaseSO;
-
+    
     public PlayerData PlayerData { get; private set; }
 
     // Outfit
     public List<SkinRuntimeData> OutfitDatas { get; private set; } = new();
     public Dictionary<string, SkinRuntimeData> OutfitMap { get; private set; } = new();
+    public HashSet<string> OutfitSkinUnlock { get; private set; } = new();
 
     // Penguin Skin
     public List<SkinRuntimeData> PenguinSkinDatas { get; private set; } = new();
     public Dictionary<string, SkinRuntimeData> PenguinSkinMap { get; private set; } = new();
-
+    public HashSet<string> PenguinSkinUnlock { get; private set; } = new();
+    
     // Arrow Skin
     public List<SkinRuntimeData> ArrowSkinDatas { get; private set; } = new();
     public Dictionary<string, SkinRuntimeData> ArrowSkinMap { get; private set; } = new();
+    public HashSet<string> ArrowSkinUnlock { get; private set; } = new();
 
     protected string BasePath => Application.persistentDataPath;
 
@@ -54,24 +58,29 @@ public class DataManager : Singleton<DataManager>
             _outfitFilePath,
             outfitDatabaseSO,
             OutfitDatas,
-            OutfitMap
+            OutfitMap,
+            OutfitSkinUnlock
         );
+        
         LoadSkinData(
             _penguinSkinFilePath,
             penguinSkinDatabaseSO,
             PenguinSkinDatas,
-            PenguinSkinMap
+            PenguinSkinMap,
+            PenguinSkinUnlock
         );
+        
         LoadSkinData(
             _arrowSkinFilePath,
             arrowSkinDatabaseSO,
             ArrowSkinDatas,
-            ArrowSkinMap
+            ArrowSkinMap,
+            ArrowSkinUnlock
         );
-
-        InitDefaultEquippedOutfit();
-        InitDefaultEquippedPenguinSkin();
-        InitDefaultEquippedArrowSkin();
+        
+        InitDefaultEquippedSkin(SkinType.CharacterSkin, outfitDatabaseSO);
+        InitDefaultEquippedSkin(SkinType.ArrowSkin, arrowSkinDatabaseSO);
+        InitDefaultEquippedSkin(SkinType.PenguinSkin, penguinSkinDatabaseSO);
     }
 
     #region Load Data
@@ -85,7 +94,8 @@ public class DataManager : Singleton<DataManager>
         string filePath,
         ISkinDatabase database,
         List<SkinRuntimeData> dataList,
-        Dictionary<string, SkinRuntimeData> dataMap)
+        Dictionary<string, SkinRuntimeData> dataMap,
+        HashSet<string> skinUnlockSet)
     {
         var wrapper = JsonDataHandler.LoadBase64<SkinRuntimeCollection>(filePath);
 
@@ -95,7 +105,17 @@ public class DataManager : Singleton<DataManager>
 
         dataMap.Clear();
         foreach (var data in dataList)
+        {
             dataMap[data.Id] = data;
+            if (skinUnlockSet != null)
+            {
+                var so = database.GetById(data.Id);
+                if (data.IsUnlocked(so) && data.Id == so.Id)
+                {
+                    skinUnlockSet.Add(data.Id);
+                }
+            }
+        }
 
         bool changed = ValidateSkinData(database, dataList, dataMap);
         if (changed)
@@ -105,47 +125,20 @@ public class DataManager : Singleton<DataManager>
     #endregion
 
     #region Create / Validate Data
-
-    private void InitDefaultEquippedOutfit()
+    private void InitDefaultEquippedSkin(SkinType type, ISkinDatabase database)
     {
-        if (PlayerData.HasOutfit()) return;
-
-        foreach (var so in outfitDatabaseSO.GetAll())
+        if (type != database.GetSkinType())
         {
-            if (!so.IsFree) continue;
-            PlayerData.SetEquippedOutfitId(so.Id);
-            return;
+            Debug.LogError("Type != DatabaseSO type");
         }
-
-        GameLogger.LogWarning("No free default outfit found.");
-    }
+        if (PlayerData.HasSkin(type)) return;
     
-    private void InitDefaultEquippedPenguinSkin()
-    {
-        if (PlayerData.HasPenguinSkin()) return;
-
-        foreach (var so in penguinSkinDatabaseSO.GetAll())
+        foreach (var so in database.GetAll())
         {
             if (!so.IsFree) continue;
-            PlayerData.SetEquippedPenguinSkinId(so.Id);
+            PlayerData.EquippedSkin(so.Id, type);
             return;
         }
-
-        GameLogger.LogWarning("No free default outfit found.");
-    }
-
-    private void InitDefaultEquippedArrowSkin()
-    {
-        if (PlayerData.HasArrowSkin()) return;
-
-        foreach (var so in arrowSkinDatabaseSO.GetAll())
-        {
-            if (!so.IsFree) continue;
-            PlayerData.SetEquippedArrowSkinId(so.Id);
-            return;
-        }
-
-        GameLogger.LogWarning("No free default outfit found.");
     }
     
     private bool ValidateSkinData(
@@ -238,6 +231,33 @@ public class DataManager : Singleton<DataManager>
     {
         ArrowSkinMap.TryGetValue(id, out var data);
         return data;
+    }
+
+    public void UpdateSkinDataUnlock(string id, SkinType type)
+    {
+        switch (type)
+        {
+            case SkinType.CharacterSkin:
+                OutfitSkinUnlock.Add(id);
+                break;
+            case SkinType.PenguinSkin:
+                PenguinSkinUnlock.Add(id);
+                break;
+            case SkinType.ArrowSkin:
+                ArrowSkinUnlock.Add(id);
+                break;
+        }
+    }
+    
+    public SkinRuntimeData GetRuntimeData(string id, SkinType type)
+    {
+        return type switch
+        {
+            SkinType.CharacterSkin => GetOutfit(id),
+            SkinType.ArrowSkin     => GetArrowSkin(id),
+            SkinType.PenguinSkin   => GetPenguinSkin(id),
+            _                      => null
+        };
     }
 
     #endregion

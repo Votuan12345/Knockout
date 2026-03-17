@@ -20,9 +20,6 @@ public class PlayerData
     public bool IsMusicOn { get => isMusicOn; set => isMusicOn = value; }
     public bool IsVibrateOn { get => isVibrateOn; set => isVibrateOn = value; }
     public int Money => money;
-    public string EquippedOutfitId => equippedOutfitId;
-    public string EquippedPenguinSkinId => equippedPenguinSkinId;
-    public string EquippedArrowSkinId => equippedArrowSkinId;
     
     public PlayerData()
     {
@@ -40,36 +37,55 @@ public class PlayerData
         money = Mathf.Max(0, value);
     }
     
-    public bool HasOutfit()
+    public bool HasSkin(SkinType skinType)
     {
-        return !string.IsNullOrEmpty(equippedOutfitId);
-    }
-
-    public void SetEquippedOutfitId(string equippedOutfitId)
-    {
-        this.equippedOutfitId = equippedOutfitId;
-    }
-
-    public bool HasPenguinSkin()
-    {
-        return !string.IsNullOrEmpty(equippedPenguinSkinId);
-    }
-
-    public void SetEquippedPenguinSkinId(string equippedPenguinSkinId)
-    {
-        this.equippedPenguinSkinId = equippedPenguinSkinId;
+        return skinType switch
+        {
+            SkinType.PenguinSkin => !string.IsNullOrEmpty(equippedPenguinSkinId),
+            SkinType.CharacterSkin => !string.IsNullOrEmpty(equippedOutfitId),
+            SkinType.ArrowSkin => !string.IsNullOrEmpty(equippedArrowSkinId),
+            _ => false
+        };
     }
     
-    public bool HasArrowSkin()
+    public bool IsEquipped(string id, SkinType type)
     {
-        return !string.IsNullOrEmpty(equippedArrowSkinId);
+        return type switch
+        {
+            SkinType.CharacterSkin => equippedOutfitId.Equals(id),
+            SkinType.ArrowSkin     => equippedArrowSkinId.Equals(id),
+            SkinType.PenguinSkin   => equippedPenguinSkinId.Equals(id),
+            _                      => false
+        };
+    }
+    
+    public void EquippedSkin(string id, SkinType type)
+    {
+        switch (type)
+        {
+            case SkinType.ArrowSkin:
+                equippedArrowSkinId = id;
+                break;
+            case SkinType.PenguinSkin:
+                equippedPenguinSkinId = id;
+                break;
+            case SkinType.CharacterSkin:
+                equippedOutfitId = id;
+                break;
+        }
     }
 
-    public void SetEquippedArrowSkinId(string equippedArrowSkinId)
+    public string GetEquippedSkinId(SkinType skinType)
     {
-        this.equippedArrowSkinId = equippedArrowSkinId;
+        return skinType switch
+        {
+            SkinType.CharacterSkin => equippedOutfitId,
+            SkinType.ArrowSkin => equippedArrowSkinId,
+            SkinType.PenguinSkin => equippedPenguinSkinId,
+            _ => string.Empty
+        };
     }
-
+    
     public void AddMoney(int value)
     {
         money = Mathf.Clamp(money + value, 0, int.MaxValue);

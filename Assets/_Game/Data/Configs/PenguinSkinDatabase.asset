@@ -18,3 +18,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dbdf0e5127be78e4badaa1e9ceb3ef63, type: 2}
   - {fileID: 11400000, guid: 36342dc7fdf545f4c9a9c55f770a7dcc, type: 2}
   - {fileID: 11400000, guid: 178a665219335754da145d78793d0c40, type: 2}
+  skinType: 2

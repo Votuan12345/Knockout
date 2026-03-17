@@ -7,7 +7,8 @@ public class HomeNavigator : MonoBehaviour
     [SerializeField] private SettingsUI settingsUI;
     [SerializeField] private MatchmakingUI matchmakingUI;
     [SerializeField] private MapSelectUI mapSelectUI;
-
+    [SerializeField] private PenguinSkinPanel penguinSkinPanel;
+    
     private PopupUI _currentPanel;
 
     public void Init()
@@ -17,7 +18,8 @@ public class HomeNavigator : MonoBehaviour
         settingsUI.Init(this);
         matchmakingUI.Init(this);
         mapSelectUI.Init(this);
-
+        penguinSkinPanel.Init(this);
+        
         _currentPanel = homeMenuPanel;
     }
 
@@ -26,7 +28,8 @@ public class HomeNavigator : MonoBehaviour
     public void GoToSettings() => SwitchTo(settingsUI, NavigationMode.KeepMenu);
     public void GoToMatchmaking() => SwitchTo(matchmakingUI, NavigationMode.HideMenu);
     public void GoToMapSelect() => SwitchTo(mapSelectUI, NavigationMode.HideMenu);
-
+    public void GoToPenguinSkin() => SwitchTo(penguinSkinPanel, NavigationMode.HideMenu);
+    
     private void SwitchTo(PopupUI panel, NavigationMode mode)
     {
         switch (mode)

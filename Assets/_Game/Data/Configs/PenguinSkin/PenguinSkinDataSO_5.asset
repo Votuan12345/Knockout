@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PenguinSkinDataSO_5
   m_EditorClassIdentifier: 
   id: p5
-  icon: {fileID: 21300000, guid: 6386a41f79ba82340aa0f340d61f8d3a, type: 2}
-  background: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0816cb0099a4c8144a5d093060ff5402, type: 2}
+  background: {fileID: 21300000, guid: 4f9be7bb4da9e7f41a723451f21f631b, type: 3}
   type: 2
   adsToUnlock: 1

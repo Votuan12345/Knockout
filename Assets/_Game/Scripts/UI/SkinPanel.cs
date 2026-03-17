@@ -98,11 +98,11 @@ public class SkinPanel : PopupUI
             var skinSO = allSkins[i];
             if (skinSO == null) continue;
 
-            bool equipped = IsEquipped(skinSO.Id, _currentTap.Type, playerData);
+            bool equipped = playerData.IsEquipped(skinSO.Id, _currentTap.Type);
 
             _itemSkinUis[i].Setup(
                 skinSO,
-                GetRuntimeData(skinSO.Id, _currentTap.Type),
+                DataManager.Instance.GetRuntimeData(skinSO.Id, _currentTap.Type),
                 equipped
             );
 
@@ -150,11 +150,11 @@ public class SkinPanel : PopupUI
 
         // Refresh item này: có thể đã unlock + equipped
         var playerData = DataManager.Instance.PlayerData;
-        bool equipped  = IsEquipped(item.Id, _currentTap.Type, playerData);
+        bool equipped  = playerData.IsEquipped(item.Id, _currentTap.Type);
 
         item.Setup(
             GetSkinSO(item.Id),
-            GetRuntimeData(item.Id, _currentTap.Type),
+            DataManager.Instance.GetRuntimeData(item.Id, _currentTap.Type),
             equipped
         );
 
@@ -180,28 +180,6 @@ public class SkinPanel : PopupUI
         item.OnEquipClicked  += OnItemEquipClicked;
         item.OnUnlockClicked += OnItemUnlockClicked;
         _itemSkinUis.Add(item);
-    }
-
-    private bool IsEquipped(string id, SkinType type, PlayerData playerData)
-    {
-        return type switch
-        {
-            SkinType.CharacterSkin => playerData.EquippedOutfitId.Equals(id),
-            SkinType.ArrowSkin     => playerData.EquippedArrowSkinId.Equals(id),
-            SkinType.PenguinSkin   => playerData.EquippedPenguinSkinId.Equals(id),
-            _                      => false
-        };
-    }
-
-    private SkinRuntimeData GetRuntimeData(string id, SkinType type)
-    {
-        return type switch
-        {
-            SkinType.CharacterSkin => DataManager.Instance.GetOutfit(id),
-            SkinType.ArrowSkin     => DataManager.Instance.GetArrowSkin(id),
-            SkinType.PenguinSkin   => DataManager.Instance.GetPenguinSkin(id),
-            _                      => null
-        };
     }
 
     private SkinDataSO GetSkinSO(string id)
