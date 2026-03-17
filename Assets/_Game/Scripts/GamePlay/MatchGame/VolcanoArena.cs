@@ -1,26 +1,27 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿// =============================================
+// VolcanoArena.cs — Map Hỏa
+// =============================================
 using Cysharp.Threading.Tasks;
 using System.Threading;
-using UnityEngine;
 
-public class VolcanoArena : RandomArena
+public class VolcanoArena : ArenaController
 {
-    // Turn 1: warning | Turn 2: shrink | Turn 3: warning | Turn 4: shrink...
+    private readonly CustomShrinkStrategy _strategy = new();
+
+    public override void Init(
+        ArenaShrinkSystem shrinkSystem,
+        System.Collections.Generic.IReadOnlyList<Game.Penguin.PenguinController> npcs,
+        Game.Penguin.PenguinController player)
+    {
+        base.Init(shrinkSystem, npcs, player);
+        _shrink.Init(platformGroup, _strategy);
+    }
+
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
-        if (turn >= 11)
-        {
-            await shrink.ShrinkDown(token, Grid.GetAllActiveTiles().ToList());
-        }
+        if (turn % 2 == 1)
+            _shrink.WarningNextGroup();
         else
-        {
-            bool isWarningTurn = turn % 2 == 1;
-        
-            if (isWarningTurn)
-                shrink.WarningNextRing(_randomShrink.GetNextTiles(Grid));
-            else
-                await shrink.ShrinkDown(token, _randomShrink.GetTileShrinks());
-        }
+            await _shrink.ShrinkNext(token);
     }
 }

@@ -1,10 +1,18 @@
 ﻿using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
+using System.Threading;
+using Game.Penguin;
 
 public interface IShrinkStrategy
 {
-    IReadOnlyList<ArenaTile> GetTileShrinks();
-    // List tile shrink
-    IReadOnlyList<ArenaTile> GetNextTiles(ArenaTileGrid grid);
+    UniTask ExecuteNextShrink(
+        PlatformGroup   group,
+        float           duration,
+        CancellationToken token);
 
-    bool IsFinished(ArenaTileGrid grid);
+    void Warning(PlatformGroup group);
+
+    bool IsFinished(PlatformGroup group);
+
+    void Reset();
 }

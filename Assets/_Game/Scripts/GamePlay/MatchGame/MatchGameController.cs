@@ -42,7 +42,6 @@ public class MatchGameController : MonoBehaviour
         this._penguinPlayer = penguinPlayerController;
         _npcSnapshots  = new PenguinSnapshot[penguinNpcs.Count];
         
-        arenaShrinkSystem.Init(arena.Grid);
         this.arena = arena;
         this.arena.Init(arenaShrinkSystem, penguinNpcs, penguinPlayerController);
         penguinPhase.Init(penguinNpcs, penguinPlayerController);
@@ -52,7 +51,7 @@ public class MatchGameController : MonoBehaviour
         foreach (var penguinNpcController in penguinNpcs)
         {
             penguinNpcController.Init();
-            penguinNpcController.SetTileGrid(arena.Grid);
+            //penguinNpcController.SetTileGrid(arena.Grid);
         }
 
         penguinPlayerController.Init();

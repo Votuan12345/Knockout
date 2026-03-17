@@ -1,43 +1,58 @@
 ﻿using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
+using System.Threading;
 using UnityEngine;
 
-// Random Shrink
 public class RandomShrinkStrategy : IShrinkStrategy
 {
-    private readonly int _tilesPerTurn;
-    private readonly List<ArenaTile> _result = new();
+    private readonly int _countPerTurn;
+    private readonly List<Platform> _warningPlatforms = new();
 
-    public RandomShrinkStrategy(int tilesPerTurn = 3)
+    public RandomShrinkStrategy(int countPerTurn = 3)
     {
-        _tilesPerTurn = tilesPerTurn;
+        _countPerTurn = countPerTurn;
     }
 
-    public IReadOnlyList<ArenaTile> GetTileShrinks()
+    public void Warning(PlatformGroup group)
     {
-        return _result;
+        foreach (var p in _warningPlatforms) p.ResetWarning();
+        _warningPlatforms.Clear();
+
+        var active = new List<Platform>(group.GetAllActive());
+        Shuffle(active);
+
+        int count = Mathf.Min(_countPerTurn, active.Count);
+        for (int i = 0; i < count; i++)
+        {
+            active[i].ShowWarning();
+            _warningPlatforms.Add(active[i]);
+        }
     }
 
-    public IReadOnlyList<ArenaTile> GetNextTiles(ArenaTileGrid grid)
+    public async UniTask ExecuteNextShrink(
+        PlatformGroup group,
+        float duration,
+        CancellationToken token)
     {
-        _result.Clear();
-        
-        var activeTiles = new List<ArenaTile>();
-        foreach (var tile in grid.GetAllActiveTiles())
-            activeTiles.Add(tile);
-        
-        for (int i = activeTiles.Count - 1; i > 0; i--)
+        var tasks = new UniTask[_warningPlatforms.Count];
+        for (int i = 0; i < _warningPlatforms.Count; i++)
+            tasks[i] = _warningPlatforms[i].DeactivateSink(duration, token);
+
+        _warningPlatforms.Clear();
+        await UniTask.WhenAll(tasks);
+    }
+
+    public bool IsFinished(PlatformGroup group)
+        => group.GetAllActive().Count <= 1;
+
+    public void Reset() { }
+
+    private static void Shuffle(List<Platform> list)
+    {
+        for (int i = list.Count - 1; i > 0; i--)
         {
             int rand = Random.Range(0, i + 1);
-            (activeTiles[i], activeTiles[rand]) = (activeTiles[rand], activeTiles[i]);
+            (list[i], list[rand]) = (list[rand], list[i]);
         }
-
-        int count = Mathf.Min(_tilesPerTurn, activeTiles.Count);
-        for (int i = 0; i < count; i++)
-            _result.Add(activeTiles[i]);
-
-        return _result;
     }
-
-    public bool IsFinished(ArenaTileGrid grid)
-        => grid.GetActiveTileCount() <= 1;
 }

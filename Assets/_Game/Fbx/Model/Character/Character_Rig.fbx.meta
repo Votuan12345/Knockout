@@ -69,6 +69,71 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Pallet
     second: {fileID: 2100000, guid: 41e6b8afb5b200d4d89ae62e3eabcec0, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: M_Female_2_Base_color
+    second: {fileID: 2800000, guid: 0004cb200facfe943be4b317f43d0e3f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Pallete
+    second: {fileID: 2800000, guid: 3e721f7ff9ac4ae43a03a520be319212, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Girl_Cloth_1
+    second: {fileID: 2800000, guid: 656d409554d07eb4e9dc31fb45918f1e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Girl_Hair_1
+    second: {fileID: 2800000, guid: 8c19a5f4c8f8b2740b0021a136c10800, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Hair_1
+    second: {fileID: 2800000, guid: a39e20f0d91e09c4ba9ed80fba7dcd1c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_M_Female_1
+    second: {fileID: 2800000, guid: 61315edd8ae0c264cb19ee8d0bb80788, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_M_Female_Base
+    second: {fileID: 2800000, guid: 3813284b86e23d448864c55b7e5f11fd, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_M_Man_Player_04
+    second: {fileID: 2800000, guid: e49ab14bf9b3b6345a838f92f951567c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Male_Base
+    second: {fileID: 2800000, guid: 7113b949a13fb6447921625b288f1c94, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Man_Player_1
+    second: {fileID: 2800000, guid: b8538c0e56f17b241bd2ce2b0bb5d8a1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Man_Player_2
+    second: {fileID: 2800000, guid: c8a02c31b80db9649b2e658b2b25f56e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Man_Player_3
+    second: {fileID: 2800000, guid: 06647e5b25640fc41b12194f6396359e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_WingDemon
+    second: {fileID: 2800000, guid: fad87ac7ba5e6c24c95dc4ed7e396f47, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

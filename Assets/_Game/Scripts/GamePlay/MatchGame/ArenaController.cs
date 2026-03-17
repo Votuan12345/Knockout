@@ -1,29 +1,37 @@
 ﻿using System.Collections.Generic;
-using UnityEngine;
-using System.Threading;
 using Cysharp.Threading.Tasks;
-using Sirenix.OdinInspector;
+using System.Threading;
 using Game.Penguin;
-using UnityEngine.InputSystem;
+using UnityEngine;
 
 public abstract class ArenaController : MonoBehaviour
 {
-    [ShowInInspector, ReadOnly] protected ArenaShrinkSystem shrink;
-    public ArenaTileGrid Grid;
-
-    public MapId mapId;
+    public MapId    mapId;
     public Transform playerSpawn;
     public List<Transform> npcSpawns;
 
-    protected readonly List<PenguinController> _penguins = new();
-    public ArenaShrinkSystem Shrink => shrink;
+    [SerializeField] protected PlatformGroup platformGroup;
 
-    public virtual void Init(ArenaShrinkSystem arenaShrinkSystem, IReadOnlyList<PenguinController> penguinNpcs,
-        PenguinController pengunPlayer)
+    protected ArenaShrinkSystem _shrink;
+    protected readonly List<PenguinController> _penguins = new();
+
+    public ArenaShrinkSystem Shrink       => _shrink;
+    public PlatformGroup     PlatformGroup => platformGroup;
+    public Vector3           ArenaCenter  => platformGroup.Center;
+
+    public virtual void Init(
+        ArenaShrinkSystem shrinkSystem,
+        IReadOnlyList<PenguinController> npcs,
+        PenguinController player)
     {
-        this.shrink = arenaShrinkSystem;
-        _penguins.AddRange(penguinNpcs);
-        _penguins.Add(pengunPlayer);
+        _shrink = shrinkSystem;
+        _penguins.AddRange(npcs);
+        _penguins.Add(player);
+
+        // Inject ArenaCenter vào NPC AI
+        //foreach (var npc in npcs)
+            //if (npc is PenguinNpcController npcCtrl)
+                //npcCtrl.SetArenaCenter(platformGroup.Center);
     }
 
     public abstract UniTask OnTurnEnd(int turn, CancellationToken token);

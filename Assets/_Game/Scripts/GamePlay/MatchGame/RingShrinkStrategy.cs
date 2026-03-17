@@ -1,29 +1,54 @@
 ﻿using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
+using System.Threading;
+using UnityEngine;
 
-// Ring Shirnk Bounds
 public class RingShrinkStrategy : IShrinkStrategy
 {
-    private int _currentRing = 0;
+    private int _currentGroup = 0;
+    private readonly List<Platform> _warningPlatforms = new();
 
-    public int CurrentRing => _currentRing;
-
-    public IReadOnlyList<ArenaTile> GetTileShrinks()
+    public void Warning(PlatformGroup group)
     {
-        return null;
+        foreach (var p in _warningPlatforms) p.ResetWarning();
+        _warningPlatforms.Clear();
+
+        var platforms = group.GetByGroup(_currentGroup);
+        foreach (var p in platforms)
+        {
+            p.ShowWarning();
+            _warningPlatforms.Add(p);
+        }
     }
 
-    public IReadOnlyList<ArenaTile> GetNextTiles(ArenaTileGrid grid)
+    public async UniTask ExecuteNextShrink(
+        PlatformGroup group,
+        float duration,
+        CancellationToken token)
     {
-        var tiles = grid.GetRingTiles(_currentRing);
-        _currentRing++;
-        return tiles;
+        foreach (var p in _warningPlatforms) p.ResetWarning();
+        _warningPlatforms.Clear();
+
+        var platforms = group.GetByGroup(_currentGroup);
+        var center    = group.Center;
+        var tasks     = new UniTask[platforms.Count];
+
+        for (int i = 0; i < platforms.Count; i++)
+        {
+            var p = platforms[i];
+            
+            Vector3 targetScale = Vector3.zero;
+            Vector3 targetPos   = center;
+
+            tasks[i] = p.DeactivateScaleMove(targetScale, targetPos, duration, token);
+        }
+
+        await UniTask.WhenAll(tasks);
+        _currentGroup++;
     }
 
-    public bool IsFinished(ArenaTileGrid grid)
-    {
-        var (minX, maxX, minZ, maxZ) = grid.GetBoundsAfterShrink(_currentRing);
-        return minX >= maxX || minZ >= maxZ;
-    }
+    public bool IsFinished(PlatformGroup group)
+        => _currentGroup > group.GetMaxGroup();
 
-    public void Reset() => _currentRing = 0;
+    public void Reset() => _currentGroup = 0;
 }

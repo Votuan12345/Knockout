@@ -1,33 +1,24 @@
 ﻿using Cysharp.Threading.Tasks;
 using System.Threading;
-using UnityEngine;
-using System.Collections.Generic;
-using System.Linq;
-using Game.Penguin;
 
 public class IceArena : ArenaController
 {
-    [SerializeField] private float pullForce = 8f;
+    private readonly RingShrinkStrategy _strategy = new();
 
-    private RingShrinkStrategy _ringShrink = new();
-
-    public override void Init(ArenaShrinkSystem arenaShrinkSystem, IReadOnlyList<PenguinController> penguinNpcs, PenguinController pengunPlayer)
+    public override void Init(
+        ArenaShrinkSystem shrinkSystem,
+        System.Collections.Generic.IReadOnlyList<Game.Penguin.PenguinController> npcs,
+        Game.Penguin.PenguinController player)
     {
-        base.Init(arenaShrinkSystem, penguinNpcs, pengunPlayer);
-        shrink.SetStrategy(_ringShrink);
+        base.Init(shrinkSystem, npcs, player);
+        _shrink.Init(platformGroup, _strategy);
     }
-    
+
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
-        if (turn >= 11)
-        {
-            await shrink.ShrinkDown(token, Grid.GetAllActiveTiles().ToList());
-        }
-        else await HandlePull(token);
-    }
-
-    private async UniTask HandlePull(CancellationToken token)
-    {
-        await shrink.ShrinkAnimated(_penguins, token);
+        if (turn % 2 == 1)
+            _shrink.WarningNextGroup();
+        else
+            await _shrink.ShrinkNext(token);
     }
 }
