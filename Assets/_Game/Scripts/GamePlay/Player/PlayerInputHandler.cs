@@ -14,6 +14,7 @@ namespace Game.Input
         public Vector2 Move;
         public Vector2 Look;
         public bool Jump;
+        public bool Attack;
         
         [Header("Look Sensitivity")]
         public float LookSensitivity = 0.22f;
@@ -113,6 +114,7 @@ namespace Game.Input
 
             // reset one-shot inputs
             Jump = false;
+            Attack = false;
         }
 
 #if ENABLE_INPUT_SYSTEM
@@ -136,6 +138,11 @@ namespace Game.Input
             Jump = true;
         }
 
+        public void OnAttackButtonClick()
+        {
+            Attack = true;
+        }
+        
         /* ================= LEAN TOUCH LOOK ================= */
 
         private void OnFingerDown(LeanFinger finger)

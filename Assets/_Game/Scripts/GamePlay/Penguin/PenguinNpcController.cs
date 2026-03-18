@@ -4,19 +4,20 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Cysharp.Threading.Tasks;
 using System.Threading;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace Game.Penguin
 {
     public class PenguinNpcController : PenguinController
     {
-        [Header("NPC Settings")] [SerializeField]
-        private float rotateSpeed = 720f;
+        [Header("NPC Settings")] 
+        [SerializeField] private float rotateSpeed = 720f;
 
         [SerializeField] private float safeCheckDistance = 3f;
-        [SerializeField] private LayerMask groundLayer;
         [SerializeField] private int maxRetryCount = 8;
-        [ShowInInspector, ReadOnly] private ArenaTileGrid grid;
+        [FormerlySerializedAs("groundLayerMask")] [SerializeField] private LayerMask platformLayerMask;
+        [ShowInInspector, ReadOnly] private Vector3 ArenaCenter;
         
         private PenguinAIDirectionEvaluator evaluator;
         private Vector3 _chosenDirection;
@@ -28,13 +29,18 @@ namespace Game.Penguin
         // =============================================
         // Public API
         // =============================================
-        
-        public void SetTileGrid(ArenaTileGrid tileGrid)
-        {
-            grid = tileGrid;
-            evaluator = new PenguinAIDirectionEvaluator(grid);
-        }
 
+        public override void Init()
+        {
+            base.Init();
+            evaluator = new PenguinAIDirectionEvaluator(platformLayerMask);
+        }
+        
+        public void SetArenaCenter(Vector3 arenaCenter)
+        {
+            this.ArenaCenter = arenaCenter;
+        }
+        
         public void RandomDirAndForce()
         {
             int tier = Random.Range(1, 10);
@@ -55,7 +61,8 @@ namespace Game.Penguin
 
         public Vector3 ChooseDirection()
         {
-            return evaluator.GetBestDirection(transform.position);
+            Vector3 center = ArenaCenter; // lấy từ ArenaController
+            return evaluator.GetBestDirection(transform.position, center, transform.forward);
         }
 
         private void FixedUpdate()

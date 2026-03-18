@@ -448,7 +448,7 @@ GameObject:
   - component: {fileID: 983700511805891740}
   - component: {fileID: 2399277185005920157}
   - component: {fileID: 4455059397256673945}
-  - component: {fileID: 8975314465641148801}
+  - component: {fileID: 689675988612296464}
   m_Layer: 8
   m_Name: AI
   m_TagString: Penguin
@@ -575,11 +575,11 @@ MonoBehaviour:
   force: {fileID: 2399277185005920157}
   rotateSpeed: 720
   safeCheckDistance: 3
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 512
   maxRetryCount: 8
---- !u!114 &8975314465641148801
+  platformLayerMask:
+    serializedVersion: 2
+    m_Bits: 4096
+--- !u!114 &689675988612296464
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -591,5 +591,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac4c5a84debe43ae88b95f9315d72c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forceMultiplier: 0.5
-  minImpact: 1.5
+  forceMultiplier: 3
+  maxKnockback: 7
+  minImpact: 1.8
+  winnerSlowdown: 0.1
+  balanceForce: 1.5
+  normalDrag: 2
+  slideDrag: 1
+  brakeDrag: 6
+  slideTime: 0.3
+  brakeTime: 0.3

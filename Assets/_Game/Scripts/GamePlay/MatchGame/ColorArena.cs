@@ -1,9 +1,25 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Penguin;
 
-public class ColorArena : MonoBehaviour
+public class ColorArena : ArenaController
 {
-    
+    private readonly RandomShrinkStrategy _strategy = new(1);
+
+    public override void Init(ArenaShrinkSystem shrinkSystem, IReadOnlyList<PenguinController> npcs, PenguinController player)
+    {
+        base.Init(shrinkSystem, npcs, player);
+        _shrink.Init(platformGroup, _strategy);
+    }
+
+    public override async UniTask OnTurnEnd(int turn, CancellationToken token)
+    {
+        if (turn % 2 == 1)
+            _shrink.WarningNextGroup();
+        else
+            await _shrink.ShrinkNext(_penguins, token);
+    }
 }

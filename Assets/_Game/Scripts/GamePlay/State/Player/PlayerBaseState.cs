@@ -9,6 +9,7 @@ public abstract class PlayerBaseState : IState
 
     protected static readonly int IsMove = Animator.StringToHash("IsMove");
     protected static readonly int IsJump = Animator.StringToHash("IsJump");
+    protected static readonly int IsHit = Animator.StringToHash("IsHit");
 
     protected PlayerBaseState(PlayerStateMachine sm)
     {

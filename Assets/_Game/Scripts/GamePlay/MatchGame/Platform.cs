@@ -1,6 +1,8 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System.Threading;
+using Game.Penguin;
 using UnityEngine;
 
 public class Platform : MonoBehaviour
@@ -12,9 +14,9 @@ public class Platform : MonoBehaviour
     [Header("Shrink Config")]
     [SerializeField] private int        shrinkGroup = 0;
     [SerializeField] private float      sinkDistance = 8f;
-    [SerializeField] private Material   warningMaterial;
+    [SerializeField] private Material[]   warningMaterials;
 
-    private Material  _originalMaterial;
+    private Material[]  _originalMaterials;
     private Vector3   _originalPosition;
     private Vector3   _originalScale;
 
@@ -30,7 +32,7 @@ public class Platform : MonoBehaviour
     {
         _originalPosition = transform.position;
         _originalScale    = transform.localScale;
-        _originalMaterial = platformRenderer.sharedMaterial;
+        _originalMaterials = platformRenderer.sharedMaterials;
     }
 
     // =============================================
@@ -40,14 +42,14 @@ public class Platform : MonoBehaviour
     public void ShowWarning()
     {
         IsWarning = true;
-        if (warningMaterial != null)
-            platformRenderer.sharedMaterial = warningMaterial;
+        if (warningMaterials != null && warningMaterials.Length > 0)
+            platformRenderer.sharedMaterials = warningMaterials;
     }
 
     public void ResetWarning()
     {
         IsWarning = false;
-        platformRenderer.sharedMaterial = _originalMaterial;
+        platformRenderer.sharedMaterials = _originalMaterials;
     }
 
     // =============================================
@@ -62,30 +64,30 @@ public class Platform : MonoBehaviour
     }
 
     // =============================================
-    // Animation: Scale + Move (Map Băng)
+    // Animation: Scale + Penguin Move (Map Băng)
     // =============================================
-
+    
     public async UniTask DeactivateScaleMove(
         Vector3 targetScale,
         Vector3 targetPos,
         float   duration,
+        IReadOnlyList<PenguinController> penguins,
+        HashSet<PenguinController> pushedPenguins,
+        LayerMask platformLayer,
         CancellationToken token)
     {
         IsActive                 = false;
         ResetWarning();
 
-        await UniTask.WhenAll(
-            transform.DOScale(targetScale, duration)
-                .SetEase(Ease.InCubic)
-                .SetUpdate(true)
-                .ToUniTask(cancellationToken: token),
-            transform.DOMove(targetPos, duration)
-                .SetEase(Ease.InCubic)
-                .SetUpdate(true)
-                .ToUniTask(cancellationToken: token)
-        );
+        // Push penguin đứng trên platform này
+        PushPenguinsOnThisPlatform(penguins, pushedPenguins, targetPos, duration, platformLayer, token);
 
-        platformCollider.enabled = false; 
+        await transform.DOScale(targetScale, duration)
+                .SetEase(Ease.InCubic)
+                .SetUpdate(true)
+                .ToUniTask(cancellationToken: token);
+
+        platformCollider.enabled = false;
         platformRenderer.enabled = false;
         transform.localScale     = _originalScale;
         transform.position       = _originalPosition;
@@ -113,6 +115,69 @@ public class Platform : MonoBehaviour
         transform.position       = _originalPosition;
     }
 
+    // =============================================
+    // Animation: Penguin on platform
+    // =============================================
+
+    private void PushPenguinsOnThisPlatform(
+        IReadOnlyList<PenguinController> penguins,
+        HashSet<PenguinController>       pushedPenguins,
+        Vector3                          pushTarget,
+        float                            duration,
+        LayerMask                        platformLayer,
+        CancellationToken                token)
+    {
+        foreach (var penguin in penguins)
+        {
+            if (penguin == null || !penguin.IsAlive || !penguin.gameObject.activeSelf)    continue;
+            if (pushedPenguins.Contains(penguin))  continue;
+            if (!IsOnThisPlatform(penguin, platformLayer))  continue;
+
+            pushedPenguins.Add(penguin);
+            
+            Vector3 pushDir    = (pushTarget - penguin.Rigidbody.position).normalized;
+            Vector3 targetPos  = penguin.Rigidbody.position + pushDir * 2f;
+            targetPos.y        = penguin.Rigidbody.position.y;
+
+            PushPenguinSmooth(penguin, targetPos, duration, token).Forget();
+        }
+    }
+
+    private bool IsOnThisPlatform(PenguinController penguin, LayerMask platformLayer)
+    {
+        Vector3 origin = penguin.Rigidbody.position + Vector3.up * 0.5f;
+
+        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 1f, platformLayer))
+            return hit.collider == platformCollider;
+
+        return false;
+    }
+
+    private static async UniTaskVoid PushPenguinSmooth(
+        PenguinController penguin,
+        Vector3           targetPos,
+        float             duration,
+        CancellationToken token)
+    {
+        penguin.Rigidbody.isKinematic = true;
+        penguin.Rigidbody.useGravity  = false;
+
+        await penguin.transform
+            .DOMove(targetPos, duration)
+            .SetEase(Ease.InCubic)
+            .SetUpdate(true)
+            .OnKill(() =>
+            {
+                if (penguin == null) return;
+                penguin.Rigidbody.isKinematic = false;
+                penguin.Rigidbody.useGravity  = true;
+            })
+            .ToUniTask(cancellationToken: token);
+
+        penguin.Rigidbody.isKinematic = false;
+        penguin.Rigidbody.useGravity  = true;
+    }
+    
     // =============================================
     // Snapshot / Restore
     // =============================================

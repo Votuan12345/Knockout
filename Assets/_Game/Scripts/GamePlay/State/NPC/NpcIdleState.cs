@@ -8,14 +8,22 @@ public class NpcIdleState : NpcBaseState
     private float _minIdleTime = 1f;
     private float _maxIdleTime = 2.5f;
     private float _wanderRadius = 9f;
-
+    
     public NpcIdleState(NpcStateMachine sm) : base(sm) { }
-
+    
     public override void OnEnter()
     {
         animator.SetBool(IsMove, false);
+        animator.SetBool(IsHit, false);
         _idleTimer = 0f;
         _idleDuration = Random.Range(_minIdleTime, _maxIdleTime);
+        
+        float randomChaseState = UnityEngine.Random.Range(0f, 1f);
+
+        if (randomChaseState < 0.15f)
+        {
+            sm.ChangeState(sm.NpcChaseState);
+        }
     }
 
     public override void OnUpdate()

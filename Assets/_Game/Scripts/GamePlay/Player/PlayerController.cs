@@ -1,18 +1,19 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using Cysharp.Text;
+using Cysharp.Threading.Tasks;
 using Game.Camera;
 using Game.Input;
 using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Threading;
 using UnityEngine;
-using Cysharp.Text;
 using UnityEngine.Serialization;
 
 namespace Game.Player
 {
     [RequireComponent(typeof(CharacterController))]
-    public class PlayerController : MonoBehaviour
+    public class PlayerController : MonoBehaviour, ICharacterActor
     {
         #region Field
         [ShowInInspector, ReadOnly] private string _id;
@@ -22,11 +23,12 @@ namespace Game.Player
         [SerializeField] private CameraController cameraController;
         [SerializeField] private Animator animator;
         [SerializeField] private Transform checkGround;
-        [SerializeField] private PlayerEvents events;
+        [SerializeField] private CharacterEvents events;
         [SerializeField] private GameObject smokeEffect;
-        
+        [SerializeField] private PlayerAttackController attackController;
         [SerializeField] private List<PlayerSkinManager> skinManagers;
-        
+        [SerializeField] private PlayerHitReaction hitReaction;
+            
         [Header("Movement")]
         public float baseSpeed = 6f;
         public float rotationSmoothTime = 0.12f;
@@ -43,6 +45,7 @@ namespace Game.Player
         public float GroundedRadius = 0.28f;
         public LayerMask GroundLayers;
         public float castDistance = 0.15f;
+
         #endregion
 
         #region private + public ref
@@ -61,12 +64,17 @@ namespace Game.Player
         private float _fallTimeoutDelta;
 
         public PlayerStateMachine PlayerFsm { get; private set; }
+        public CharacterActionController ActionController => PlayerActionController;
         public PlayerInputHandler Input => input;
         public float VerticalVelocity => _verticalVelocity;
+        public bool IsPlayer { get; set; }
         public Transform Transform => transform;
+        public bool CanAttack { get; set; }
+        public StateMachine Fsm { get; }
         public CharacterController CharacterController => _controller;
         public GameObject SmokeEffect => smokeEffect;
-        
+        public PlayerHitReaction HitReaction => hitReaction;
+        public PlayerActionController PlayerActionController { get; private set; }
         #endregion
         
         #region Init
@@ -79,11 +87,13 @@ namespace Game.Player
         {
             _jumpTimeoutDelta = JumpTimeout;
             _fallTimeoutDelta = FallTimeout;
-
+            
             PlayerFsm = new PlayerStateMachine(this, animator);
+            PlayerActionController = new PlayerActionController(this, animator);
 
-            PlayerFsm.ChangeState(PlayerFsm.IdleState);
-
+            events.Init(this);
+            hitReaction.Init(this);
+            attackController.Init(this, transform);
             if (skinManagers != null)
             {
                 foreach (var skinManager in skinManagers)
@@ -91,18 +101,19 @@ namespace Game.Player
                     skinManager.Init();
                 }
             }
-        }
 
-        public void SetId(string id)
-        {
-            this._id = id;
+            IsPlayer = true;
+            CanAttack = true;
+            PlayerFsm.ChangeState(PlayerFsm.IdleState);
         }
 
         #endregion
         private void Update()
         {
+            Attack(); 
+            
             PlayerFsm.OnUpdate();
-
+            ActionController.Tick();
             UpdateGrounded();
         }
 
@@ -142,6 +153,12 @@ namespace Game.Player
         
         private void MoveInternal(Vector2 moveInput, bool analogMovement)
         {
+            if (PlayerFsm.CurrentState == PlayerFsm.HitState)
+            { 
+                MoveHitOnly();
+                return;
+            } 
+            
             MoveNormal(moveInput, analogMovement);
         }
 
@@ -194,6 +211,13 @@ namespace Game.Player
             );
         }
         
+        public void MoveHitOnly()
+        {
+            var hitMove = hitReaction.ConsumeDisplacement();
+
+            _controller.Move(hitMove);
+        }
+        
         private void HandleJump(bool jumpPressed)
         {
             if (!Grounded)
@@ -232,9 +256,81 @@ namespace Game.Player
 
         #endregion
 
-        public void ResetVerticalVelocity()
+        #region Attack
+
+        private void Attack()
         {
-            _verticalVelocity = 0f;
+            if(!CanAttack) return;
+            if (PlayerFsm.CurrentState == PlayerFsm.HitState) return;
+            if (!input.Attack) return;
+            
+            ActionController.TryStart(PlayerActionController.attackAction);
+        }
+        public void TakeDamage()
+        {
+            attackController.Anim_OnAttack();
+        }
+
+        public void ResetAttack()
+        {
+            ResetAttackAsync().Forget();
+        }
+
+        private async UniTask ResetAttackAsync()
+        {
+            var token = this.GetCancellationTokenOnDestroy();
+
+            if (CanAttack) return;
+
+            try
+            {
+                if (ActionController.CurrentAction is PlayerAttackAction attackAction)
+                {
+                    ActionController.EndCurrent();
+                    await UniTask.Delay(TimeSpan.FromSeconds(0.25f), cancellationToken: token);
+
+                    CanAttack = true;
+                }
+            }
+            catch (OperationCanceledException) { }
+        }
+        #endregion
+
+        #region Hit
+        public void HitTaken(HitInfo hit)
+        {
+            CanAttack = true;
+            PlayerFsm.ChangeState(PlayerFsm.HitState);
+        }
+
+        // ReSharper disable Unity.PerformanceAnalysis
+        public void EndHit()
+        {
+            hitReaction.EndHit();
+
+            DelayEndHit().Forget();
+        }
+
+        private async UniTask DelayEndHit()
+        {
+            await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
+
+            if (Grounded)
+                PlayerFsm.ChangeState(PlayerFsm.IdleState);
+            else
+                PlayerFsm.ChangeState(PlayerFsm.FallState);
+        }
+
+        #endregion
+
+        private void OnDisable()
+        {
+            CanAttack = true;
+
+            if (PlayerActionController.CurrentAction == PlayerActionController.attackAction)
+            {
+                PlayerActionController.EndCurrent();    
+            }
         }
         
 #if UNITY_EDITOR

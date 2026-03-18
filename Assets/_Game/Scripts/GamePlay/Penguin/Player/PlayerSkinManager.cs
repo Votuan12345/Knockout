@@ -56,5 +56,6 @@ public class PlayerSkinManager : MonoBehaviour
         
         if(ren != null && skin.materials != null && skin.materials.Length > 0) ren.sharedMaterials = skin.materials;
         currentPlayerSkin = skin;
+        if(currentPlayerSkin.skinOb != null) currentPlayerSkin.skinOb.SetActive(true);
     }
 }

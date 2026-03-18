@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 913122aa46ba9ac4cba316aef4705c57,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 52
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 913122aa46ba9ac4cba316aef4705c57,
         type: 3}
@@ -58,10 +58,70 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8070439506975780478, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: -6333651695052262702, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: -5387310016350594672, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: -4752006003409475949, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: -2544543915100053075, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: -1007243735910875812, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: -35141945747987654, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 48470962573524926, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 913122aa46ba9ac4cba316aef4705c57,
         type: 3}
       propertyPath: m_Name
       value: Map_Lava
+      objectReference: {fileID: 0}
+    - target: {fileID: 4282888519919350163, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4558980841108458358, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4812219388474303626, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6533160397167182037, guid: 913122aa46ba9ac4cba316aef4705c57,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

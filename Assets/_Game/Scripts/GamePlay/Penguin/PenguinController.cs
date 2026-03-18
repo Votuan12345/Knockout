@@ -23,13 +23,15 @@ namespace Game.Penguin
         
         protected virtual void Awake()
         {
-            _rb = GetComponent<Rigidbody>();
+            if(_rb == null) _rb = GetComponent<Rigidbody>();
         }
 
         public virtual void Init()
         {
             startPosition = transform.position;
             startRotation = transform.eulerAngles;
+            
+            if(_rb == null) _rb = GetComponent<Rigidbody>();
         }
         
         public virtual void ExecuteAction()

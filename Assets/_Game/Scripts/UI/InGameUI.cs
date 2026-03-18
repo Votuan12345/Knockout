@@ -12,6 +12,7 @@ public class InGameUI : PopupUI
 {
     [SerializeField] private PlayerInputHandler inputHandler;
     [SerializeField] private Button jumpButton;
+    [SerializeField] private Button attackButton;
     [SerializeField] private TextMeshProUGUI countDownText;
     [SerializeField] private TextMeshProUGUI turnTxt;
     [SerializeField] private List<GameObject> characterPhaseListObjects = new List<GameObject>();
@@ -29,6 +30,7 @@ public class InGameUI : PopupUI
     private void Start()
     {
         jumpButton.onClick.AddListener(inputHandler.OnJumpButtonClick);
+        attackButton.onClick.AddListener(inputHandler.OnAttackButtonClick);
         pauseButton.onClick.AddListener(() => GameplayUIManager.Instance.PauseUI.Show());
     }
 

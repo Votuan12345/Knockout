@@ -565,7 +565,7 @@ GameObject:
   - component: {fileID: 361375857191547822}
   - component: {fileID: 4455515753659264879}
   - component: {fileID: 9050037240972725502}
-  - component: {fileID: 4071288439480773375}
+  - component: {fileID: -686818093794786304}
   m_Layer: 7
   m_Name: PenguinPlayer
   m_TagString: Player
@@ -692,7 +692,7 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: 61704737a1a7a464a90c463d3e5c46b6, type: 2}
   arrow: {fileID: 5998086952763858697}
   currentTier: 3
---- !u!114 &4071288439480773375
+--- !u!114 &-686818093794786304
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -704,5 +704,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac4c5a84debe43ae88b95f9315d72c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forceMultiplier: 0.5
-  minImpact: 1.5
+  forceMultiplier: 3
+  maxKnockback: 7
+  minImpact: 1.8
+  winnerSlowdown: 0.1
+  balanceForce: 1.5
+  normalDrag: 2
+  slideDrag: 1
+  brakeDrag: 6
+  slideTime: 0.3
+  brakeTime: 0.3

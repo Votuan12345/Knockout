@@ -51,7 +51,6 @@ public class MatchGameController : MonoBehaviour
         foreach (var penguinNpcController in penguinNpcs)
         {
             penguinNpcController.Init();
-            //penguinNpcController.SetTileGrid(arena.Grid);
         }
 
         penguinPlayerController.Init();

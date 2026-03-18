@@ -13,7 +13,7 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabase;
     [SerializeField] private VibrationManager vibrationManager;
     
-    public MapId CurrentMapId { get; private set; } = MapId.SnowIsland;
+    public MapId CurrentMapId { get; private set; } = MapId.VolcanoArena;
     public PlayerData PlayerData { get; private set; }
     public VibrationManager VibrationManager => vibrationManager;
     

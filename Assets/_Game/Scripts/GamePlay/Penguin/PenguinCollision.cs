@@ -45,23 +45,28 @@ namespace Game.Penguin
 
             // netForce > 0: self mạnh hơn | netForce < 0: other mạnh hơn
             float netForce = (selfMomentum - otherMomentum) * forceMultiplier;
-
+            Vector3 force;
+            
             if (Mathf.Abs(netForce) <= BALANCE_THRESHOLD)
             {
-                // ✅ Cân bằng → cả 2 bật ra đều nhau
-                _rb.AddForce(collisionAxis * impact, ForceMode.Impulse);
-                otherRb.AddForce(-collisionAxis * impact * 0.2f, ForceMode.Impulse);
+                //  Cân bằng → cả 2 bật ra đều nhau
+                // _rb.AddForce(collisionAxis * impact, ForceMode.Impulse);
+                // otherRb.AddForce(-collisionAxis * impact * 0.2f, ForceMode.Impulse);
             }
             else if (netForce > 0f)
             {
                 // Self thắng: other bị đẩy lùi mạnh, self bị chậm lại ít
-                otherRb.AddForce(-collisionAxis * (impact + netForce), ForceMode.Impulse);
-                _rb.AddForce(collisionAxis * (impact - netForce) * 0.2f, ForceMode.Impulse);
+                force = collisionAxis * (impact - netForce) * 0.2f;
+                force.y = 0f;
+                otherRb.AddForce(-collisionAxis * (impact + netForce) * 0.2f, ForceMode.Impulse);
+                _rb.AddForce(force, ForceMode.Impulse);
             }
             else
             {
                 // Other thắng: self bị đẩy lùi mạnh, other bị chậm lại ít
-                _rb.AddForce(collisionAxis * (impact - netForce), ForceMode.Impulse);
+                force = collisionAxis * (impact - netForce);
+                force.y = 0f;
+                _rb.AddForce(force, ForceMode.Impulse);
                 otherRb.AddForce(-collisionAxis * (impact + netForce) * 0.2f, ForceMode.Impulse);
             }
         }

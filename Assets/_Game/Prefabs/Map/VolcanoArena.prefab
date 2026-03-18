@@ -25,8 +25,8 @@ Transform:
   m_GameObject: {fileID: 16221636598853797}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.51843935, z: -0, w: 0.85511446}
-  m_LocalPosition: {x: 7.83, y: 1.003276, z: -7.34}
-  m_LocalScale: {x: 1.1868759, y: 1.1868759, z: 1.1868759}
+  m_LocalPosition: {x: 7.83, y: 0.01917934, z: -7.34}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 856314545136137482}
@@ -171,8 +171,8 @@ Transform:
   m_GameObject: {fileID: 1294400108143229063}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.9997825, z: -0, w: 0.020856794}
-  m_LocalPosition: {x: 0.4618449, y: 1.003276, z: 6.04}
-  m_LocalScale: {x: 1.1868758, y: 1.1868759, z: 1.1868758}
+  m_LocalPosition: {x: 0.4618449, y: 0.01917934, z: 6.04}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 856314545136137482}
@@ -202,8 +202,8 @@ Transform:
   m_GameObject: {fileID: 1854077161817908476}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.81386477, z: -0, w: -0.5810544}
-  m_LocalPosition: {x: 7.16, y: 1.003276, z: -0.66}
-  m_LocalScale: {x: 1.186876, y: 1.1868759, z: 1.186876}
+  m_LocalPosition: {x: 7.16, y: 0.01917934, z: -0.66}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 856314545136137482}
@@ -233,8 +233,8 @@ Transform:
   m_GameObject: {fileID: 2351278745350103445}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.009568133, z: -0, w: 0.9999542}
-  m_LocalPosition: {x: -0.2, y: 1.003276, z: -0.64}
-  m_LocalScale: {x: 1.1868759, y: 1.1868759, z: 1.1868759}
+  m_LocalPosition: {x: -0.2, y: 0.01917934, z: -0.64}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 856314545136137482}
@@ -264,8 +264,8 @@ Transform:
   m_GameObject: {fileID: 2715148893563767488}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.24302518, z: -0, w: 0.97002}
-  m_LocalPosition: {x: 0.56, y: 1.003276, z: -6.53}
-  m_LocalScale: {x: 1.186876, y: 1.1868759, z: 1.186876}
+  m_LocalPosition: {x: 0.56, y: 0.01917934, z: -6.53}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 856314545136137482}
@@ -335,8 +335,8 @@ Transform:
   m_GameObject: {fileID: 5827769042031659527}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.19700101, z: -0, w: -0.98040336}
-  m_LocalPosition: {x: -6.92, y: 1.003276, z: -7.12}
-  m_LocalScale: {x: 1.1868759, y: 1.1868759, z: 1.1868759}
+  m_LocalPosition: {x: -6.92, y: 0.01917934, z: -7.12}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 856314545136137482}
@@ -366,8 +366,8 @@ Transform:
   m_GameObject: {fileID: 6605674395441952861}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.9282547, z: -0, w: 0.37194517}
-  m_LocalPosition: {x: 6.18, y: 1.003276, z: 7.97}
-  m_LocalScale: {x: 1.186876, y: 1.1868759, z: 1.186876}
+  m_LocalPosition: {x: 6.18, y: 0.01917934, z: 7.97}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 856314545136137482}
@@ -397,8 +397,8 @@ Transform:
   m_GameObject: {fileID: 7108700728079537855}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.9613836, z: -0, w: -0.27521208}
-  m_LocalPosition: {x: -7.84, y: 1.003276, z: 6.79}
-  m_LocalScale: {x: 1.1868759, y: 1.1868759, z: 1.1868759}
+  m_LocalPosition: {x: -7.84, y: 0.01917934, z: 6.79}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 856314545136137482}
@@ -428,8 +428,8 @@ Transform:
   m_GameObject: {fileID: 9171070764472503957}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7638591, z: -0, w: -0.6453831}
-  m_LocalPosition: {x: -7.77, y: 1.003276, z: -0.46}
-  m_LocalScale: {x: 1.186876, y: 1.1868759, z: 1.186876}
+  m_LocalPosition: {x: -7.77, y: 0.01917934, z: -0.46}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 856314545136137482}
@@ -574,9 +574,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformCollider: {fileID: 5260697884990542793}
   platformRenderer: {fileID: 6079342866099086568}
-  shrinkGroup: 0
+  shrinkGroup: 3
   sinkDistance: 8
-  warningMaterial: {fileID: 0}
+  warningMaterials:
+  - {fileID: 2100000, guid: da27df76598eb9d479917dee81d34494, type: 2}
 --- !u!1 &1394525378155250212 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8068084840979606297, guid: c090afc12c7e9fb41a57a49a6912e547,
@@ -597,9 +598,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformCollider: {fileID: 475419621975300300}
   platformRenderer: {fileID: 6919211322757770097}
-  shrinkGroup: 0
+  shrinkGroup: 4
   sinkDistance: 8
-  warningMaterial: {fileID: 0}
+  warningMaterials:
+  - {fileID: 2100000, guid: da27df76598eb9d479917dee81d34494, type: 2}
 --- !u!1 &1759584551290797351 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7261647340732699674, guid: c090afc12c7e9fb41a57a49a6912e547,
@@ -620,9 +622,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformCollider: {fileID: 782481821016703666}
   platformRenderer: {fileID: 2500651355005043334}
-  shrinkGroup: 0
+  shrinkGroup: 6
   sinkDistance: 8
-  warningMaterial: {fileID: 0}
+  warningMaterials:
+  - {fileID: 2100000, guid: da27df76598eb9d479917dee81d34494, type: 2}
 --- !u!1 &1811282196185878722 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7318127930475657727, guid: c090afc12c7e9fb41a57a49a6912e547,
@@ -643,9 +646,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformCollider: {fileID: 7132198112089842444}
   platformRenderer: {fileID: 1892084347263465995}
-  shrinkGroup: 0
+  shrinkGroup: 7
   sinkDistance: 8
-  warningMaterial: {fileID: 0}
+  warningMaterials:
+  - {fileID: 2100000, guid: da27df76598eb9d479917dee81d34494, type: 2}
 --- !u!23 &1892084347263465995 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7417368850209739574, guid: c090afc12c7e9fb41a57a49a6912e547,
@@ -678,9 +682,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformCollider: {fileID: 2140456792619072026}
   platformRenderer: {fileID: 3583549893714457261}
-  shrinkGroup: 0
+  shrinkGroup: 2
   sinkDistance: 8
-  warningMaterial: {fileID: 0}
+  warningMaterials:
+  - {fileID: 2100000, guid: da27df76598eb9d479917dee81d34494, type: 2}
 --- !u!64 &2140456792619072026 stripped
 MeshCollider:
   m_CorrespondingSourceObject: {fileID: 6996815941943825191, guid: c090afc12c7e9fb41a57a49a6912e547,
@@ -725,9 +730,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformCollider: {fileID: 6216294528815929623}
   platformRenderer: {fileID: 4236940874289024393}
-  shrinkGroup: 0
+  shrinkGroup: 8
   sinkDistance: 8
-  warningMaterial: {fileID: 0}
+  warningMaterials:
+  - {fileID: 2100000, guid: da27df76598eb9d479917dee81d34494, type: 2}
 --- !u!23 &3166219975528143351 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6295308049555026122, guid: c090afc12c7e9fb41a57a49a6912e547,
@@ -760,9 +766,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformCollider: {fileID: 5275781349428465108}
   platformRenderer: {fileID: 7205541430818847630}
-  shrinkGroup: 0
+  shrinkGroup: 5
   sinkDistance: 8
-  warningMaterial: {fileID: 0}
+  warningMaterials:
+  - {fileID: 2100000, guid: da27df76598eb9d479917dee81d34494, type: 2}
 --- !u!23 &4236940874289024393 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 5071442807322780852, guid: c090afc12c7e9fb41a57a49a6912e547,
@@ -813,9 +820,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformCollider: {fileID: 4644806765145356982}
   platformRenderer: {fileID: 2570237733102788035}
-  shrinkGroup: 0
+  shrinkGroup: 1
   sinkDistance: 8
-  warningMaterial: {fileID: 0}
+  warningMaterials:
+  - {fileID: 2100000, guid: da27df76598eb9d479917dee81d34494, type: 2}
 --- !u!65 &6216294528815929623 stripped
 BoxCollider:
   m_CorrespondingSourceObject: {fileID: 3092134473559224362, guid: c090afc12c7e9fb41a57a49a6912e547,
@@ -868,7 +876,8 @@ MonoBehaviour:
   platformRenderer: {fileID: 7856488532988168442}
   shrinkGroup: 0
   sinkDistance: 8
-  warningMaterial: {fileID: 0}
+  warningMaterials:
+  - {fileID: 2100000, guid: da27df76598eb9d479917dee81d34494, type: 2}
 --- !u!65 &7433440848230675444 stripped
 BoxCollider:
   m_CorrespondingSourceObject: {fileID: 1983028640338762441, guid: c090afc12c7e9fb41a57a49a6912e547,
@@ -901,6 +910,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformCollider: {fileID: 7433440848230675444}
   platformRenderer: {fileID: 3166219975528143351}
-  shrinkGroup: 0
+  shrinkGroup: 9
   sinkDistance: 8
-  warningMaterial: {fileID: 0}
+  warningMaterials:
+  - {fileID: 2100000, guid: da27df76598eb9d479917dee81d34494, type: 2}

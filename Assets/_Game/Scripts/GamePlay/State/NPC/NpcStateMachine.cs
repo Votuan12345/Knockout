@@ -5,6 +5,9 @@ public class NpcStateMachine : StateMachine
 {
     public readonly NpcIdleState IdleState;
     public readonly NpcMoveState MoveState;
+    public readonly NpcHitState HitState;
+    public readonly NpcAttackState AttackState;
+    public readonly NpcChaseState NpcChaseState;
 
     public readonly NpcController npc;
     public readonly Animator animator;
@@ -20,5 +23,8 @@ public class NpcStateMachine : StateMachine
         
         IdleState = new NpcIdleState(this);
         MoveState = new NpcMoveState(this);
+        HitState = new NpcHitState(this);
+        AttackState = new NpcAttackState(this);
+        NpcChaseState = new NpcChaseState(this);
     }
 }

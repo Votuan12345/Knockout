@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System.Threading;
+using Game.Penguin;
 
 public class CustomShrinkStrategy : IShrinkStrategy
 {
@@ -22,6 +23,7 @@ public class CustomShrinkStrategy : IShrinkStrategy
 
     public async UniTask ExecuteNextShrink(
         PlatformGroup group,
+        IReadOnlyList<PenguinController> penguins,
         float duration,
         CancellationToken token)
     {

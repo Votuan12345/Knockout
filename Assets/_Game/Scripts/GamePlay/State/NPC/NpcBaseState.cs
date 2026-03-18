@@ -9,6 +9,8 @@ public abstract class NpcBaseState : IState
     protected NavMeshAgent agent;
     
     protected static readonly int IsMove = Animator.StringToHash("IsMove");
+    protected static readonly int IsAttack = Animator.StringToHash("IsAttack");
+    protected static readonly int IsHit = Animator.StringToHash("IsHit");
 
     protected NpcBaseState(NpcStateMachine sm)
     {

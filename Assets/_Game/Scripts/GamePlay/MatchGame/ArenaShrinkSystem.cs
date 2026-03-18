@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System.Threading;
+using Game.Penguin;
 using UnityEngine;
 
 public class ArenaShrinkSystem : MonoBehaviour
@@ -35,9 +36,9 @@ public class ArenaShrinkSystem : MonoBehaviour
     // Shrink
     // =============================================
 
-    public async UniTask ShrinkNext(CancellationToken token)
+    public async UniTask ShrinkNext(IReadOnlyList<PenguinController> penguins, CancellationToken token)
     {
-        await _strategy.ExecuteNextShrink(_group, shrinkDuration, token);
+        await _strategy.ExecuteNextShrink(_group, penguins, shrinkDuration, token);
     }
 
     public bool IsFinished() => _strategy.IsFinished(_group);

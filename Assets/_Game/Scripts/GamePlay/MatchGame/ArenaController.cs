@@ -29,9 +29,9 @@ public abstract class ArenaController : MonoBehaviour
         _penguins.Add(player);
 
         // Inject ArenaCenter vào NPC AI
-        //foreach (var npc in npcs)
-            //if (npc is PenguinNpcController npcCtrl)
-                //npcCtrl.SetArenaCenter(platformGroup.Center);
+        foreach (var npc in npcs)
+            if (npc is PenguinNpcController npcCtrl)
+                npcCtrl.SetArenaCenter(platformGroup.Center);
     }
 
     public abstract UniTask OnTurnEnd(int turn, CancellationToken token);

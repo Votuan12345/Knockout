@@ -22,6 +22,6 @@ public class VolcanoArena : ArenaController
         if (turn % 2 == 1)
             _shrink.WarningNextGroup();
         else
-            await _shrink.ShrinkNext(token);
+            await _shrink.ShrinkNext(_penguins, token);
     }
 }

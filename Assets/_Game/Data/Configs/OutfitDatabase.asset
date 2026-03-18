@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a6e8f8723907134ba41d76618476cab, type: 3}
   m_Name: OutfitDatabase
   m_EditorClassIdentifier: 
+  skinType: 0
   skins:
   - {fileID: 11400000, guid: b1868dfd776634c4482f4d96f6f6ce34, type: 2}
   - {fileID: 11400000, guid: f6c71b38deea3f8499c716b587d4a0be, type: 2}
@@ -21,4 +22,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e8a17954243fa044ba251cd6c32102a4, type: 2}
   - {fileID: 11400000, guid: 8511a3d9cf20f0741bf40e3ca426b7f3, type: 2}
   - {fileID: 11400000, guid: 161ce313459a41b459190f29f5c97b1b, type: 2}
-  - {fileID: 11400000, guid: a773ad74d994dee4ca14c84781135b50, type: 2}
