@@ -15,6 +15,9 @@ public class SkinTap : MonoBehaviour
     [SerializeField] private SkinDatabaseSOBase skinDatabase;
     [SerializeField] private Button tapButton;
     [SerializeField] private SkinType type;
+    [SerializeField] private Image img;
+    [SerializeField] private Sprite iconOn;
+    [SerializeField] private Sprite iconOff;
     [SerializeField] private List<PreviewModel> previewModels = new();
     [SerializeField] private GameObject modelPreviewParent;
 
@@ -49,12 +52,14 @@ public class SkinTap : MonoBehaviour
     {
         if (modelPreviewParent != null)
             modelPreviewParent.SetActive(visible);
+        
+        img.Sprite = visible ? iconOn : iconOff;
     }
 
     public void ShowPreview(string equippedId, ref GameObject currentPreview)
     {
         var newPreview = GetModelById(equippedId);
-
+        
         if (currentPreview != null && currentPreview != newPreview)
             currentPreview.SetActive(false);
 

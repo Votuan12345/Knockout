@@ -6,19 +6,21 @@ using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using Random = Unity.Mathematics.Random;
+using UnityEngine.UI;
 
-public class MatchmakingUI : PopupUI
+    public class MatchmakingUI : PopupUI
 {
     [Header("Slots")]
     [SerializeField] private PlayerSlotUI[] playerSlots; 
 
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI findingText; 
+    [SerializeField] private Image fillImg;
 
     [Header("Config")]
     [SerializeField] private float minDelay = 0.3f;
     [SerializeField] private float maxDelay = 1.2f;
-
+    
     private HomeNavigator _navigator;
     private CancellationTokenSource _cts;
     private readonly List<int> randomOrder = new  List<int>();
@@ -99,9 +101,7 @@ public class MatchmakingUI : PopupUI
 
     private void UpdateText(int found)
     {
-        findingText.text = found >= totalPlayers
-            ? "Ready!"
-            : $"Finding... {found}/{totalPlayers}";
+        findingText.SetText(ZString.Concat(found, "/", totalPlayers));
     }
 
     private void OnDisable()
