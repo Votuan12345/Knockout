@@ -12,23 +12,14 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     [SerializeField] private ReviveUI reviveUI;
     [SerializeField] private LoseUI loseUI;
     [SerializeField] private WinUI winUI;
-    [SerializeField] private GachaShopUI gachaShopUI;
     [SerializeField] private PauseUI pauseUI;
-    [SerializeField] private RewardUI  rewardUI;
     
-    public RewardUI RewardUI => rewardUI;
     public PauseUI PauseUI => pauseUI;
-    public GachaShopUI GachaShopUI => gachaShopUI;
     public ReviveUI ReviveUI => reviveUI;
     public InGameUI InGameUI => inGameUI;
     public FadeUI FadeUI => fadeUI;
     public WinUI WinUI => winUI;
     public LoseUI LoseUI => loseUI;
-
-    private void Start()
-    {
-        gachaShopUI.Init();
-    }
 
     public void PlaySFXButton()
     {
@@ -48,11 +39,5 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     public void OnReviveDecisionUI(bool acceptRevive)
     {
         GameplayManager.Instance.OnReviveDecision(acceptRevive);
-    }
-
-    [Button("Test Gacha")]
-    public void TestGacha()
-    {
-        gachaShopUI.Show();
     }
 }

@@ -192,8 +192,9 @@ public class MatchGameController : MonoBehaviour
     private async UniTask DoRevive(CancellationToken matchToken)
     {
         // delay 1 frame => top unitask
+        GameplayManager.Instance.SetDampingPenguinCamera(Vector3.zero);
         await UniTask.Yield(matchToken);
-
+        
         // Restore map
         arenaShrinkSystem.RestoreSnapshot();
 
@@ -201,6 +202,7 @@ public class MatchGameController : MonoBehaviour
         RestorePenguinSnapshot();
 
         // Reset state
+        GameplayManager.Instance.ResetCameraPenguinCamera();
         _isReviving    = false;
         _pendingResult = MatchResult.None;
         _turn--;

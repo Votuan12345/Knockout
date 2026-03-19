@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading;
+using Cysharp.Text;
 using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -16,7 +17,8 @@ using UnityEngine.UI;
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI findingText; 
     [SerializeField] private Image fillImg;
-
+    [SerializeField] private List<Sprite> iconAvatar;
+    
     [Header("Config")]
     [SerializeField] private float minDelay = 0.3f;
     [SerializeField] private float maxDelay = 1.2f;
@@ -54,7 +56,10 @@ using UnityEngine.UI;
     private void StartMatchmaking()
     {
         foreach (var slot in playerSlots)
+        {
             slot.Reset();
+            slot.SetAvartar(iconAvatar[UnityEngine.Random.Range(0, iconAvatar.Count)]);
+        }
 
         UpdateText(0);
 
@@ -102,6 +107,7 @@ using UnityEngine.UI;
     private void UpdateText(int found)
     {
         findingText.SetText(ZString.Concat(found, "/", totalPlayers));
+        fillImg.fillAmount = (float)found / totalPlayers;
     }
 
     private void OnDisable()

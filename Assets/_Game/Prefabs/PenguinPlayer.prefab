@@ -704,13 +704,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac4c5a84debe43ae88b95f9315d72c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forceMultiplier: 3
-  maxKnockback: 7
-  minImpact: 1.8
-  winnerSlowdown: 0.1
-  balanceForce: 1.5
-  normalDrag: 2
-  slideDrag: 1
-  brakeDrag: 6
-  slideTime: 0.3
-  brakeTime: 0.3
+  forceMultiplier: 0.5
+  minImpact: 1.5

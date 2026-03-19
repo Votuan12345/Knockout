@@ -11,7 +11,7 @@ public class GachaItemSO : ScriptableObject
     [Header("Visual")]
     public Sprite Icon;
     public Sprite Background;
-
+    
     [Header("Gacha")]
     [Range(0f, 100f)] public float Weight;
 }

@@ -73,7 +73,7 @@ public class GachaOpenUI : MonoBehaviour
         eggRenderer.sharedMaterials = materials;
         
         // Camera render
-        GameplayManager.Instance.ShowCameraRender(true);
+        //.Instance.ShowCameraRender(true);
         
         // Show panel
         panelTransform.localScale = Vector3.zero;
@@ -220,7 +220,7 @@ public class GachaOpenUI : MonoBehaviour
             .SetUpdate(true)
             .OnComplete(() =>
             {
-                GameplayManager.Instance.ShowCameraRender(false);
+                //GameplayManager.Instance.ShowCameraRender(false);
                 gameObject.SetActive(false);
                 _onClose?.Invoke();
             });

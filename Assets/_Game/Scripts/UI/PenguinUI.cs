@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Cysharp.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,17 +9,31 @@ using UnityEngine.UI;
 public class PenguinUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI powerText;
+    [SerializeField, Range(1, 10)] private int minPower = 1;
+    [SerializeField, Range(1, 10)] private int maxPower = 10;
     [SerializeField] private Button tapRemove;
     [SerializeField] private Button tapAdd;
     
     [SerializeField] private List<Image> powerImages = new List<Image>();
-    [SerializeField] private Sprite powerSprite;
     [SerializeField] private Sprite noPowerSprite;
+    
+    private readonly List<Sprite> powerSprites = new List<Sprite>();
     
     private int currentPower = 3;
 
+    public void Init()
+    {
+        powerSprites.Clear();
+        foreach (var image in powerImages)
+        {
+            powerSprites.Add(image.sprite);
+        }
+    }
+
     private void OnEnable()
     {
+        if(powerSprites.Count == 0) Init();
+        
         currentPower = 3;
         GameplayManager.Instance.ChangeTier(currentPower);
         UpdateUI();
@@ -32,25 +47,25 @@ public class PenguinUI : MonoBehaviour
 
     private void OnClickTapToRemove()
     {
-        if (currentPower <= 1) return;
+        if (currentPower <= minPower) return;
         
-        currentPower = Mathf.Clamp(currentPower - 1, 1, 9);
+        currentPower = Mathf.Clamp(currentPower - 1, minPower, maxPower);
         GameplayManager.Instance.ChangeTier(currentPower);
         UpdateUI();
     }
 
     private void OnClickTapToAdd()
     {
-        if (currentPower >= 9) return;
+        if (currentPower >= maxPower) return;
         
-        currentPower = Mathf.Clamp(currentPower + 1, 1, 9);
+        currentPower = Mathf.Clamp(currentPower + 1, minPower, maxPower);
         GameplayManager.Instance.ChangeTier(currentPower);
         UpdateUI();
     }
 
     private void UpdateUI()
     {
-        powerText.SetText(currentPower.ToString());
+        powerText.SetText(ZString.Concat("Power ", currentPower));
 
         for (int i = 0; i < powerImages.Count; i++)
         {
@@ -58,7 +73,7 @@ public class PenguinUI : MonoBehaviour
             
             if (i < currentPower)
             {
-                powerImages[i].sprite = powerSprite;
+                powerImages[i].sprite = powerSprites[i];
             }
             else 
             {

@@ -7,7 +7,7 @@ public class HomeNavigator : MonoBehaviour
     [SerializeField] private SettingsUI settingsUI;
     [SerializeField] private MatchmakingUI matchmakingUI;
     [SerializeField] private MapSelectUI mapSelectUI;
-    [SerializeField] private PenguinSkinPanel penguinSkinPanel;
+    [SerializeField] private GachaShopUI gachaShopUI;
     
     private PopupUI _currentPanel;
 
@@ -18,7 +18,7 @@ public class HomeNavigator : MonoBehaviour
         settingsUI.Init(this);
         matchmakingUI.Init(this);
         mapSelectUI.Init(this);
-        penguinSkinPanel.Init(this);
+        gachaShopUI.Init(this);
         
         _currentPanel = homeMenuPanel;
     }
@@ -26,9 +26,9 @@ public class HomeNavigator : MonoBehaviour
     public void GoToMenu() => SwitchTo(homeMenuPanel, NavigationMode.HideMenu);
     public void GoToSkin() => SwitchTo(skinPanel, NavigationMode.HideMenu);
     public void GoToSettings() => SwitchTo(settingsUI, NavigationMode.KeepMenu);
-    public void GoToMatchmaking() => SwitchTo(matchmakingUI, NavigationMode.HideMenu);
-    public void GoToMapSelect() => SwitchTo(mapSelectUI, NavigationMode.HideMenu);
-    public void GoToPenguinSkin() => SwitchTo(penguinSkinPanel, NavigationMode.HideMenu);
+    public void GoToMatchmaking() => SwitchTo(matchmakingUI, NavigationMode.KeepMenu);
+    public void GoToMapSelect() => SwitchTo(mapSelectUI, NavigationMode.KeepMenu);
+    public void GoToGachaUI() => SwitchTo(gachaShopUI, NavigationMode.HideMenu);
     
     private void SwitchTo(PopupUI panel, NavigationMode mode)
     {

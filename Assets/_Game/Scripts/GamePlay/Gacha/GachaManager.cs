@@ -12,7 +12,7 @@ public class GachaManager : Singleton<GachaManager>
         if (playerData.Money < tier.CoinCost)
             return GachaResult.Fail(GachaFailReason.NotEnoughCoin);
 
-        playerData.SpendMoney(tier.CoinCost);
+        GameManager.Instance.SpendMoney(tier.CoinCost);
         return ProcessRoll(tier);
     }
 

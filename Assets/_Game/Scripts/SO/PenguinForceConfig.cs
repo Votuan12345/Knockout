@@ -4,7 +4,7 @@ using UnityEngine;
 public class PenguinForceConfig : ScriptableObject
 {
     public int minTier = 1;
-    public int maxTier = 9;
+    public int maxTier = 10;
 
     public float baseForce = 5.5f;
 

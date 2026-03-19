@@ -17,6 +17,7 @@ MonoBehaviour:
   EggMesh: {fileID: 7253064831499357335, guid: c6b8d8c94038b6e49b4308695a51e9b1, type: 3}
   EggMaterials:
   - {fileID: -5818565973041249069, guid: c6b8d8c94038b6e49b4308695a51e9b1, type: 3}
+  BgTier: {fileID: 21300000, guid: 2e1ff0ac351e59e4fa4b30fdea1438c0, type: 3}
   CoinCost: 1
   AdsCost: 1
   Items:

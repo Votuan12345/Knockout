@@ -9,6 +9,7 @@ public class GachaTierSO : ScriptableObject
     public Sprite EggSprite;
     public Mesh EggMesh;
     public Material[] EggMaterials;
+    public Sprite BgTier;
     
     [Header("Cost")]
     public int CoinCost;

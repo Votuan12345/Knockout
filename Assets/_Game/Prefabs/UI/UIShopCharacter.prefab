@@ -169,10 +169,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3650336267732047860}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 81.7115, y: -122}
+  m_SizeDelta: {x: 140, y: 144}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8349983475156333977
 MonoBehaviour:
@@ -189,6 +189,7 @@ MonoBehaviour:
   skinDatabase: {fileID: 11400000, guid: 2b9bff0817a396f43af4edf47a1ad0db, type: 2}
   tapButton: {fileID: 541415670761881703}
   type: 0
+  img: {fileID: 3705743565986346538}
   iconOn: {fileID: 21300000, guid: 552c2b006552fc5499bed1a45264640e, type: 3}
   iconOff: {fileID: 21300000, guid: 0d2c7af6b9bc02548b9ef0716235ebd1, type: 3}
   previewModels:
@@ -623,8 +624,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -10}
+  m_SizeDelta: {x: 0, y: -20}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &6730798780895710435
 CanvasRenderer:
@@ -712,7 +713,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 6.2976, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 25}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &4522621126960844390
 MonoBehaviour:
@@ -730,14 +731,14 @@ MonoBehaviour:
     m_Left: 35
     m_Right: 0
     m_Top: 35
-    m_Bottom: 20
+    m_Bottom: 50
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 264, y: 308}
-  m_Spacing: {x: 30, y: 20}
-  m_Constraint: 0
-  m_ConstraintCount: 2
+  m_Spacing: {x: 30, y: 60}
+  m_Constraint: 1
+  m_ConstraintCount: 3
 --- !u!114 &8181812854617743531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -926,7 +927,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1625353220373840166
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1038,7 +1039,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 171e4e69dd1f82d43a9fe9d6d56effc3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b11f29f1b6703dd428609c446d8d523b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1082,10 +1083,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3650336267732047860}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 81.7115, y: -446}
+  m_SizeDelta: {x: 140, y: 144}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1442358152354901877
 MonoBehaviour:
@@ -1102,6 +1103,7 @@ MonoBehaviour:
   skinDatabase: {fileID: 11400000, guid: 1c3a4d46a76495a419c0129c71b8f24f, type: 2}
   tapButton: {fileID: 740327767334853402}
   type: 1
+  img: {fileID: 7391289643436819045}
   iconOn: {fileID: 21300000, guid: eea220b58e604254fa8aff72c2ea44c9, type: 3}
   iconOff: {fileID: 21300000, guid: 0d2c7af6b9bc02548b9ef0716235ebd1, type: 3}
   previewModels:
@@ -1226,10 +1228,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3650336267732047860}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 81.7115, y: -284}
+  m_SizeDelta: {x: 140, y: 144}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5716820800806765021
 MonoBehaviour:
@@ -1246,7 +1248,8 @@ MonoBehaviour:
   skinDatabase: {fileID: 11400000, guid: 00c84c04ed4dadb4088c0f77e55ac7ff, type: 2}
   tapButton: {fileID: 7236611547551478066}
   type: 2
-  iconOn: {fileID: 21300000, guid: 499a0517821fcac44b5e5ad674a81366, type: 3}
+  img: {fileID: 7028350818468444689}
+  iconOn: {fileID: 21300000, guid: 6ddfaabf1263a634391aab770163a394, type: 3}
   iconOff: {fileID: 21300000, guid: 65977c81e98d25049a6bd526c3c9f24c, type: 3}
   previewModels:
   - dataSO: {fileID: 11400000, guid: 15838fa5b0e3a574c9af3ad0871e8384, type: 2}
@@ -1280,7 +1283,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 499a0517821fcac44b5e5ad674a81366, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6ddfaabf1263a634391aab770163a394, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

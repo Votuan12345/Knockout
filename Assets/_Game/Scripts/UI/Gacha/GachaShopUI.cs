@@ -24,17 +24,20 @@ public class GachaShopUI : PopupUI
     private readonly List<GachaTierUI> _tierUIs = new();
     private GachaTabType _currentTab = GachaTabType.Penguin;
 
+    private HomeNavigator navigator;
+    
     // =============================================
     // Init
     // =============================================
 
     private void Start()
     {
-        closeButton.onClick.AddListener(() => Hide());
+        closeButton.onClick.AddListener(() => navigator.GoToMenu());
     }
 
-    public void Init()
+    public void Init(HomeNavigator navigator)
     {
+        this.navigator = navigator;
         if (tabs != null && tabs.Count > 0)
         {
             foreach (var tab in tabs)
@@ -44,16 +47,10 @@ public class GachaShopUI : PopupUI
 
     public override void Show(System.Action callback = null)
     {
-        Time.timeScale = 0f;
-        base.Show(callback);
         RefreshCoin();
         SwitchTab(_currentTab);
-    }
-
-    public override void Hide(System.Action callback = null)
-    {
-        base.Hide(callback);
-        Time.timeScale = 1f;
+        gameObject.SetActive(true);
+        callback?.Invoke();
     }
 
     private void OnDestroy()
@@ -97,7 +94,7 @@ public class GachaShopUI : PopupUI
 
         for (int i = 0; i < tiers.Count; i++)
         {
-            _tierUIs[i].Setup(tiers[i]);
+            _tierUIs[i].Setup(tiers[i], i + 1);
             _tierUIs[i].gameObject.SetActive(true);
         }
 

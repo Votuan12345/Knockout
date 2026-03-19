@@ -18,6 +18,7 @@ public class InGameUI : PopupUI
     [SerializeField] private List<GameObject> characterPhaseListObjects = new List<GameObject>();
     [SerializeField] private PenguinUI penguinUI;
     [SerializeField] private Button pauseButton;
+    [SerializeField] private TextMeshProUGUI cointTxt;
     
     private WorldCounter worldCounter;
     private bool isCountingDown;
@@ -25,6 +26,8 @@ public class InGameUI : PopupUI
     private void Awake()
     {
         worldCounter = new WorldCounter(countDownText);
+        
+        penguinUI.Init();
     }
 
     private void Start()
@@ -32,6 +35,15 @@ public class InGameUI : PopupUI
         jumpButton.onClick.AddListener(inputHandler.OnJumpButtonClick);
         attackButton.onClick.AddListener(inputHandler.OnAttackButtonClick);
         pauseButton.onClick.AddListener(() => GameplayUIManager.Instance.PauseUI.Show());
+
+        GameManager.Instance.OnCoinChanged += SetCoinTxt;
+        
+        SetCoinTxt(0);
+    }
+
+    private void SetCoinTxt(int value)
+    {
+        cointTxt.SetText(DataManager.Instance.PlayerData.Money);
     }
 
     public void ShowCharacterPhaseUI(bool isShow)
@@ -70,7 +82,7 @@ public class InGameUI : PopupUI
                 if (turn > 0)
                 {
                     if(!turnTxt.gameObject.activeSelf) turnTxt.gameObject.SetActive(true);
-                    turnTxt.SetText(ZString.Concat("Turn ", turn));
+                    turnTxt.SetText(ZString.Concat("Round ", turn));
                 }
                 ShowPlanUI(true);
                 break;
@@ -122,5 +134,6 @@ public class InGameUI : PopupUI
     private void OnDestroy()
     {
         StopCountDown();
+        GameManager.Instance.OnCoinChanged -= SetCoinTxt;
     }
 }

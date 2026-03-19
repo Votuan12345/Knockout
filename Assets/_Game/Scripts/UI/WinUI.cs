@@ -14,6 +14,7 @@ public class WinUI : PopupUI
     [SerializeField] private Button restartButton;
     [SerializeField] private Button claimButton;
     [SerializeField] private Button claimx2Button;
+    [SerializeField] private int rewardCount;
     
     private CancellationTokenSource cts;
 
@@ -46,12 +47,12 @@ public class WinUI : PopupUI
 
     private void OnClickClaimButton()
     {
-        Claim(200);
+        Claim(rewardCount);
     }
 
     private void OnClickClaimx2Button()
     {
-        Claim(200 * 2);
+        Claim(rewardCount * 2);
     }
 
     private void Claim(int value)
@@ -63,7 +64,7 @@ public class WinUI : PopupUI
         restartButton.gameObject.SetActive(true);
         
         GameManager.Instance.ClaimCoin(value);
-        GameplayUIManager.Instance.RewardUI.StartRewardEffect(value);
+        //GameplayUIManager.Instance.RewardUI.StartRewardEffect(value);
     }
     
     public override void Show(Action callback = null)

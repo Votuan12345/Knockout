@@ -7,7 +7,7 @@ public class ShopSkinTrigger : MonoBehaviour
     {
         if (other.CompareTag(GameConst.PlayerTag))
         {
-            GameplayUIManager.Instance.GachaShopUI.Show();
+            
         }
     }
 }

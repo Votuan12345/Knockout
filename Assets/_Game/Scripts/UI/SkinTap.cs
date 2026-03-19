@@ -35,6 +35,8 @@ public class SkinTap : MonoBehaviour
             if (preview.dataSO == null || _modelMap.ContainsKey(preview.dataSO.Id)) continue;
             _modelMap[preview.dataSO.Id] = preview.model;
         }
+
+        img.sprite = iconOff;
     }
 
     private void Start()
@@ -53,7 +55,7 @@ public class SkinTap : MonoBehaviour
         if (modelPreviewParent != null)
             modelPreviewParent.SetActive(visible);
         
-        img.Sprite = visible ? iconOn : iconOff;
+        img.sprite = visible ? iconOn : iconOff;
     }
 
     public void ShowPreview(string equippedId, ref GameObject currentPreview)

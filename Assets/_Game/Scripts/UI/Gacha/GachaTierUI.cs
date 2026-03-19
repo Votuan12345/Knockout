@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System;
+using Cysharp.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,7 +10,9 @@ public class GachaTierUI : MonoBehaviour
     [Header("Info")]
     [SerializeField] private Image eggImage;
     [SerializeField] private TextMeshProUGUI tierNameText;
-
+    [SerializeField] private Image bgTier;
+    [SerializeField] private TextMeshProUGUI tierOderTxt;
+    
     [Header("Cost")]
     [SerializeField] private TextMeshProUGUI coinCostText;
     [SerializeField] private TextMeshProUGUI adsCostText;
@@ -33,7 +36,7 @@ public class GachaTierUI : MonoBehaviour
         adsButton.onClick.AddListener(()  => OnGachaClicked?.Invoke(_data, true));
     }
 
-    public void Setup(GachaTierSO data)
+    public void Setup(GachaTierSO data, int oder)
     {
         _data = data;
 
@@ -41,7 +44,9 @@ public class GachaTierUI : MonoBehaviour
         tierNameText.text = data.TierName;
         coinCostText.text = data.CoinCost.ToString();
         adsCostText.text  = $"x{data.AdsCost}";
-
+        bgTier.sprite = data.BgTier;
+        tierOderTxt.SetText(ZString.Concat("Tier ", oder));
+        
         RefreshItems(data);
     }
 

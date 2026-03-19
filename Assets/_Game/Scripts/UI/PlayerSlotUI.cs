@@ -12,6 +12,11 @@ public class PlayerSlotUI : MonoBehaviour
         checkmark.SetActive(true);
     }
 
+    public void SetAvartar(Sprite avatar)
+    {
+        if (avatar != null) avatarImage.sprite = avatar;
+    }
+
     public void Reset()
     {
         checkmark.SetActive(false);

@@ -51,7 +51,7 @@ public class HomeMenuPanel : PopupUI
 
     private void OnClickSkinPenguin()
     {
-        homeNavigator.GoToPenguinSkin();
+        homeNavigator.GoToGachaUI();
     }
 
     private void OnClickSkinShop()

@@ -13,7 +13,9 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabase;
     [SerializeField] private VibrationManager vibrationManager;
     
-    public MapId CurrentMapId { get; private set; } = MapId.VolcanoArena;
+    public event Action<int> OnCoinChanged;
+    
+    public MapId CurrentMapId { get; private set; } = MapId.ColorArena;
     public PlayerData PlayerData { get; private set; }
     public VibrationManager VibrationManager => vibrationManager;
     
@@ -77,9 +79,15 @@ public class GameManager : Singleton<GameManager>
         };
     }
 
+    public void SpendMoney(int value)
+    {
+        PlayerData.SpendMoney(value);
+        OnCoinChanged?.Invoke(value);
+    }
 
     public void ClaimCoin(int value)
     {
         PlayerData.AddMoney(value);
+        OnCoinChanged?.Invoke(value);
     }
 }

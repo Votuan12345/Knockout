@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: Gacha Item SO_3
   m_EditorClassIdentifier: 
   Id: p3
-  SkinName: 
+  SkinName: Green
   SkinType: 2
   Icon: {fileID: 21300000, guid: 36bdd5261ac41234d8144e7c38553731, type: 2}
-  Background: {fileID: 21300000, guid: 4e194150d1ae92b4bb6369f98f35c309, type: 2}
+  Background: {fileID: 21300000, guid: a62290e5a6e7c3d439c0d8d39162a7b2, type: 3}
   Weight: 20
-  _displayPercent: 20

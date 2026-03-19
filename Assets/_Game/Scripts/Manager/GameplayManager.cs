@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Cinemachine;
 using Game.Camera;
 
 public class GameplayManager : Singleton<GameplayManager>
@@ -9,20 +10,26 @@ public class GameplayManager : Singleton<GameplayManager>
     [SerializeField] private CameraSwitcher cameraSwitcher;
     [SerializeField] private CameraController cameraController;
     [SerializeField] private MatchGameController matchGameController;
-    [SerializeField] private Camera cameraRender;
     [SerializeField] private MapManager mapManager;
+    [SerializeField] private CinemachineVirtualCamera cameraPenguin;
     
     public event Action<int> OnTierChange;
     
     public CameraController CameraController => cameraController;
     public CameraSwitcher CameraSwitcher => cameraSwitcher;
-
+    
+    private Vector3 _oldDampingCameraPenguin;
+    private Cinemachine3rdPersonFollow _penguinFollow;
+    
     private void Start()
     {
         mapManager.SpawnMap(GameManager.Instance.CurrentMapId);
         matchGameController.Initialize(mapManager.CurrentMap, mapManager.PenguinNpcs, mapManager.PenguinPlayer);
         
-        matchGameController.StartGame();    
+        matchGameController.StartGame(); 
+        _penguinFollow = cameraPenguin.GetCinemachineComponent<Cinemachine3rdPersonFollow>();
+
+        _oldDampingCameraPenguin = _penguinFollow.Damping;
     }
     
     public void ChangeTier(int tier)
@@ -50,8 +57,13 @@ public class GameplayManager : Singleton<GameplayManager>
         SceneLoader.Instance.LoadScene(SceneId.Home);
     }
 
-    public void ShowCameraRender(bool show)
+    public void SetDampingPenguinCamera(Vector3 newDampingCamera)
     {
-        cameraRender.gameObject.SetActive(show);
+        _penguinFollow.Damping = newDampingCamera;
+    }
+
+    public void ResetCameraPenguinCamera()
+    {
+        _penguinFollow.Damping = _oldDampingCameraPenguin;
     }
 }
