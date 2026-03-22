@@ -17,19 +17,19 @@ public class BuildTool : EditorWindow
 
     // ─── APK Release settings ─────────────────────────────────────────
     private bool apk_debugEnabled = true;   // SRDebugger + GameManager.enableLog
-    private bool apk_isMarketing  = false;  // ManagerAds.isMaketing
+    private bool apk_isMarketing = false;  // ManagerAds.isMaketing
 
     // ─── AAB Release settings ─────────────────────────────────────────
-    private string currentVersion     = "";
-    private int    currentVersionCode = 1;
-    private bool   abb_bumpVersion    = true;
+    private string currentVersion = "";
+    private int currentVersionCode = 1;
+    private bool abb_bumpVersion = true;
 
     // ─── APK Development settings ─────────────────────────────────────
     private bool dev_isMarketing = false;
-    private bool dev_enableLog   = true;   // GameManager.enableLog – default ON so logs show in Editor
+    private bool dev_enableLog = true;   // GameManager.enableLog – default ON so logs show in Editor
 
     // ─── Path Settings ────────────────────────────────────────────────
-    private bool   showPathSettings = false;
+    private bool showPathSettings = false;
 
     // SRDebugger asset path
     private string srDebuggerPath = "Assets/StompyRobot/SRDebugger/usr/Resources/SRDebugger/Settings.asset";
@@ -42,8 +42,8 @@ public class BuildTool : EditorWindow
 
     // ─── Path verification state ──────────────────────────────────────
     private enum VerifyState { None, OK, Fail }
-    private VerifyState srVerifyState          = VerifyState.None;
-    private VerifyState managerAdsVerifyState  = VerifyState.None;
+    private VerifyState srVerifyState = VerifyState.None;
+    private VerifyState managerAdsVerifyState = VerifyState.None;
     private VerifyState gameManagerVerifyState = VerifyState.None;
 
     // ─── UI state ─────────────────────────────────────────────────────
@@ -60,7 +60,7 @@ public class BuildTool : EditorWindow
     private bool stylesInitialized = false;
 
     // ─── EditorPrefs keys ─────────────────────────────────────────────
-    private const string PREF_SR_PATH           = "BuildTool_SRDebuggerPath";
+    private const string PREF_SR_PATH = "BuildTool_SRDebuggerPath";
     private const string PREF_MANAGER_ADS_SCENE = "BuildTool_ManagerAdsScenePath";
     private const string PREF_GAME_MANAGER_SCENE = "BuildTool_GameManagerScenePath";
 
@@ -79,21 +79,21 @@ public class BuildTool : EditorWindow
 
     private void LoadPrefs()
     {
-        srDebuggerPath       = EditorPrefs.GetString(PREF_SR_PATH,            srDebuggerPath);
-        managerAdsScenePath  = EditorPrefs.GetString(PREF_MANAGER_ADS_SCENE,  managerAdsScenePath);
+        srDebuggerPath = EditorPrefs.GetString(PREF_SR_PATH, srDebuggerPath);
+        managerAdsScenePath = EditorPrefs.GetString(PREF_MANAGER_ADS_SCENE, managerAdsScenePath);
         gameManagerScenePath = EditorPrefs.GetString(PREF_GAME_MANAGER_SCENE, gameManagerScenePath);
     }
 
     private void SavePrefs()
     {
-        EditorPrefs.SetString(PREF_SR_PATH,            srDebuggerPath);
-        EditorPrefs.SetString(PREF_MANAGER_ADS_SCENE,  managerAdsScenePath);
+        EditorPrefs.SetString(PREF_SR_PATH, srDebuggerPath);
+        EditorPrefs.SetString(PREF_MANAGER_ADS_SCENE, managerAdsScenePath);
         EditorPrefs.SetString(PREF_GAME_MANAGER_SCENE, gameManagerScenePath);
     }
 
     private void LoadCurrentPlayerSettings()
     {
-        currentVersion     = PlayerSettings.bundleVersion;
+        currentVersion = PlayerSettings.bundleVersion;
         currentVersionCode = PlayerSettings.Android.bundleVersionCode;
     }
 
@@ -103,7 +103,7 @@ public class BuildTool : EditorWindow
 
         headerStyle = new GUIStyle(EditorStyles.boldLabel)
         {
-            fontSize  = 14,
+            fontSize = 14,
             alignment = TextAnchor.MiddleCenter
         };
         headerStyle.normal.textColor = new Color(0.2f, 0.6f, 1f);
@@ -161,7 +161,7 @@ public class BuildTool : EditorWindow
         {
             case 0: DrawAPKReleaseTab(); break;
             case 1: DrawAABReleaseTab(); break;
-            case 2: DrawAPKDevTab();     break;
+            case 2: DrawAPKDevTab(); break;
         }
 
         EditorGUILayout.EndScrollView();
@@ -431,7 +431,7 @@ public class BuildTool : EditorWindow
         DrawHorizontalLine();
         EditorGUILayout.Space(4);
 
-        string previewVer  = abb_bumpVersion ? BumpPatchVersion(currentVersion) : currentVersion;
+        string previewVer = abb_bumpVersion ? BumpPatchVersion(currentVersion) : currentVersion;
         string previewName = $"{string.Concat(Application.productName.Split(Path.GetInvalidFileNameChars()))}_{previewVer}_{System.DateTime.Now:ddMM}";
         EditorGUILayout.LabelField($"📄 Output: {previewName}.aab", EditorStyles.miniLabel);
         EditorGUILayout.Space(6);
@@ -500,10 +500,10 @@ public class BuildTool : EditorWindow
             SetManagerAdsIsMarketing(apk_isMarketing);
             SetGameManagerEnableLog(apk_debugEnabled);
 
-            EditorUserBuildSettings.development     = false;
+            EditorUserBuildSettings.development = false;
             EditorUserBuildSettings.connectProfiler = false;
-            EditorUserBuildSettings.allowDebugging  = false;
-            EditorUserBuildSettings.buildAppBundle  = false;
+            EditorUserBuildSettings.allowDebugging = false;
+            EditorUserBuildSettings.buildAppBundle = false;
 
             string path = PickSavePath(BuildFileName(false), "apk");
             if (string.IsNullOrEmpty(path)) { ShowInfo("Build cancelled."); return; }
@@ -528,13 +528,13 @@ public class BuildTool : EditorWindow
             if (string.IsNullOrEmpty(path)) { ShowInfo("Build cancelled."); return; }
 
             // ── FIX 2: Save old version for rollback ──────────────────
-            string oldVersion  = PlayerSettings.bundleVersion;
-            int    oldCode     = PlayerSettings.Android.bundleVersionCode;
+            string oldVersion = PlayerSettings.bundleVersion;
+            int oldCode = PlayerSettings.Android.bundleVersionCode;
 
             if (abb_bumpVersion)
             {
                 string next = BumpPatchVersion(PlayerSettings.bundleVersion);
-                PlayerSettings.bundleVersion             = next;
+                PlayerSettings.bundleVersion = next;
                 PlayerSettings.Android.bundleVersionCode = oldCode + 1;
                 LoadCurrentPlayerSettings();
                 // NOTE: abb_bumpVersion is intentionally NOT reset to false here.
@@ -546,10 +546,10 @@ public class BuildTool : EditorWindow
             SetManagerAdsIsMarketing(false);
             SetGameManagerEnableLog(false);
 
-            EditorUserBuildSettings.development     = false;
+            EditorUserBuildSettings.development = false;
             EditorUserBuildSettings.connectProfiler = false;
-            EditorUserBuildSettings.allowDebugging  = false;
-            EditorUserBuildSettings.buildAppBundle  = true;
+            EditorUserBuildSettings.allowDebugging = false;
+            EditorUserBuildSettings.buildAppBundle = true;
 
             var report = BuildPipeline.BuildPlayer(
                 GetEnabledScenes(), path, BuildTarget.Android, BuildOptions.None);
@@ -559,7 +559,7 @@ public class BuildTool : EditorWindow
             // ── FIX 3: Rollback version if build failed ───────────────
             if (report.summary.result != BuildResult.Succeeded)
             {
-                PlayerSettings.bundleVersion             = oldVersion;
+                PlayerSettings.bundleVersion = oldVersion;
                 PlayerSettings.Android.bundleVersionCode = oldCode;
                 LoadCurrentPlayerSettings();
                 Debug.LogWarning($"[BuildTool] Build failed – version rolled back to {oldVersion} / code {oldCode}");
@@ -585,10 +585,10 @@ public class BuildTool : EditorWindow
             SetManagerAdsIsMarketing(dev_isMarketing);
             SetGameManagerEnableLog(dev_enableLog);
 
-            EditorUserBuildSettings.development     = true;
+            EditorUserBuildSettings.development = true;
             EditorUserBuildSettings.connectProfiler = true;
-            EditorUserBuildSettings.allowDebugging  = true;
-            EditorUserBuildSettings.buildAppBundle  = false;
+            EditorUserBuildSettings.allowDebugging = true;
+            EditorUserBuildSettings.buildAppBundle = false;
 
             string path = PickSavePath(BuildFileName(true), "apk");
             if (string.IsNullOrEmpty(path)) { ShowInfo("Build cancelled."); return; }
@@ -596,9 +596,9 @@ public class BuildTool : EditorWindow
             var report = BuildPipeline.BuildPlayer(GetEnabledScenes(), path, BuildTarget.Android,
                 BuildOptions.Development | BuildOptions.ConnectWithProfiler | BuildOptions.AllowDebugging);
 
-            EditorUserBuildSettings.development     = false;
+            EditorUserBuildSettings.development = false;
             EditorUserBuildSettings.connectProfiler = false;
-            EditorUserBuildSettings.allowDebugging  = false;
+            EditorUserBuildSettings.allowDebugging = false;
 
             HandleBuildReport(report, path);
         }
@@ -683,10 +683,14 @@ public class BuildTool : EditorWindow
         }
 
         var so = new SerializedObject(settings);
-        TrySetEnum(so, "LoadingMode",        enable ? 1 : 0);
-        TrySetEnum(so, "DefaultTriggerMode", enable ? 1 : 0);
-        TrySetEnum(so, "TriggerMode",        enable ? 0 : 1);
-        TrySetBool(so, "EnableTrigger",      enable);
+
+        // _isEnabled       → true  = Automatic (load on start)
+        //                    false = Disabled
+        // _triggerEnableMode (TriggerEnableModes enum):
+        //   0 = Enabled  |  2 = Off
+        TrySetBool(so, "_isEnabled", enable);
+        TrySetEnum(so, "_triggerEnableMode", enable ? 0 : 2);
+
         so.ApplyModifiedPropertiesWithoutUndo();
         AssetDatabase.SaveAssets();
 
@@ -774,7 +778,7 @@ public class BuildTool : EditorWindow
     private static void SetFieldOnComponent(Component comp, string fieldName,
                                             bool value, string compLabel)
     {
-        var so   = new SerializedObject(comp);
+        var so = new SerializedObject(comp);
         var prop = so.FindProperty(fieldName);
         if (prop != null)
         {
@@ -786,7 +790,7 @@ public class BuildTool : EditorWindow
 
         // Reflection fallback
         var field = comp.GetType().GetField(fieldName,
-            System.Reflection.BindingFlags.Public   |
+            System.Reflection.BindingFlags.Public |
             System.Reflection.BindingFlags.NonPublic |
             System.Reflection.BindingFlags.Instance);
         if (field != null)
