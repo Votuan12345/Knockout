@@ -1,10 +1,11 @@
-﻿using UnityEngine;
+﻿using Sirenix.OdinInspector;
+using UnityEngine;
 
 [CreateAssetMenu(menuName = "Game/Gacha/GachaItem")]
 public class GachaItemSO : ScriptableObject
 {
     [Header("Identity")]
-    public string Id;
+    [ReadOnly] public string Id;
     public string SkinName;
     public SkinType SkinType;
 

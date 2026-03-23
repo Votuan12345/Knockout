@@ -14,5 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PenguinTiers:
   - {fileID: 11400000, guid: 781d241a1df770b41b0c5fc2227f757a, type: 2}
+  - {fileID: 11400000, guid: 2a54dc6baddae0749a49458b0cdaecfd, type: 2}
+  - {fileID: 11400000, guid: a13ddf3031b4290478a5d859be7b5bdf, type: 2}
+  - {fileID: 11400000, guid: 03c02710ed2de014fa1c60d7644132c1, type: 2}
+  - {fileID: 11400000, guid: 2a04485cd4f8bbc4a8cc8a62e8e28141, type: 2}
+  - {fileID: 11400000, guid: e0ffd85261899c145b4af1bc10fe5b33, type: 2}
+  - {fileID: 11400000, guid: 46383a6a0821969478317061d6491c08, type: 2}
+  - {fileID: 11400000, guid: fade0b4561aedcd439286d2eb0582825, type: 2}
+  - {fileID: 11400000, guid: 9434225f865cc9d43b8ae2db6bacdf56, type: 2}
+  - {fileID: 11400000, guid: a32f91825be0e3f4c87a079e026084d7, type: 2}
   CharacterTiers: []
   ArrowTiers: []

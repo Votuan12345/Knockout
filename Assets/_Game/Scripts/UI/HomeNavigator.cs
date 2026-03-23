@@ -8,17 +8,18 @@ public class HomeNavigator : MonoBehaviour
     [SerializeField] private MatchmakingUI matchmakingUI;
     [SerializeField] private MapSelectUI mapSelectUI;
     [SerializeField] private GachaShopUI gachaShopUI;
+    [SerializeField] private CameraRender cameraRender;
     
     private PopupUI _currentPanel;
 
     public void Init()
     {
         homeMenuPanel.Init(this);
-        skinPanel.Init(this);
+        skinPanel.Init(this, cameraRender);
         settingsUI.Init(this);
         matchmakingUI.Init(this);
         mapSelectUI.Init(this);
-        gachaShopUI.Init(this);
+        gachaShopUI.Init(this, cameraRender);
         
         _currentPanel = homeMenuPanel;
     }

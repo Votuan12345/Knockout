@@ -4,14 +4,14 @@ using UnityEngine;
 public abstract class SkinDatabaseSO<T> : SkinDatabaseSOBase
     where T : SkinDataSO
 {
-    [SerializeField] private SkinType skinType;
-    [SerializeField] private List<T> skins = new();
+    [SerializeField] protected SkinType skinType;
+    [SerializeField] protected List<T> skins = new();
     
-    private Dictionary<string, T> _idMap;
+    protected Dictionary<string, T> _idMap;
 
-    private void OnEnable() => Build();
+    protected virtual void OnEnable() => Build();
 
-    public void Build()
+    public virtual void Build()
     {
         _idMap = new Dictionary<string, T>();
 
@@ -35,9 +35,9 @@ public abstract class SkinDatabaseSO<T> : SkinDatabaseSOBase
         }
     }
     
-    public IReadOnlyList<T> GetAllTyped() => skins;
+    public virtual IReadOnlyList<T> GetAllTyped() => skins;
     
-    public T GetByIdTyped(string id)
+    public  virtual T GetByIdTyped(string id)
     {
         if (string.IsNullOrEmpty(id)) return null;
         if (_idMap == null) Build();

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,8 +20,9 @@ public class SkinTap : MonoBehaviour
     [SerializeField] private Sprite iconOn;
     [SerializeField] private Sprite iconOff;
     [SerializeField] private List<PreviewModel> previewModels = new();
+    
     [SerializeField] private GameObject modelPreviewParent;
-
+    
     private readonly Dictionary<string, GameObject> _modelMap = new();
 
     public SkinDatabaseSOBase SkinDatabase => skinDatabase;
@@ -70,4 +72,32 @@ public class SkinTap : MonoBehaviour
 
         currentPreview = newPreview;
     }
+    
+    #if UNITY_EDITOR
+    
+    [SerializeField] private List<GameObject> models = new List<GameObject>();
+    
+    [Button("Create Item Preview By DataBase")]
+    private void CreateItemPreview()
+    {
+        if (type != skinDatabase.GetSkinType())
+        {
+            Debug.LogError($"{type} is not a SkinType");
+            return;
+        }
+
+        if (models.Count != skinDatabase.GetAll().Count)
+        {
+            Debug.LogError($"{type} is not a SkinType");
+            return;
+        }
+        previewModels.Clear();
+        
+        var list = skinDatabase.GetAll();
+        for(int i = previewModels.Count; i < list.Count; i++)
+        {
+            previewModels.Add(new PreviewModel{dataSO = list[i], model = models[i]});
+        }
+    }
+#endif
 }

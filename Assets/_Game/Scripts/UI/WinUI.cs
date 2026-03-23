@@ -71,6 +71,7 @@ public class WinUI : PopupUI
     {
         Time.timeScale = 0;
         
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxVictory);
         claimButton.gameObject.SetActive(false);
         homeButton.gameObject.SetActive(false);
         restartButton.gameObject.SetActive(false);

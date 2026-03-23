@@ -27,13 +27,15 @@ public class GachaTierUI : MonoBehaviour
 
     private GachaTierSO _data;
     private readonly List<GachaItemUI> _itemUIs = new();
-
+    private int currentAds = 0;
+    private int totalAdsCount = 0;
+    
     public event Action<GachaTierSO, bool> OnGachaClicked; // bool = isAds
 
     private void Awake()
     {
         coinButton.onClick.AddListener(() => OnGachaClicked?.Invoke(_data, false));
-        adsButton.onClick.AddListener(()  => OnGachaClicked?.Invoke(_data, true));
+        adsButton.onClick.AddListener(()  => OnClickAdsButton());
     }
 
     public void Setup(GachaTierSO data, int oder)
@@ -43,9 +45,12 @@ public class GachaTierUI : MonoBehaviour
         eggImage.sprite   = data.EggSprite;
         tierNameText.text = data.TierName;
         coinCostText.text = data.CoinCost.ToString();
-        adsCostText.text  = $"x{data.AdsCost}";
         bgTier.sprite = data.BgTier;
-        tierOderTxt.SetText(ZString.Concat("Tier ", oder));
+        tierOderTxt.SetText(ZString.Concat("Tier ", data.TierNumber));
+        totalAdsCount = data.AdsCost;
+
+        currentAds = 0;
+        UpdateCurrentAdsTxt();
         
         RefreshItems(data);
     }
@@ -76,6 +81,24 @@ public class GachaTierUI : MonoBehaviour
         return skinSO != null && runtime != null && runtime.IsUnlocked(skinSO);
     }
 
+    private void OnClickAdsButton()
+    {
+        currentAds++;
+        
+        if (currentAds >= totalAdsCount)
+        {
+            currentAds = 0;
+            OnGachaClicked?.Invoke(_data, true);
+        }
+        
+        UpdateCurrentAdsTxt();
+    }
+
+    private void UpdateCurrentAdsTxt()
+    {
+        adsCostText.SetText(ZString.Concat(currentAds, "/", _data.AdsCost));
+    }
+    
     private SkinRuntimeData GetRuntime(string id, SkinType type)
     {
         return type switch

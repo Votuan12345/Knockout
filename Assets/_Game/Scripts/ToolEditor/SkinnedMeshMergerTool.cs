@@ -1,4 +1,5 @@
-﻿// Editor/SkinnedMeshMergerTool.cs
+﻿#if UNITY_EDITOR
+// Editor/SkinnedMeshMergerTool.cs
 using UnityEngine;
 using UnityEditor;
 using System.Collections.Generic;
@@ -647,3 +648,4 @@ public class SkinnedMeshMergerTool : EditorWindow
         EditorGUILayout.Space(2);
     }
 }
+#endif

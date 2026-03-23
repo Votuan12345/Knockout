@@ -54,23 +54,32 @@ public class SettingsUI : PopupUI
 
     private void OnClickExit()
     {
+        ButtonSfx();
         navigator.GoToMenu();
     }
 
+    private void ButtonSfx()
+    {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
+    }
+    
     #region Callbacks
 
     private void OnSoundChanged(bool isOn)
     {
+        ButtonSfx();
         AudioManager.Instance.SetSound(isOn);
     }
 
     private void OnMusicChanged(bool isOn)
     {
+        ButtonSfx();
         AudioManager.Instance.SetMusic(isOn);
     }
 
     private void OnVibrateChanged(bool isOn)
     {
+        ButtonSfx();
         GameManager.Instance.VibrationManager.VibateChanged(isOn);
     }
 

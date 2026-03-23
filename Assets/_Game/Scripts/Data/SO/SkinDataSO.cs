@@ -22,4 +22,21 @@ public abstract class SkinDataSO : ScriptableObject
     public int    AdsToUnlock    => adsToUnlock;
     public bool   IsFree         => adsToUnlock <= 0;
     public SkinType Type          => type;
+    
+    #if UNITY_EDITOR
+    public void OnSetUp(string id, Sprite icon, Sprite background, SkinType type)
+    {
+        this.id = id;
+        this.icon = icon;
+        this.background = background;
+        this.type = type;
+        
+        UnityEditor.EditorUtility.SetDirty(this);
+    }
+
+    public void SetId(string id)
+    {
+        this.id = id;
+    }
+    #endif
 }

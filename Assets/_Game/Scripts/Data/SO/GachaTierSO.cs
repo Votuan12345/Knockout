@@ -1,15 +1,19 @@
 ﻿using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(menuName = "Game/Gacha/GachaTier")]
 public class GachaTierSO : ScriptableObject
 {
     [Header("Info")]
     public string TierName;
+    [Range(1, 10)] public int TierNumber;
     public Sprite EggSprite;
     public Mesh EggMesh;
     public Material[] EggMaterials;
     public Sprite BgTier;
+    public Vector3 LocalScale = new Vector3(1, 1, 1);
     
     [Header("Cost")]
     public int CoinCost;
@@ -68,6 +72,40 @@ public class GachaTierSO : ScriptableObject
             if (item == null) continue;
             Debug.Log($"  {item.SkinName}: {item.Weight} → {item.Weight / total * 100f:F1}%");
         }
+    }
+    
+    [Sirenix.OdinInspector.Button("Auto Generate IDs")]
+    private void AutoGenerateIds()
+    {
+        for (int i = 0; i < Items.Count; i++)
+        {
+            var item = Items[i];
+            if (item == null) continue;
+
+            item.Id   = $"{TierName}_p_{i + 1}";
+            item.name = $"GachaItem_{TierName}_{i + 1}_{item.SkinName}";
+            item.SkinType = SkinType.PenguinSkin;
+            
+            string path    = UnityEditor.AssetDatabase.GetAssetPath(item);
+            string renamed = UnityEditor.AssetDatabase.RenameAsset(path, item.name);
+
+            if (!string.IsNullOrEmpty(renamed))
+                Debug.LogWarning($"Rename failed: {renamed}");
+
+            UnityEditor.EditorUtility.SetDirty(item);
+        }
+        
+        string pathSO = UnityEditor.AssetDatabase.GetAssetPath(this);
+        string renamedSO = UnityEditor.AssetDatabase.RenameAsset(pathSO, $"GachaTier_Tier{TierNumber}_{TierName}");
+        
+        if (!string.IsNullOrEmpty(renamedSO))
+            Debug.LogWarning($"Rename failed: {renamedSO}");
+        
+        UnityEditor.EditorUtility.SetDirty(this);
+        
+        UnityEditor.AssetDatabase.SaveAssets();
+        UnityEditor.AssetDatabase.Refresh();
+        UnityEditor.EditorUtility.SetDirty(this);
     }
 #endif
 }

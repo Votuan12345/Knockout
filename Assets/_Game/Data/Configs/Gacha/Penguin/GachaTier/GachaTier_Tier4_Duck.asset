@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05715210846b464bb6163edb7a841e5c, type: 3}
+  m_Name: GachaTier_Tier4_Duck
+  m_EditorClassIdentifier: 
+  TierName: Duck
+  TierNumber: 4
+  EggSprite: {fileID: 21300000, guid: 8c4a8a338640530449afb99624ca7f48, type: 3}
+  EggMesh: {fileID: -2013331023631675512, guid: 142e4ef059fd8a7429f6d8ccb71df19b,
+    type: 3}
+  EggMaterials:
+  - {fileID: 2100000, guid: fe0ee07b30bf84247a5d2c998c7532b4, type: 2}
+  BgTier: {fileID: 21300000, guid: 2e1ff0ac351e59e4fa4b30fdea1438c0, type: 3}
+  LocalScale: {x: 0.1369978, y: 0.06539963, z: 0.1369978}
+  CoinCost: 1050
+  AdsCost: 4
+  Items:
+  - {fileID: 11400000, guid: 200ebc9f316812845905435828cf8ce3, type: 2}
+  - {fileID: 11400000, guid: ad8ad17dcec3ab146910e0fe976faf97, type: 2}
+  - {fileID: 11400000, guid: 8e8cde191ad80a242b00cb73af72b5a5, type: 2}
+  - {fileID: 11400000, guid: faa78b02be462bc42b9bd4692c502bb4, type: 2}
+  - {fileID: 11400000, guid: a1a1e91fad38e4c49afef6f28529c9a3, type: 2}

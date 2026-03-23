@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05715210846b464bb6163edb7a841e5c, type: 3}
+  m_Name: GachaTier_Tier4_Ice Cream
+  m_EditorClassIdentifier: 
+  TierName: Ice Cream
+  TierNumber: 4
+  EggSprite: {fileID: 21300000, guid: 77ab727fdbb8b584cadec6fa87354719, type: 3}
+  EggMesh: {fileID: 2265237888541239032, guid: 443cc35b3871cc640acabaadaa4312f3, type: 3}
+  EggMaterials:
+  - {fileID: 2100000, guid: a1f0e02f7b8678140adb3e20a7580fa1, type: 2}
+  - {fileID: 2100000, guid: f05412bc273a16d4b8921fe1522a33e5, type: 2}
+  BgTier: {fileID: 21300000, guid: a1e11c2b9db49674daf93bb432abcab8, type: 3}
+  LocalScale: {x: 0.6849099, y: 0.6849099, z: 0.6849099}
+  CoinCost: 1350
+  AdsCost: 4
+  Items:
+  - {fileID: 11400000, guid: 0291d68a136c9e94d9825f71ec83268d, type: 2}
+  - {fileID: 11400000, guid: f2c4859735c6a6c4ea1b10244f2b9424, type: 2}
+  - {fileID: 11400000, guid: a1a5e8aae5b7c8143bed4d508024e0e9, type: 2}
+  - {fileID: 11400000, guid: 377969349dc5fc3419e4047df884c69c, type: 2}
+  - {fileID: 11400000, guid: ab306dfa233de59409ebe0e251d64a27, type: 2}

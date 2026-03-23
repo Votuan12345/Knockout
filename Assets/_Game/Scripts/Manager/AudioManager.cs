@@ -23,14 +23,10 @@ public class AudioManager : Singleton<AudioManager>
     public AudioClip sfxButton;
     public AudioClip sfxCollectMoney;
     public AudioClip sfxBoosterX2Money;
-    public AudioClip sfxBrainrotCollected;
     public AudioClip sfxEffectCollected;
-    public AudioClip sfxPopupOpen;
-    public AudioClip sfxBuy;
-    public AudioClip sfxWave;
-    public AudioClip sfxRebirth;
-
-    //public PlayerData AudioData { get; private set; }
+    public AudioClip sfxVictory;
+    
+    public PlayerData AudioData { get; private set; }
     public bool IsMusicOn { get; private set; }
     public bool IsSoundOn { get; private set; }
 
@@ -43,10 +39,10 @@ public class AudioManager : Singleton<AudioManager>
 
     private void Start()
     {
-        //AudioData = DataManager.Instance.PlayerData;
+        AudioData = DataManager.Instance.PlayerData;
 
-        //SetMusic(AudioData.IsMusicOn);
-        //SetSound(AudioData.IsSoundOn);
+        SetMusic(AudioData.IsMusicOn);
+        SetSound(AudioData.IsSoundOn);
 
         PlayMusic(bg);
     }

@@ -47,20 +47,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicSource: {fileID: 6142630820733300972}
   sfxPoolSize: 10
-  bg: {fileID: 0}
-  sfxAttack: {fileID: 0}
-  sfxHit: {fileID: 0}
-  sfxMove: {fileID: 0}
-  sfxJump: {fileID: 0}
-  sfxButton: {fileID: 0}
+  bg: {fileID: 8300000, guid: 7661e4ff1c7272f4d8bc5a424d9fe8b1, type: 3}
+  sfxAttack: {fileID: 8300000, guid: c46561ea42c50774fa8114c515e230eb, type: 3}
+  sfxHit: {fileID: 8300000, guid: f90422020c59d914cb6729d798487d14, type: 3}
+  sfxMove: {fileID: 8300000, guid: de1251821b00eb443ad4c655a50defa6, type: 3}
+  sfxJump: {fileID: 8300000, guid: 8cd1c58089ce5cc42a09f1a28045de12, type: 3}
+  sfxButton: {fileID: 8300000, guid: 879c3b08b53c2564dbffcd59cb39104a, type: 3}
   sfxCollectMoney: {fileID: 0}
   sfxBoosterX2Money: {fileID: 0}
-  sfxBrainrotCollected: {fileID: 0}
   sfxEffectCollected: {fileID: 0}
-  sfxPopupOpen: {fileID: 0}
-  sfxBuy: {fileID: 0}
-  sfxWave: {fileID: 0}
-  sfxRebirth: {fileID: 0}
 --- !u!82 &6142630820733300972
 AudioSource:
   m_ObjectHideFlags: 0

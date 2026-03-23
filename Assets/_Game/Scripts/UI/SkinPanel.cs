@@ -16,15 +16,17 @@ public class SkinPanel : PopupUI
     private ItemSkinUI _currentEquippedUI;
     private GameObject _currentPreview;
     private HomeNavigator navigator;
-
+    private CameraRender cameraRender;
+    
     // =============================================
     // Init
     // =============================================
 
-    public void Init(HomeNavigator navigator)
+    public void Init(HomeNavigator navigator, CameraRender cameraRender)
     {
         this.navigator = navigator;
-
+        this.cameraRender = cameraRender;
+        
         exitButton.onClick.AddListener(() => this.navigator.GoToMenu());
 
         foreach (var tap in skinTaps)
@@ -58,7 +60,11 @@ public class SkinPanel : PopupUI
     // Tab
     // =============================================
 
-    private void OnTapClicked(SkinTap tap) => ShowTab(tap);
+    private void OnTapClicked(SkinTap tap)
+    {
+        ButtonSfx();
+        ShowTab(tap);    
+    }
 
     private void ShowTab(SkinTap tap)
     {
@@ -74,7 +80,8 @@ public class SkinPanel : PopupUI
             _currentPreview.SetActive(false);
             _currentPreview = null;
         }
-
+    
+        
         RefreshItems();
     }
 
@@ -128,7 +135,9 @@ public class SkinPanel : PopupUI
     private void OnItemEquipClicked(ItemSkinUI item)
     {
         if (_currentTap == null) return;
-
+        
+        ButtonSfx();
+        
         GameManager.Instance.EquipSkin(item.Id, _currentTap.Type);
 
         // Cập nhật state UI: item cũ → Equip, item mới → Equipped
@@ -188,11 +197,18 @@ public class SkinPanel : PopupUI
     public override void Show(Action callback = null)
     {
         base.Show(callback);
+        cameraRender.ChangeChacterPreview();
         panel.SetActive(true);
     }
 
     public override void Hide(Action callback = null)
     {
         panel.SetActive(false);
+        cameraRender.Hide();
+    }
+    
+    public void ButtonSfx()
+    {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
     }
 }

@@ -16,9 +16,11 @@ public class IceArena : ArenaController
 
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
-        if (turn % 2 == 1)
-            _shrink.WarningNextGroup();
-        else
-            await _shrink.ShrinkNext(_penguins, token);
+        // if (turn % 2 == 1)
+        //     _shrink.WarningNextGroup();
+        // else
+        // await _shrink.ShrinkNext(_penguins, token);
+        
+        await _shrink.ShrinkNext(_penguins, token);
     }
 }

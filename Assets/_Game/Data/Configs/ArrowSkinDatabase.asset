@@ -12,11 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b7f3ae673b4fff92135f1205062759, type: 3}
   m_Name: ArrowSkinDatabase
   m_EditorClassIdentifier: 
+  skinType: 1
   skins:
   - {fileID: 11400000, guid: 2f1bc976ad4fb7042b25c10dd86d8f85, type: 2}
-  - {fileID: 11400000, guid: 5e599ccfd56965845a2192905216c7bc, type: 2}
-  - {fileID: 11400000, guid: 718302be172abd342a5ec104ebbda67f, type: 2}
-  - {fileID: 11400000, guid: 7b0cb708d32745845a2e933ad4dbaee0, type: 2}
-  - {fileID: 11400000, guid: 4ce7c99447d6a7b43a06acaccc9fb870, type: 2}
-  - {fileID: 11400000, guid: de1eca8e3ceeab446a6be6ff8767c9da, type: 2}
-  skinType: 1
+  - {fileID: 11400000, guid: 18f6e4e1bb75f1d41997b5c80fd9646c, type: 2}
+  - {fileID: 11400000, guid: 35a4692a45bdad645a6e933903e3c8fa, type: 2}
+  - {fileID: 11400000, guid: 1dfc6bd6324bbf5438d81f3f7c79b595, type: 2}
+  - {fileID: 11400000, guid: 31faea4ec3bfc6e4883234c228aa0b73, type: 2}
+  - {fileID: 11400000, guid: e5dce7db59d1b694aad2d29b382d648b, type: 2}
+  - {fileID: 11400000, guid: fb86d5591c4fd3e4fbf18db33631a567, type: 2}
+  - {fileID: 11400000, guid: 163793ce4804e7b4fbc9af81a7e51295, type: 2}
+  - {fileID: 11400000, guid: 9bdf0472ce3f29a41b9d99ce0c4d8460, type: 2}
+  - {fileID: 11400000, guid: a354fb6f9cd0d614f881903d38a19fca, type: 2}
+  - {fileID: 11400000, guid: e8e8616e03de58848a2ba82f885d1699, type: 2}
+  - {fileID: 11400000, guid: 835608704ea534f41882796a20ec189c, type: 2}
+  - {fileID: 11400000, guid: 2202ce3c2016f2e47ac38e6a56ed2495, type: 2}
+  - {fileID: 11400000, guid: f69236db1d8a0b1468785a22d2096152, type: 2}
+  - {fileID: 11400000, guid: 0a891e4d468394740b6671f53c79f5b2, type: 2}
+  - {fileID: 11400000, guid: b2f5593a5a294b042a1274811b791ee3, type: 2}
+  - {fileID: 11400000, guid: 34ecf6fdfa012724f8369575a390805d, type: 2}
+  - {fileID: 11400000, guid: 3dc634b3050cdc64aac630285e509fb9, type: 2}

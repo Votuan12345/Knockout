@@ -25,7 +25,8 @@ public class GachaShopUI : PopupUI
     private GachaTabType _currentTab = GachaTabType.Penguin;
 
     private HomeNavigator navigator;
-    
+
+    private CameraRender cameraRender;
     // =============================================
     // Init
     // =============================================
@@ -35,9 +36,10 @@ public class GachaShopUI : PopupUI
         closeButton.onClick.AddListener(() => navigator.GoToMenu());
     }
 
-    public void Init(HomeNavigator navigator)
+    public void Init(HomeNavigator navigator, CameraRender cameraRender)
     {
         this.navigator = navigator;
+        this.cameraRender = cameraRender;
         if (tabs != null && tabs.Count > 0)
         {
             foreach (var tab in tabs)
@@ -47,12 +49,20 @@ public class GachaShopUI : PopupUI
 
     public override void Show(System.Action callback = null)
     {
+        cameraRender.ChangeGachaPreview();
         RefreshCoin();
         SwitchTab(_currentTab);
         gameObject.SetActive(true);
         callback?.Invoke();
     }
 
+    public override void Hide(Action callback = null)
+    {
+        gameObject.SetActive(false);
+        cameraRender.Hide();
+        callback?.Invoke();
+    }
+    
     private void OnDestroy()
     {
         foreach (var tab in tabs)
@@ -111,17 +121,17 @@ public class GachaShopUI : PopupUI
         if (isAds)
         {
             var result = GachaManager.Instance.GachaByAds(tier);
-            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.EggMaterials);
+            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.LocalScale, tier.EggMaterials);
         }
         else
         {
             var result = GachaManager.Instance.GachaByCoin(tier);
             GameLogger.Log(result.IsSuccess);
-            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.EggMaterials);
+            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.LocalScale, tier.EggMaterials);
         }
     }
 
-    private void HandleResult(GachaResult result, Sprite eggSprite, Mesh eggMesh, Material[] eggMaterials)
+    private void HandleResult(GachaResult result, Sprite eggSprite, Mesh eggMesh, Vector3 localScale, Material[] eggMaterials)
     {
         if (!result.IsSuccess)
         {
@@ -139,7 +149,7 @@ public class GachaShopUI : PopupUI
             {
                 gachaContentPanel.gameObject.SetActive(false);
                 
-                gachaOpenUI.ShowGacha(result, eggSprite, eggMesh, eggMaterials, onClose: () =>
+                gachaOpenUI.ShowGacha(result, eggSprite, eggMesh, localScale, eggMaterials, onClose: () =>
                 {
                     gachaContentPanel.gameObject.SetActive(true);
                     gachaContentPanel.DOScale(Vector3.one, 0.25f)
@@ -166,6 +176,13 @@ public class GachaShopUI : PopupUI
     private void RefreshCoin()
     {
         if (coinText != null)
-            coinText.text = DataManager.Instance.PlayerData.Money.ToString();
+        {
+            int value = DataManager.Instance.PlayerData.Money;
+
+            using (var sb = MoneyFormatter.Format(value))
+            {
+                coinText.SetText(sb.ToString());
+            }
+        }
     }
 }

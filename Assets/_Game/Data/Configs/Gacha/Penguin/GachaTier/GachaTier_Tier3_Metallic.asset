@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05715210846b464bb6163edb7a841e5c, type: 3}
+  m_Name: GachaTier_Tier3_Metallic
+  m_EditorClassIdentifier: 
+  TierName: Metallic
+  TierNumber: 3
+  EggSprite: {fileID: 21300000, guid: 73fd2d6999c7ce34eb3313e38d4d81db, type: 3}
+  EggMesh: {fileID: -3723547898312457162, guid: 531452dc737255247b06e75bd74ef722,
+    type: 3}
+  EggMaterials:
+  - {fileID: 2100000, guid: a5a3fab74413db643ae8176202680c60, type: 2}
+  BgTier: {fileID: 21300000, guid: 2e1ff0ac351e59e4fa4b30fdea1438c0, type: 3}
+  CoinCost: 0
+  AdsCost: 3
+  Items:
+  - {fileID: 11400000, guid: 667f5ad412780c74e9dd8e881e5f4fca, type: 2}
+  - {fileID: 11400000, guid: 304c78ff11148224b9737983a2122eb2, type: 2}
+  - {fileID: 11400000, guid: 1d4f4474d4feb3c489d6b550a9ddddf3, type: 2}
+  - {fileID: 11400000, guid: 0ea9a14e8ed3fd54c94d8e8e63ac10b1, type: 2}
+  - {fileID: 11400000, guid: 0ee3472b201b57542bd228acc8d0a3be, type: 2}

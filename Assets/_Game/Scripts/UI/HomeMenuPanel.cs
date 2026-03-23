@@ -36,26 +36,30 @@ public class HomeMenuPanel : PopupUI
 
     private void OnClickSettings()
     {
+        ButtonSfx();
         homeNavigator.GoToSettings();
     }
 
     private void OnClickPlay()
     {
+        ButtonSfx();
         homeNavigator.GoToMapSelect();
     }
 
     private void OnClickRemoveAds()
     {
-        
+        ButtonSfx();
     }
 
     private void OnClickSkinPenguin()
     {
+        ButtonSfx();
         homeNavigator.GoToGachaUI();
     }
 
     private void OnClickSkinShop()
     {
+        ButtonSfx();
         homeNavigator.GoToSkin();
     }
 
@@ -78,5 +82,10 @@ public class HomeMenuPanel : PopupUI
         {
             coinTxt.SetText(sb);
         }
+    }
+
+    public void ButtonSfx()
+    {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
     }
 }

@@ -15,6 +15,7 @@ MonoBehaviour:
   sceneDatas_byGuid:
     keys:
     - 2bf56f3c468b19c4091b2fab351df995
+    - 59722a306b7b22745a64accf60622d54
     values:
     - goDatas_byGlobalId:
         keys:
@@ -54,6 +55,249 @@ MonoBehaviour:
           iconNameOrGuid: 
           isIconRecursive: 0
           isColorRecursive: 1
+    - goDatas_byGlobalId:
+        keys:
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-4073179738958312519-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-221962062345544242-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-8339883914817297901-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-7869308951504878785-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-3115357845642461522-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-8683752898842056796-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-2290712768670256397-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-3292379747868416304-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-2440513753417331777-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-6903356014932584572-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-2419261653334792202-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-2012157442358810149-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-4888353653014499922-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-3511949901282640407-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-3492169121817617200-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-8328257356059721696-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-1694129038295242668-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-683136877207657200-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-8834784099666827515-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-677671913645565361-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-7248205108481818059-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-4974809445391957391-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-477291371192466777-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-4580312282433840099-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-5837706900018685522-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-5496555541041182517-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-36081025481748135-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-6450643156436502944-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-3786411665275033061-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-410760518204714731-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-6255564012555001364-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-778525452131287255-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-2205065735597838916-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-3327748479328259565-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-5298509743300384205-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-5454313071966065470-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-416566233928092260-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-6454077248379468343-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-8288144111273743495-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-3078814417211929456-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-3575037029987426916-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-1804122522968854072-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-510395747829665363-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-7344183351961165725-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-377427844576967434-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-5004699304209029585-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-2210681134540773175-1423963183
+        - globalObjectIdString: GlobalObjectId_V1-2-59722a306b7b22745a64accf60622d54-8477326209163331510-1423963183
+        values:
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
   bookmarks:
   - _go: {fileID: 0}
     globalId:

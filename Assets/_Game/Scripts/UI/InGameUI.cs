@@ -43,7 +43,10 @@ public class InGameUI : PopupUI
 
     private void SetCoinTxt(int value)
     {
-        cointTxt.SetText(DataManager.Instance.PlayerData.Money);
+        using (var sb = MoneyFormatter.Format(DataManager.Instance.PlayerData.Money))
+        {
+            cointTxt.SetText(sb);
+        }
     }
 
     public void ShowCharacterPhaseUI(bool isShow)

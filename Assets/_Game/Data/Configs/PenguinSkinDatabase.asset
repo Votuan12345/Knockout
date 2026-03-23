@@ -12,10 +12,60 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df8c6eca251c43808b2fa8be1b7bbfe2, type: 3}
   m_Name: PenguinSkinDatabase
   m_EditorClassIdentifier: 
-  skins:
-  - {fileID: 11400000, guid: 15838fa5b0e3a574c9af3ad0871e8384, type: 2}
-  - {fileID: 11400000, guid: 25cee1b4391f0104894e07e8276fc77e, type: 2}
-  - {fileID: 11400000, guid: dbdf0e5127be78e4badaa1e9ceb3ef63, type: 2}
-  - {fileID: 11400000, guid: 36342dc7fdf545f4c9a9c55f770a7dcc, type: 2}
-  - {fileID: 11400000, guid: 178a665219335754da145d78793d0c40, type: 2}
   skinType: 2
+  skins:
+  - {fileID: 11400000, guid: 403138dad9a43a04aa6a3da2f9ea2295, type: 2}
+  - {fileID: 11400000, guid: 93533f80f11d9454783bf4c18d1f23ee, type: 2}
+  - {fileID: 11400000, guid: 72fbbf14859d3eb40bc23f91b10b83d1, type: 2}
+  - {fileID: 11400000, guid: 1770551bbe0109d42b4c758ca3269544, type: 2}
+  - {fileID: 11400000, guid: 8fdeb98b8b17baf45a85da8427f510df, type: 2}
+  - {fileID: 11400000, guid: ea70dabb7f5e3164497a10bcd833e961, type: 2}
+  - {fileID: 11400000, guid: b32bbea8f5a7ca948a3d9dfdf11449e9, type: 2}
+  - {fileID: 11400000, guid: 3f077ea09b9ff11438ef9b068b4ab781, type: 2}
+  - {fileID: 11400000, guid: ef6a29a516dbab043b231004b10f37c1, type: 2}
+  - {fileID: 11400000, guid: af7e78a6d4a70d541b5b5b37bf835718, type: 2}
+  - {fileID: 11400000, guid: 447fc33411ccfff44b475ef879e3ca2e, type: 2}
+  - {fileID: 11400000, guid: 3bd500e65e7096346a718a31880817a7, type: 2}
+  - {fileID: 11400000, guid: d991cffee5cbcef4e96c9bd331427d02, type: 2}
+  - {fileID: 11400000, guid: 483d40b1c4569c74cbb9f50354f91b98, type: 2}
+  - {fileID: 11400000, guid: 9a922b627a2c13640995e42f6773dcad, type: 2}
+  - {fileID: 11400000, guid: cb1e809619eaf004e867f19c356710eb, type: 2}
+  - {fileID: 11400000, guid: 1b22b2ecaefe3ca4aa2c8871858662e7, type: 2}
+  - {fileID: 11400000, guid: da53ac897eaedac45ad8e541be9b678f, type: 2}
+  - {fileID: 11400000, guid: a499c7c6c52a72648938a8ad6e447f08, type: 2}
+  - {fileID: 11400000, guid: bde73cbe51eb5df4a80edf3b95c1ad38, type: 2}
+  - {fileID: 11400000, guid: 4f5012bd6a110db4597367b2db0f51f9, type: 2}
+  - {fileID: 11400000, guid: 5035176ee25e6cb46b3d7949187d4b41, type: 2}
+  - {fileID: 11400000, guid: df8014c3e2e9ba84386da5d7e36656c8, type: 2}
+  - {fileID: 11400000, guid: 43baed8876e627e45bc61d193bde3334, type: 2}
+  - {fileID: 11400000, guid: acdac8d271ecc414d849c18bd3c8c6ab, type: 2}
+  - {fileID: 11400000, guid: c1f5c0ef1a967cf47b668de211cc3dce, type: 2}
+  - {fileID: 11400000, guid: 0935ef8b79a51cc4e8c85da158a57c1c, type: 2}
+  - {fileID: 11400000, guid: 7b1a96170770e1540975b528df87231c, type: 2}
+  - {fileID: 11400000, guid: 169c90167487b2a45841fee35fd5f3fe, type: 2}
+  - {fileID: 11400000, guid: fe199beed1d1b4a48b9b32e0f4d28341, type: 2}
+  - {fileID: 11400000, guid: 826077d3dadaa964ebaf1314558a7eb0, type: 2}
+  - {fileID: 11400000, guid: 00e5726ac322d7b4cbf0ec59da506af6, type: 2}
+  - {fileID: 11400000, guid: e2d3e5602cb644e478e196f10177dfbc, type: 2}
+  - {fileID: 11400000, guid: f072e732af58128439f0643d90598105, type: 2}
+  - {fileID: 11400000, guid: ef6ca051f9fcab241ad3fdb92458b3bb, type: 2}
+  - {fileID: 11400000, guid: 52e1e25f3c64143409d77a87bfc5f156, type: 2}
+  - {fileID: 11400000, guid: e6f289de4b6cdb84ea02d399c88e41fa, type: 2}
+  - {fileID: 11400000, guid: 1fc1a175f14f6604b9103076c6689ba0, type: 2}
+  - {fileID: 11400000, guid: 0183bae2e634a01469e76c2d7f3cfd87, type: 2}
+  - {fileID: 11400000, guid: 6512243b07b991c4095228e054daaeb0, type: 2}
+  - {fileID: 11400000, guid: f9363549a54e85d4a9de54ec8d6dd11c, type: 2}
+  - {fileID: 11400000, guid: ca54cb9f55081054990f6a9f4bd87b37, type: 2}
+  - {fileID: 11400000, guid: c48035f68b2be8248844a01a900f6114, type: 2}
+  - {fileID: 11400000, guid: a87a50a265575f244b16fd0994aadef0, type: 2}
+  - {fileID: 11400000, guid: 26f9ace81e5df4f47a3a76422507ffac, type: 2}
+  - {fileID: 11400000, guid: c9172cb456e97ce469369033b89ab642, type: 2}
+  - {fileID: 11400000, guid: 5210d3928a24b2d48a340827ba75c3b1, type: 2}
+  - {fileID: 11400000, guid: e12f47a72043c0b498808b1a0286dcd7, type: 2}
+  - {fileID: 11400000, guid: 29d316292c461da49b31eeb6805e0a9f, type: 2}
+  - {fileID: 11400000, guid: 1f4af0da58ae1db48bf0a042cce0ddf3, type: 2}
+  - {fileID: 11400000, guid: 71109e57ef7cd67429956ee08709167e, type: 2}
+  - {fileID: 11400000, guid: bcfc7ad6a9c71b848b51b20697c39aa4, type: 2}
+  - {fileID: 11400000, guid: 282ea438e93a98e49a865131aa2747b0, type: 2}
+  folderPath: Assets/_Game/Data/Configs/PenguinSkin/
+  gachaFolderPath: Assets/_Game/Data/Configs/Gacha/Penguin/

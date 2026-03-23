@@ -10,12 +10,12 @@ using UnityEngine.UI;
 public class GachaOpenUI : MonoBehaviour
 {
     [Header("Egg")] 
-    [SerializeField] private RectTransform eggTransform;
+    [SerializeField] private Transform eggTransform;
     [SerializeField] private Transform eggModelRoot;
     [SerializeField] private MeshFilter eggMeshFilter;
     [SerializeField] private MeshRenderer eggRenderer;
     [SerializeField] private Button clickArea;
-
+    
     [Header("Result")] 
     [SerializeField] private RectTransform penguinTransform;
     [SerializeField] private Image penguinImage;
@@ -23,14 +23,16 @@ public class GachaOpenUI : MonoBehaviour
     [SerializeField] private UIParticle confetti;
 
     [Header("Egg Spawn")] 
-    [SerializeField] private float eggSpawnY = 800f;
-    [SerializeField] private float eggLandY = -40f;
-    [SerializeField] private float fallDuration = 0.6f;
+    [SerializeField] private Transform startPoint;
+    [SerializeField] private Transform endPoint;
+    [SerializeField] private float fallDuration = 0.7f;
     [SerializeField] private float rotateDuration = 2f;
-
+    [SerializeField] private Transform modeEgg;
+    [SerializeField] private float scaleModel = 80f;
+    
     [Header("Panel")] 
     [SerializeField] private RectTransform panelTransform;
-
+    
     private GachaResult _result;
     private System.Action _onClose;
 
@@ -45,7 +47,7 @@ public class GachaOpenUI : MonoBehaviour
     // Show
     // =============================================
 
-    public void ShowGacha(GachaResult result, Sprite eggSprite, Mesh eggMesh, Material[] materials,
+    public void ShowGacha(GachaResult result, Sprite eggSprite, Mesh eggMesh, Vector3 localScale, Material[] materials,
         System.Action onClose)
     {
         _result = result;
@@ -58,7 +60,7 @@ public class GachaOpenUI : MonoBehaviour
         _canClick = false;
 
         // Reset transforms
-        eggTransform.anchoredPosition = new Vector2(0f, eggSpawnY);
+        eggTransform.transform.position = startPoint.position;
         eggTransform.localScale = Vector3.one;
         eggTransform.localRotation = Quaternion.identity;
         penguinTransform.localScale = Vector3.zero;
@@ -71,6 +73,7 @@ public class GachaOpenUI : MonoBehaviour
         skinNameText.text = result.Item.SkinName;
         eggMeshFilter.mesh = eggMesh;
         eggRenderer.sharedMaterials = materials;
+        modeEgg.localScale = localScale * scaleModel;
         
         // Camera render
         //.Instance.ShowCameraRender(true);
@@ -101,7 +104,7 @@ public class GachaOpenUI : MonoBehaviour
 
         // animation egg drop
         await eggTransform
-            .DOAnchorPosY(eggLandY, fallDuration)
+            .DOMoveY(endPoint.transform.position.y, fallDuration)
             .SetUpdate(true)
             .SetEase(Ease.OutBack)
             .ToUniTask(cancellationToken: token);
