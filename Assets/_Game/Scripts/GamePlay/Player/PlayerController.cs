@@ -331,6 +331,13 @@ namespace Game.Player
             {
                 PlayerActionController.EndCurrent();    
             }
+
+            if(PlayerFsm.CurrentState == PlayerFsm.HitState)
+            {
+                hitReaction.EndHit();
+            }
+
+            PlayerFsm.ChangeState(PlayerFsm.IdleState);
         }
         
 #if UNITY_EDITOR
