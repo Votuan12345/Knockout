@@ -7,7 +7,7 @@ using UnityEngine;
 public class BubbleGumArena : ArenaController
 {
     [Header("BubbleGum Shrink Config")]
-    [SerializeField] private float scaleReducePerTurn = 1f;
+    [SerializeField] private float scaleReducePerTurn = 0.1f;
     [SerializeField] private float minScale           = 0.1f;
 
     private ScaleShrinkStrategy _strategy;

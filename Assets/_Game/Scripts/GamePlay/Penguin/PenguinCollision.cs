@@ -8,8 +8,9 @@ namespace Game.Penguin
         [SerializeField] private float minImpact = 1.5f;
 
         private const float BALANCE_THRESHOLD = 0.45f;
-        private const float mutipleImpact = 0.25f;
-        
+        private const float mutipleImpact = 0.2f;
+        private const float mutiplePush = 0.75f;
+
         private PenguinController _self;
         private Rigidbody _rb;
 
@@ -68,7 +69,7 @@ namespace Game.Penguin
                 selfForce = collisionAxis * (impact - netForce) * mutipleImpact;
                 selfForce.y = 0f;
 
-                otherForce = -collisionAxis * (impact + netForce);
+                otherForce = -collisionAxis * (impact + netForce) * mutiplePush;
                 otherForce.y = 0f;
                 
                 otherRb.AddForce(otherForce, ForceMode.Impulse);
@@ -77,7 +78,7 @@ namespace Game.Penguin
             else
             {
                 // Other thắng: self bị đẩy lùi mạnh, other bị chậm lại ít
-                selfForce = collisionAxis * (impact - netForce);
+                selfForce = collisionAxis * (impact - netForce) * mutiplePush; 
                 selfForce.y = 0f;
 
                 otherForce = -collisionAxis * (impact + netForce) * mutipleImpact;

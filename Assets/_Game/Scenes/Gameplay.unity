@@ -10266,7 +10266,7 @@ PrefabInstance:
     - target: {fileID: 3200987882625615968, guid: f1ff2c49d3f08ec4b81038aa07c90e78,
         type: 3}
       propertyPath: _debugMapId
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4568322169877281908, guid: f1ff2c49d3f08ec4b81038aa07c90e78,
         type: 3}
