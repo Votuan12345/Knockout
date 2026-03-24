@@ -16,6 +16,7 @@ MonoBehaviour:
     keys:
     - 2bf56f3c468b19c4091b2fab351df995
     - 59722a306b7b22745a64accf60622d54
+    - 4042dfb0adf95724cb9520056f58c826
     values:
     - goDatas_byGlobalId:
         keys:
@@ -280,6 +281,74 @@ MonoBehaviour:
           isColorRecursive: 0
         - colorIndex: 0
           iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatQuad
+          isIconRecursive: 1
+          isColorRecursive: 0
+    - goDatas_byGlobalId:
+        keys:
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-807832505871737773-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-7235079368355834171-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-271231307341847768-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-4321206331260729979-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-2075506908975234773-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-1185720947061798425-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-2822345332601745925-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-278480686924739231-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-8642676911819760052-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-6899127916905440209-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-6484485740948592293-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-8989714264733867703-0
+        - globalObjectIdString: GlobalObjectId_V1-1-4042dfb0adf95724cb9520056f58c826-5845884483827428522-0
+        values:
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Favorite
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: PreMatSphere
           isIconRecursive: 1
           isColorRecursive: 0
         - colorIndex: 0

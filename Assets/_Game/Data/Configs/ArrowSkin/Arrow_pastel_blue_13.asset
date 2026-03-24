@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Arrow_pastel_blue_13
   m_EditorClassIdentifier: 
   id: arrow_13
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8556bc89686c4774cb8bc4a62ac9e429, type: 3}
   background: {fileID: 0}
   type: 1
   adsToUnlock: 1

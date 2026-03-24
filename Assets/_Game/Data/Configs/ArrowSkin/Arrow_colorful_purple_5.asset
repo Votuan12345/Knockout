@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Arrow_colorful_purple_5
   m_EditorClassIdentifier: 
   id: arrow_5
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 9a1fe55c89b7b3640b9bfc0e8fa8dc08, type: 3}
   background: {fileID: 0}
   type: 1
   adsToUnlock: 1

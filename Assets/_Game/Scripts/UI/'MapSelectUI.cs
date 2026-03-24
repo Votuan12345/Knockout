@@ -25,7 +25,7 @@ public class MapSelectUI : PopupUI
         foreach (var item in mapInfoDatabase.GetAll())
         {
             var mapItem = Instantiate(mapItemUIPrefab, content);
-            mapItem.Init(item.Id, item.Thumbnail);
+            mapItem.Init(item.Id, item.Thumbnail, item.Name);
             mapItem.OnClickEvent += HandleSelectMap;
         }
     }

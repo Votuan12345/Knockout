@@ -15,7 +15,8 @@ public class MatchGameController : MonoBehaviour
     [SerializeField] private MatchResultChecker resultChecker;
     [SerializeField] private ArenaShrinkSystem arenaShrinkSystem;
     [SerializeField] private GameObject playerCharacter;
-
+    [SerializeField] private List<GameObject> npcCharacters;
+    
     [Header("Revive")] 
     [SerializeField] private int maxReviveCount = 1;
 
@@ -62,6 +63,8 @@ public class MatchGameController : MonoBehaviour
     {
         if (_pendingResult != MatchResult.None) return;
         
+        GameplayUIManager.Instance.InGameUI.StopCountDown();
+        
         switch (result)
         {
             case MatchResult.PlayerLose:
@@ -69,6 +72,7 @@ public class MatchGameController : MonoBehaviour
                 {
                     _turnCts?.Cancel();
                     _reviveDecisionSource = new UniTaskCompletionSource();
+                    
                     GameplayUIManager.Instance.ReviveUI.Show();
                 }
                 else
@@ -98,6 +102,11 @@ public class MatchGameController : MonoBehaviour
         GameplayManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
         
         if(!playerCharacter.activeSelf) playerCharacter.SetActive(true);
+
+        foreach (var npc in npcCharacters)
+        {
+            if(!npc.activeSelf) npc.SetActive(true);
+        }
         
         _cts?.Cancel();
         _cts?.Dispose();
@@ -122,26 +131,32 @@ public class MatchGameController : MonoBehaviour
 
         await characterPhase.Run(matchToken);
 
+        // disable character
         playerCharacter.SetActive(false);
         
         if (playerCharacter.transform.position != playerStartPosition)
         {
             playerCharacter.transform.position = playerStartPosition;
         }
+        
+        foreach (var npc in npcCharacters)
+        {
+            if(npc.activeSelf) npc.SetActive(false);
+        }
+        
         penguinPhase.EnablePenguins();
 
         while (true)
         {
             _turn++;
             
-            arenaShrinkSystem.TakeSnapshot();
-            TakePenguinSnapshot();
-            
             _turnCts?.Dispose();
             _turnCts = CancellationTokenSource.CreateLinkedTokenSource(matchToken);
             
             try
             {
+                SnapshotTask(matchToken).Forget();
+                
                 await penguinPhase.RunTurn(_turn, _turnCts.Token);
                 await arena.OnTurnEnd(_turn, _turnCts.Token);
             }
@@ -187,6 +202,13 @@ public class MatchGameController : MonoBehaviour
         }
         
         _reviveDecisionSource?.TrySetResult();
+    }
+
+    private async UniTask SnapshotTask(CancellationToken matchToken)
+    {
+        await UniTask.Delay(2000, cancellationToken: matchToken);
+        arenaShrinkSystem.TakeSnapshot();
+        TakePenguinSnapshot();
     }
     
     private async UniTask DoRevive(CancellationToken matchToken)

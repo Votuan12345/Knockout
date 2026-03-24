@@ -3,6 +3,7 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System.Threading;
 using Game.Penguin;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 public class Platform : MonoBehaviour
@@ -19,7 +20,9 @@ public class Platform : MonoBehaviour
     private Material[]  _originalMaterials;
     private Vector3   _originalPosition;
     private Vector3   _originalScale;
-
+    private Vector3 _originalSize;
+    private Vector3 _originalCenter;
+    
     public int   ShrinkGroup => shrinkGroup;
     public bool  IsActive    { get; private set; } = true;
     public bool  IsWarning   { get; private set; } = false;
@@ -33,6 +36,8 @@ public class Platform : MonoBehaviour
         _originalPosition = transform.position;
         _originalScale    = transform.localScale;
         _originalMaterials = platformRenderer.sharedMaterials;
+        _originalSize   = platformCollider.bounds.size;
+        _originalCenter = platformCollider.bounds.center;
     }
 
     // =============================================
@@ -64,33 +69,25 @@ public class Platform : MonoBehaviour
     }
 
     // =============================================
-    // Animation: Scale + Penguin Move (Map Băng)
+    // Animation: Scale + Penguin Move (Map Scale: Ice,...)
     // =============================================
-    
-    public async UniTask DeactivateScaleMove(
-        Vector3 targetScale,
-        Vector3 targetPos,
-        float   duration,
+    public async UniTask ShrinkScale(
+        Vector3                          targetScale,
+        float                            duration,
         IReadOnlyList<PenguinController> penguins,
-        HashSet<PenguinController> pushedPenguins,
-        LayerMask platformLayer,
-        CancellationToken token)
+        HashSet<PenguinController>       pushedPenguins,
+        CancellationToken                token)
     {
-        IsActive                 = false;
         ResetWarning();
-
-        // Push penguin đứng trên platform này
-        PushPenguinsOnThisPlatform(penguins, pushedPenguins, targetPos, duration, platformLayer, token);
-
-        await transform.DOScale(targetScale, duration)
-                .SetEase(Ease.InCubic)
-                .SetUpdate(true)
-                .ToUniTask(cancellationToken: token);
-
-        platformCollider.enabled = false;
-        platformRenderer.enabled = false;
-        transform.localScale     = _originalScale;
-        transform.position       = _originalPosition;
+        
+        // Push penguin trước khi scale
+        PushPenguinsOnEdge(penguins, pushedPenguins, targetScale, duration, token);
+        
+        await transform
+            .DOScale(targetScale, duration)
+            .SetEase(Ease.InSine)
+            .SetUpdate(true)
+            .ToUniTask(cancellationToken: token);
     }
 
     // =============================================
@@ -118,39 +115,45 @@ public class Platform : MonoBehaviour
     // =============================================
     // Animation: Penguin on platform
     // =============================================
-
-    private void PushPenguinsOnThisPlatform(
+    
+    private void PushPenguinsOnEdge(
         IReadOnlyList<PenguinController> penguins,
         HashSet<PenguinController>       pushedPenguins,
-        Vector3                          pushTarget,
+        Vector3                          targetScale,
         float                            duration,
-        LayerMask                        platformLayer,
         CancellationToken                token)
     {
+        float   margin     = 0.3f;
+        Vector3 center     = _originalCenter; 
+        Vector3 targetSize = GetTargetSize(targetScale);
+
+        float newMinX = center.x - targetSize.x * 0.5f;
+        float newMaxX = center.x + targetSize.x * 0.5f;
+        float newMinZ = center.z - targetSize.z * 0.5f;
+        float newMaxZ = center.z + targetSize.z * 0.5f;
+
         foreach (var penguin in penguins)
         {
-            if (penguin == null || !penguin.IsAlive || !penguin.gameObject.activeSelf)    continue;
-            if (pushedPenguins.Contains(penguin))  continue;
-            if (!IsOnThisPlatform(penguin, platformLayer))  continue;
+            if (penguin == null || !penguin.IsAlive || !penguin.gameObject.activeSelf) continue;
+            if (pushedPenguins.Contains(penguin)) continue;
+
+            Vector3 pos = penguin.Rigidbody.position;
+
+            bool outsideX = pos.x < newMinX || pos.x > newMaxX;
+            bool outsideZ = pos.z < newMinZ || pos.z > newMaxZ;
+
+            if (!outsideX && !outsideZ) continue;
 
             pushedPenguins.Add(penguin);
-            
-            Vector3 pushDir    = (pushTarget - penguin.Rigidbody.position).normalized;
-            Vector3 targetPos  = penguin.Rigidbody.position + pushDir * 2f;
-            targetPos.y        = penguin.Rigidbody.position.y;
+
+            Vector3 targetPos = new Vector3(
+                Mathf.Clamp(pos.x, newMinX + margin, newMaxX - margin),
+                pos.y,
+                Mathf.Clamp(pos.z, newMinZ + margin, newMaxZ - margin)
+            );
 
             PushPenguinSmooth(penguin, targetPos, duration, token).Forget();
         }
-    }
-
-    private bool IsOnThisPlatform(PenguinController penguin, LayerMask platformLayer)
-    {
-        Vector3 origin = penguin.Rigidbody.position + Vector3.up * 0.5f;
-
-        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 1f, platformLayer))
-            return hit.collider == platformCollider;
-
-        return false;
     }
 
     private static async UniTaskVoid PushPenguinSmooth(
@@ -164,7 +167,7 @@ public class Platform : MonoBehaviour
 
         await penguin.transform
             .DOMove(targetPos, duration)
-            .SetEase(Ease.InCubic)
+            .SetEase(Ease.InSine)
             .SetUpdate(true)
             .OnKill(() =>
             {
@@ -188,6 +191,7 @@ public class Platform : MonoBehaviour
         {
             IsActive  = IsActive,
             IsWarning = IsWarning,
+            Scale = transform.localScale
         };
     }
 
@@ -195,9 +199,11 @@ public class Platform : MonoBehaviour
     {
         DOTween.Kill(transform);
 
-        transform.localScale = _originalScale;
+        transform.localScale = snapshot.Scale;
         transform.position   = _originalPosition;
-
+        
+        GameLogger.Log(gameObject.name + " restored snapshot " + snapshot.IsActive);
+        
         IsActive = snapshot.IsActive;
         platformCollider.enabled = snapshot.IsActive;
         platformRenderer.enabled = snapshot.IsActive;
@@ -222,10 +228,41 @@ public class Platform : MonoBehaviour
 
         ResetWarning();
     }
+    
+    // Size
+    private Vector3 GetCurrentSize()
+    {
+        Vector3 ratio = new Vector3(
+            transform.localScale.x / _originalScale.x,
+            transform.localScale.y / _originalScale.y,
+            transform.localScale.z / _originalScale.z
+        );
+        return Vector3.Scale(_originalSize, ratio);
+    }
+    
+    private Vector3 GetTargetSize(Vector3 targetScale)
+    {
+        Vector3 ratio = new Vector3(
+            targetScale.x / _originalScale.x,
+            targetScale.y / _originalScale.y,
+            targetScale.z / _originalScale.z
+        );
+        return Vector3.Scale(_originalSize, ratio);
+    }
+    
+    #if UNITY_EDITOR
+    [Button("Find Ref")]
+    private void FindRef()
+    {
+        platformCollider = GetComponent<Collider>();
+        platformRenderer = GetComponent<MeshRenderer>();
+    }
+    #endif
 }
 
 public struct PlatformSnapshot
 {
     public bool IsActive;
     public bool IsWarning;
+    public Vector3 Scale;
 }

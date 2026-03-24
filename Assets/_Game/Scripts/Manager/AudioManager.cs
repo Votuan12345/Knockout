@@ -21,10 +21,11 @@ public class AudioManager : Singleton<AudioManager>
     public AudioClip sfxMove;
     public AudioClip sfxJump;
     public AudioClip sfxButton;
-    public AudioClip sfxCollectMoney;
-    public AudioClip sfxBoosterX2Money;
     public AudioClip sfxEffectCollected;
     public AudioClip sfxVictory;
+    public AudioClip sfxCollectCoins;
+    public AudioClip sfxLose;
+    public AudioClip buySFx;
     
     public PlayerData AudioData { get; private set; }
     public bool IsMusicOn { get; private set; }

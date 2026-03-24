@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 625c4fad7d87439796f101753d000e8b, type: 3}
   m_Name: Arrow_colorful_blue_1
   m_EditorClassIdentifier: 
-  id: a1
-  icon: {fileID: 0}
+  id: arrow_1
+  icon: {fileID: 21300000, guid: 5f6a379af355a2642a602d9fcb4d53c2, type: 3}
   background: {fileID: 0}
   type: 1
   adsToUnlock: 0

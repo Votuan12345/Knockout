@@ -13,9 +13,13 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabase;
     [SerializeField] private VibrationManager vibrationManager;
     
+#if UNITY_EDITOR
+    [SerializeField] private MapId _debugMapId = MapId.IceArena;
+#endif
+    
     public event Action<int> OnCoinChanged;
     
-    public MapId CurrentMapId { get; private set; } = MapId.ColorArena;
+    public MapId CurrentMapId { get; private set; } = MapId.IceArena;
     public PlayerData PlayerData { get; private set; }
     public VibrationManager VibrationManager => vibrationManager;
     
@@ -25,8 +29,12 @@ public class GameManager : Singleton<GameManager>
         DontDestroyOnLoad(gameObject);
         
         GameLogger.EnableLogging = enableLog;
+        
+#if UNITY_EDITOR
+        CurrentMapId = _debugMapId;
+#endif
     }
-
+    
     private void Start()
     {
         PlayerData = DataManager.Instance.PlayerData;

@@ -7,7 +7,7 @@ public class NpcArrowSkinManager : MonoBehaviour
     [SerializeField] private Renderer ren;
     [SerializeField] private List<Material> arrowSkinMaterials;
 
-    private void OnEnable()
+    private void Start()
     {
         RandomArrowSkin();
     }

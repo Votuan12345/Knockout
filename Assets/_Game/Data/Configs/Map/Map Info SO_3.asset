@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Map Info SO_3
   m_EditorClassIdentifier: 
   Id: 2
-  Thumbnail: {fileID: 21300000, guid: 69ba9d66ebabb2744817fc380cb5e102, type: 2}
+  Thumbnail: {fileID: 21300000, guid: f1dc81a98fc01f042bc70d3c784d5d74, type: 3}
+  Name: Map Color
   Description: 

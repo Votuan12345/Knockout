@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Arrow_neon_orange_9
   m_EditorClassIdentifier: 
   id: arrow_9
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c802ddca3a96fc7478ac24953ce624a7, type: 3}
   background: {fileID: 0}
   type: 1
   adsToUnlock: 1

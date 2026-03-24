@@ -60,7 +60,12 @@ public class NpcChaseState : NpcBaseState
 
     public override void OnExit()
     {
-        agent.ResetPath();
+        if (agent.isOnNavMesh)
+        {
+            agent.ResetPath();
+        }
+        
+        agent.velocity = Vector3.zero;
         animator.SetBool(IsMove, false);
     }
 }

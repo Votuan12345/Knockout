@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Map Info SO_2
   m_EditorClassIdentifier: 
   Id: 1
-  Thumbnail: {fileID: 21300000, guid: d92b3b4c0408dfc408174813a1dd3bf6, type: 2}
+  Thumbnail: {fileID: 21300000, guid: 9f9d0f8b1f1d84747b954446644c09fa, type: 3}
+  Name: Map Ice
   Description: 

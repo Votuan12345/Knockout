@@ -16,7 +16,6 @@ using UnityEngine.UI;
 
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI findingText; 
-    [SerializeField] private Image fillImg;
     [SerializeField] private List<Sprite> iconAvatar;
     
     [Header("Config")]
@@ -106,8 +105,7 @@ using UnityEngine.UI;
 
     private void UpdateText(int found)
     {
-        findingText.SetText(ZString.Concat(found, "/", totalPlayers));
-        fillImg.fillAmount = (float)found / totalPlayers;
+        findingText.SetText(ZString.Concat("Finding... ", found, "/", totalPlayers));
     }
 
     private void OnDisable()

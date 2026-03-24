@@ -47,11 +47,13 @@ public class WinUI : PopupUI
 
     private void OnClickClaimButton()
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxCollectCoins, 0.85f);
         Claim(rewardCount);
     }
 
     private void OnClickClaimx2Button()
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxCollectCoins, 0.85f);
         Claim(rewardCount * 2);
     }
 

@@ -154,9 +154,32 @@ public class NpcController : MonoBehaviour, ICharacterActor
         return targetsTemp[index];
     }
     
+    private void OnDisable()
+    {
+        CanAttack = true;
+
+        if(FSM.CurrentState == FSM.HitState)
+        {
+            hitReaction.EndHit();
+        }
+
+        FSM.ChangeState(FSM.IdleState);
+    }
+    
     [Button("Get State")]
     private void GetState()
     {
         Debug.Log("Get State: " + FSM.CurrentState.ToString());
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag(GameConst.WallTag))
+        {
+            if (FSM.CurrentState == FSM.HitState)
+            {
+                EndHit();
+            }
+        }
     }
 }

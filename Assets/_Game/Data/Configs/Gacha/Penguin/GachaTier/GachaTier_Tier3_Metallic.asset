@@ -20,7 +20,8 @@ MonoBehaviour:
   EggMaterials:
   - {fileID: 2100000, guid: a5a3fab74413db643ae8176202680c60, type: 2}
   BgTier: {fileID: 21300000, guid: 2e1ff0ac351e59e4fa4b30fdea1438c0, type: 3}
-  CoinCost: 0
+  LocalScale: {x: 1, y: 1, z: 1}
+  CoinCost: 600
   AdsCost: 3
   Items:
   - {fileID: 11400000, guid: 667f5ad412780c74e9dd8e881e5f4fca, type: 2}

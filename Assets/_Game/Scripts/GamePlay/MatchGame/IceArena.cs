@@ -1,9 +1,14 @@
 ﻿using Cysharp.Threading.Tasks;
 using System.Threading;
+using UnityEngine;
 
 public class IceArena : ArenaController
 {
-    private readonly RingShrinkStrategy _strategy = new();
+    [Header("Ice Shrink Config")]
+    [SerializeField] private float scaleReducePerTurn = 1f;
+    [SerializeField] private float minScale           = 0.1f;
+
+    private ScaleShrinkStrategy _strategy;
 
     public override void Init(
         ArenaShrinkSystem shrinkSystem,
@@ -11,16 +16,13 @@ public class IceArena : ArenaController
         Game.Penguin.PenguinController player)
     {
         base.Init(shrinkSystem, npcs, player);
+
+        _strategy = new ScaleShrinkStrategy(scaleReducePerTurn, minScale);
         _shrink.Init(platformGroup, _strategy);
     }
 
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
-        // if (turn % 2 == 1)
-        //     _shrink.WarningNextGroup();
-        // else
-        // await _shrink.ShrinkNext(_penguins, token);
-        
         await _shrink.ShrinkNext(_penguins, token);
     }
 }

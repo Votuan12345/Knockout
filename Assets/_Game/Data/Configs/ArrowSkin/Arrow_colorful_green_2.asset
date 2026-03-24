@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Arrow_colorful_green_2
   m_EditorClassIdentifier: 
   id: arrow_2
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: e979bed7a75eddb43b14f5e72be4dd66, type: 3}
   background: {fileID: 0}
   type: 1
   adsToUnlock: 1

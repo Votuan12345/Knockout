@@ -15,13 +15,14 @@ public class GachaOpenUI : MonoBehaviour
     [SerializeField] private MeshFilter eggMeshFilter;
     [SerializeField] private MeshRenderer eggRenderer;
     [SerializeField] private Button clickArea;
-    
+        
     [Header("Result")] 
     [SerializeField] private RectTransform penguinTransform;
     [SerializeField] private Image penguinImage;
     [SerializeField] private TextMeshProUGUI skinNameText;
     [SerializeField] private UIParticle confetti;
-
+    [SerializeField] private GameObject clickTxtObject;
+    
     [Header("Egg Spawn")] 
     [SerializeField] private Transform startPoint;
     [SerializeField] private Transform endPoint;
@@ -66,6 +67,7 @@ public class GachaOpenUI : MonoBehaviour
         penguinTransform.localScale = Vector3.zero;
         penguinTransform.gameObject.SetActive(false);
         skinNameText.gameObject.SetActive(false);
+        clickTxtObject.SetActive(false);
         eggTransform.gameObject.SetActive(true);
 
         // Setup penguin image
@@ -111,6 +113,7 @@ public class GachaOpenUI : MonoBehaviour
         
         // can click 
         _canClick = true;
+        clickTxtObject.SetActive(true);
         
         // animation egg rotate
         StartRotate();
@@ -184,7 +187,8 @@ public class GachaOpenUI : MonoBehaviour
             .ToUniTask(cancellationToken: token);
 
         eggTransform.gameObject.SetActive(false);
-
+        clickTxtObject.SetActive(false);
+        
         // Scale chim cánh cụt từ 0.1 → 1
         penguinTransform.gameObject.SetActive(true);
         penguinTransform.localScale = new Vector3(0.1f, 0.1f, 0.1f);

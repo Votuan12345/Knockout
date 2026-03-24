@@ -6,7 +6,7 @@ public class NpcModelSkinManager : MonoBehaviour
 {
     [SerializeField] private List<GameObject> models;
 
-    private void OnEnable()
+    private void Start()
     {
         int index = UnityEngine.Random.Range(0, models.Count);
 

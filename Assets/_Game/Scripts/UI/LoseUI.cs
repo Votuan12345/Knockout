@@ -30,6 +30,7 @@ public class LoseUI :PopupUI
     public override void Show(Action callback = null)
     {
         Time.timeScale = 0;
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxLose);
         base.Show(callback);
     }
 }

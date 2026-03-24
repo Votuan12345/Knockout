@@ -25,8 +25,9 @@ public class GachaShopUI : PopupUI
     private GachaTabType _currentTab = GachaTabType.Penguin;
 
     private HomeNavigator navigator;
-
+    private Vector2 _savedNormalized;
     private CameraRender cameraRender;
+    
     // =============================================
     // Init
     // =============================================
@@ -126,7 +127,12 @@ public class GachaShopUI : PopupUI
         else
         {
             var result = GachaManager.Instance.GachaByCoin(tier);
-            GameLogger.Log(result.IsSuccess);
+
+            if (result.IsSuccess)
+            {
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.buySFx);
+            }
+            
             HandleResult(result, tier.EggSprite, tier.EggMesh, tier.LocalScale, tier.EggMaterials);
         }
     }
@@ -159,7 +165,7 @@ public class GachaShopUI : PopupUI
                 });
             });
     }
-
+    
     private void HandleFail(GachaFailReason reason)
     {
         switch (reason)

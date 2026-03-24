@@ -47,15 +47,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicSource: {fileID: 6142630820733300972}
   sfxPoolSize: 10
-  bg: {fileID: 8300000, guid: 7661e4ff1c7272f4d8bc5a424d9fe8b1, type: 3}
+  bg: {fileID: 8300000, guid: 1c65d0b514cec1a4b88a36e0a41eb3d8, type: 3}
   sfxAttack: {fileID: 8300000, guid: c46561ea42c50774fa8114c515e230eb, type: 3}
   sfxHit: {fileID: 8300000, guid: f90422020c59d914cb6729d798487d14, type: 3}
   sfxMove: {fileID: 8300000, guid: de1251821b00eb443ad4c655a50defa6, type: 3}
   sfxJump: {fileID: 8300000, guid: 8cd1c58089ce5cc42a09f1a28045de12, type: 3}
   sfxButton: {fileID: 8300000, guid: 879c3b08b53c2564dbffcd59cb39104a, type: 3}
-  sfxCollectMoney: {fileID: 0}
-  sfxBoosterX2Money: {fileID: 0}
   sfxEffectCollected: {fileID: 0}
+  sfxVictory: {fileID: 8300000, guid: 95ba6d53fe1d0a24f86d4337135492ca, type: 3}
+  sfxCollectCoins: {fileID: 8300000, guid: aa3e48f154be67341883718b4faea825, type: 3}
+  sfxLose: {fileID: 8300000, guid: cef71583edcc1cb4faced6b6b506eaad, type: 3}
+  buySFx: {fileID: 8300000, guid: e0b864592bf8fbf4f8547ed07f426e0d, type: 3}
 --- !u!82 &6142630820733300972
 AudioSource:
   m_ObjectHideFlags: 0
