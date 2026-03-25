@@ -12,7 +12,7 @@ public interface IShrinkStrategy
         CancellationToken token);
 
     void Warning(PlatformGroup group);
-
+ 
     bool IsFinished(PlatformGroup group);
 
     void Reset();

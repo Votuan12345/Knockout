@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
@@ -7,17 +6,62 @@ using UnityEngine;
 
 public class PolarPortalsArena : ArenaController
 {
-    private readonly RandomShrinkStrategy _strategy = new(1);
+    [Header("Portal")]
+    [SerializeField] private PortalManager portalManager;
 
-    public override void Init(ArenaShrinkSystem shrinkSystem, IReadOnlyList<PenguinController> npcs, PenguinController player)
+    [Header("Shrink Config")]
+    [SerializeField] private int warningEveryTurn = 3;
+
+    private readonly CustomShrinkStrategy _strategy = new();
+    private int _turnCount = 0;
+
+    public override void Init(
+        ArenaShrinkSystem                shrinkSystem,
+        IReadOnlyList<PenguinController> npcs,
+        PenguinController                player)
     {
         base.Init(shrinkSystem, npcs, player);
+        _strategy.OnGroupDeactivated += OnGroupDeactivated;
+        _strategy.OnRestart += OnRestart;
         _shrink.Init(platformGroup, _strategy);
+        portalManager.Init();
     }
 
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
-        if (turn % 3 == 0)
+        _turnCount++;
+
+        if (_turnCount % warningEveryTurn == 1)
+        {
+            _shrink.WarningNextGroup();
+        }
+        else if (_turnCount % warningEveryTurn == 0)
+        {
             await _shrink.ShrinkNext(_penguins, token);
+        }
     }
+
+    // =============================================
+    // Khi 1 khu vực bị xóa → xóa portal thuộc khu vực đó
+    // =============================================
+
+    private void OnGroupDeactivated(int groupId)
+    {
+        var cts = new CancellationTokenSource();
+        portalManager.DeactivateGroup(groupId, cts.Token)
+            .ContinueWith(() => cts.Dispose())
+            .Forget();
+    }
+    
+    private void OnRestart()
+    {
+        portalManager.Restart();
+    }
+
+    private void OnDestroy()
+    {
+        _strategy.OnGroupDeactivated -= OnGroupDeactivated;
+        _strategy.OnRestart -= OnRestart;
+    }
+    
 }

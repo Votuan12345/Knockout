@@ -21,6 +21,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: fe0ee07b30bf84247a5d2c998c7532b4, type: 2}
   BgTier: {fileID: 21300000, guid: 2e1ff0ac351e59e4fa4b30fdea1438c0, type: 3}
   LocalScale: {x: 0.1369978, y: 0.06539963, z: 0.1369978}
+  LocalPosition: {x: 0, y: 15, z: 140.8}
   CoinCost: 1050
   AdsCost: 4
   Items:

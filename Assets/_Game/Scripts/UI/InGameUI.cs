@@ -17,7 +17,7 @@ public class InGameUI : PopupUI
     [SerializeField] private TextMeshProUGUI turnTxt;
     [SerializeField] private List<GameObject> characterPhaseListObjects = new List<GameObject>();
     [SerializeField] private PenguinUI penguinUI;
-    [SerializeField] private Button pauseButton;
+    //[SerializeField] private Button pauseButton;
     [SerializeField] private TextMeshProUGUI cointTxt;
     
     private WorldCounter worldCounter;
@@ -34,7 +34,7 @@ public class InGameUI : PopupUI
     {
         jumpButton.onClick.AddListener(inputHandler.OnJumpButtonClick);
         attackButton.onClick.AddListener(inputHandler.OnAttackButtonClick);
-        pauseButton.onClick.AddListener(() => GameplayUIManager.Instance.PauseUI.Show());
+        //pauseButton.onClick.AddListener(() => GameplayUIManager.Instance.PauseUI.Show());
 
         GameManager.Instance.OnCoinChanged += SetCoinTxt;
         
@@ -114,7 +114,7 @@ public class InGameUI : PopupUI
         isCountingDown = false;
     }
 
-    public void StopCountDown()
+    public void RestartUI()
     {
         countDownText.gameObject.SetActive(false);
         countDownText.SetText(string.Empty);
@@ -124,6 +124,18 @@ public class InGameUI : PopupUI
         
         ShowCharacterPhaseUI(true);
         ShowPlanUI(false);
+        
+        worldCounter.Stop();
+        isCountingDown = false;
+    }
+    
+    public void StopCountDown()
+    {
+        countDownText.gameObject.SetActive(false);
+        countDownText.SetText(string.Empty);
+        
+        turnTxt.SetText(string.Empty);
+        turnTxt.gameObject.SetActive(false);
         
         worldCounter.Stop();
         isCountingDown = false;

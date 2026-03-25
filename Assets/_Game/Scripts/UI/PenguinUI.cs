@@ -49,6 +49,8 @@ public class PenguinUI : MonoBehaviour
     {
         if (currentPower <= minPower) return;
         
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
+        
         currentPower = Mathf.Clamp(currentPower - 1, minPower, maxPower);
         GameplayManager.Instance.ChangeTier(currentPower);
         UpdateUI();
@@ -57,6 +59,8 @@ public class PenguinUI : MonoBehaviour
     private void OnClickTapToAdd()
     {
         if (currentPower >= maxPower) return;
+        
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
         
         currentPower = Mathf.Clamp(currentPower + 1, minPower, maxPower);
         GameplayManager.Instance.ChangeTier(currentPower);

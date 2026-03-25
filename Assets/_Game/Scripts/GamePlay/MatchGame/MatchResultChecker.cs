@@ -37,39 +37,25 @@ public class MatchResultChecker : MonoBehaviour
     [Button("Check Win/Lose")]
     private void HandleNpcDeath()
     {
-        bool allDead = true;
-        foreach (var npc in npcs)
-            if (npc.IsAlive) { allDead = false; break; }
 
-        if (allDead)
-        {
-            if (player.IsAlive)
-            {
-                OnResultChanged?.Invoke(MatchResult.PlayerWin);
-            }
-            else OnResultChanged?.Invoke(MatchResult.PlayerLose);
-        }
     }
     
     public MatchResult CheckResult()
     {
-        if (!player.IsAlive) return MatchResult.PlayerLose;
-
-        bool checkNpcDead = true;
-        
-        foreach (var npc in npcs)
+        if (!player.IsAlive)
         {
-            if(!npc.gameObject.activeSelf) continue;
-            
-            if (npc.IsAlive)
-            {
-                checkNpcDead = false;
-            }
-            else npc.gameObject.SetActive(false);
+            return MatchResult.PlayerLose;
         }
         
-        if(checkNpcDead)  return MatchResult.PlayerWin;
+        bool allDead = true;
+        foreach (var npc in npcs)
+            if (npc.IsAlive) { allDead = false; break; }
         
+        if (allDead)
+        {
+            return MatchResult.PlayerWin;
+        }
+
         return MatchResult.None;
     }
 

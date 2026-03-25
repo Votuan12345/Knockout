@@ -32,6 +32,7 @@ public class MapSelectUI : PopupUI
 
     private void HandleSelectMap(MapId mapId)
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
         GameManager.Instance.SetMapId(mapId);
         homeNavigator.GoToMatchmaking();
     }

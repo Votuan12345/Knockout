@@ -196,6 +196,7 @@ public class SkinPanel : PopupUI
 
     public override void Show(Action callback = null)
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_popup);
         base.Show(callback);
         cameraRender.ChangeChacterPreview();
         panel.SetActive(true);

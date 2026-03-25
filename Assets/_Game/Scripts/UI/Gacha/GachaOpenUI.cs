@@ -48,7 +48,7 @@ public class GachaOpenUI : MonoBehaviour
     // Show
     // =============================================
 
-    public void ShowGacha(GachaResult result, Sprite eggSprite, Mesh eggMesh, Vector3 localScale, Material[] materials,
+    public void ShowGacha(GachaResult result, Sprite eggSprite, Mesh eggMesh, Vector3 localScale, Vector3 localPosition, Material[] materials,
         System.Action onClose)
     {
         _result = result;
@@ -76,6 +76,7 @@ public class GachaOpenUI : MonoBehaviour
         eggMeshFilter.mesh = eggMesh;
         eggRenderer.sharedMaterials = materials;
         modeEgg.localScale = localScale * scaleModel;
+        modeEgg.transform.localPosition = localPosition;
         
         // Camera render
         //.Instance.ShowCameraRender(true);
@@ -103,13 +104,15 @@ public class GachaOpenUI : MonoBehaviour
             .SetUpdate(true)
             .SetEase(Ease.OutBack)
             .ToUniTask(cancellationToken: token);
-
+        
         // animation egg drop
         await eggTransform
             .DOMoveY(endPoint.transform.position.y, fallDuration)
             .SetUpdate(true)
             .SetEase(Ease.OutBack)
             .ToUniTask(cancellationToken: token);
+        
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_eggAppear);
         
         // can click 
         _canClick = true;
@@ -141,7 +144,8 @@ public class GachaOpenUI : MonoBehaviour
     private void OnClickScreen()
     {
         if (_isRevealed || !_canClick) return;
-
+        
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_eggHatch);
         _clickCount++;
 
         if (_clickCount < 3)
@@ -198,7 +202,8 @@ public class GachaOpenUI : MonoBehaviour
             .SetUpdate(true)
             .SetEase(Ease.OutBack)
             .ToUniTask(cancellationToken: token);
-
+        
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_tada);
         skinNameText.gameObject.SetActive(true);
 
         // Confetti

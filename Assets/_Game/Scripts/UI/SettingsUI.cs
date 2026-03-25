@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
@@ -62,7 +63,13 @@ public class SettingsUI : PopupUI
     {
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
     }
-    
+
+    public override void Show(Action callback = null)
+    {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_popup);
+        base.Show(callback);
+    }
+
     #region Callbacks
 
     private void OnSoundChanged(bool isOn)

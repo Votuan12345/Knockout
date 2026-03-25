@@ -2,8 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
+using Cysharp.Text;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,7 +16,9 @@ public class WinUI : PopupUI
     [SerializeField] private Button restartButton;
     [SerializeField] private Button claimButton;
     [SerializeField] private Button claimx2Button;
-    [SerializeField] private int rewardCount;
+    [SerializeField] private int rewardCount = 100;
+    [SerializeField] private GameObject rewardCountObject;
+    [SerializeField] private TextMeshProUGUI rewardCountText;
     
     private CancellationTokenSource cts;
 
@@ -29,10 +33,13 @@ public class WinUI : PopupUI
         restartButton.onClick.AddListener(OnClickRestartButton);
         claimButton.onClick.AddListener(OnClickClaimButton);
         claimx2Button.onClick.AddListener(OnClickClaimx2Button);
+        
+        rewardCountText.SetText(ZString.Concat("+", rewardCount));
     }
 
     private void OnClickHomeButton()
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
         Time.timeScale = 1;
         Hide();
         GameplayManager.Instance.ReturnToHome();
@@ -40,6 +47,7 @@ public class WinUI : PopupUI
 
     private void OnClickRestartButton()
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
         Time.timeScale = 1;
         Hide();
         GameplayUIManager.Instance.RestartGameUI();
@@ -47,13 +55,13 @@ public class WinUI : PopupUI
 
     private void OnClickClaimButton()
     {
-        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxCollectCoins, 0.85f);
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxCollectCoins, 0.7f);
         Claim(rewardCount);
     }
 
     private void OnClickClaimx2Button()
     {
-        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxCollectCoins, 0.85f);
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxCollectCoins, 0.7f);
         Claim(rewardCount * 2);
     }
 
@@ -61,6 +69,7 @@ public class WinUI : PopupUI
     {
         claimButton.gameObject.SetActive(false);
         claimx2Button.gameObject.SetActive(false);
+        rewardCountObject.SetActive(false);
         
         homeButton.gameObject.SetActive(true);
         restartButton.gameObject.SetActive(true);
@@ -74,6 +83,7 @@ public class WinUI : PopupUI
         Time.timeScale = 0;
         
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxVictory);
+        rewardCountObject.SetActive(true);
         claimButton.gameObject.SetActive(false);
         homeButton.gameObject.SetActive(false);
         restartButton.gameObject.SetActive(false);

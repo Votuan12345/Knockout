@@ -568,6 +568,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   forceMultiplier: 0.5
   minImpact: 1.5
+  isSound: 1
 --- !u!1001 &5404656919717404266
 PrefabInstance:
   m_ObjectHideFlags: 0

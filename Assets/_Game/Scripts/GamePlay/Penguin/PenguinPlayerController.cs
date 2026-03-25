@@ -13,5 +13,11 @@ namespace Game.Penguin
         {
             GameplayManager.Instance.OnTierChange -= force.SetTier;
         }
+
+        public override void Kill()
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_Water);
+            base.Kill();
+        }
     }
 }

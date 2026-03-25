@@ -17,6 +17,7 @@ public class ReviveUI : PopupUI
 
     private void OnClickNoThanksButton()
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
         Time.timeScale = 1;
         Hide();
         GameplayUIManager.Instance.OnReviveDecisionUI(false);
@@ -24,6 +25,7 @@ public class ReviveUI : PopupUI
 
     private void OnClickReviveButton()
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
         Time.timeScale = 1; 
         Hide();
         GameplayUIManager.Instance.OnReviveDecisionUI(true);

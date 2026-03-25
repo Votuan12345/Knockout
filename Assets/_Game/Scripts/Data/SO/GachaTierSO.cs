@@ -14,6 +14,7 @@ public class GachaTierSO : ScriptableObject
     public Material[] EggMaterials;
     public Sprite BgTier;
     public Vector3 LocalScale = new Vector3(1, 1, 1);
+    public Vector3 LocalPosition = new Vector3(0, 0, 0);
     
     [Header("Cost")]
     public int CoinCost;

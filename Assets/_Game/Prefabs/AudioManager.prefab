@@ -46,18 +46,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   musicSource: {fileID: 6142630820733300972}
+  musicMixer: {fileID: 24300002, guid: 21e40e94e221e244db4cc18899b5a5cb, type: 2}
   sfxPoolSize: 10
-  bg: {fileID: 8300000, guid: 1c65d0b514cec1a4b88a36e0a41eb3d8, type: 3}
+  bg:
+  - {fileID: 8300000, guid: 1c65d0b514cec1a4b88a36e0a41eb3d8, type: 3}
+  - {fileID: 8300000, guid: d47395a741ee82e4194034a1a1ddf2f0, type: 3}
+  sfxMixer: {fileID: 24300002, guid: 63d560aa9c5857240b0a9c743f3b8efb, type: 2}
   sfxAttack: {fileID: 8300000, guid: c46561ea42c50774fa8114c515e230eb, type: 3}
   sfxHit: {fileID: 8300000, guid: f90422020c59d914cb6729d798487d14, type: 3}
   sfxMove: {fileID: 8300000, guid: de1251821b00eb443ad4c655a50defa6, type: 3}
   sfxJump: {fileID: 8300000, guid: 8cd1c58089ce5cc42a09f1a28045de12, type: 3}
-  sfxButton: {fileID: 8300000, guid: 879c3b08b53c2564dbffcd59cb39104a, type: 3}
+  sfxButton: {fileID: 8300000, guid: 44ace02dd37d6c249ab46e03465090f9, type: 3}
   sfxEffectCollected: {fileID: 0}
   sfxVictory: {fileID: 8300000, guid: 95ba6d53fe1d0a24f86d4337135492ca, type: 3}
-  sfxCollectCoins: {fileID: 8300000, guid: aa3e48f154be67341883718b4faea825, type: 3}
   sfxLose: {fileID: 8300000, guid: cef71583edcc1cb4faced6b6b506eaad, type: 3}
+  sfxCollectCoins: {fileID: 8300000, guid: aa3e48f154be67341883718b4faea825, type: 3}
   buySFx: {fileID: 8300000, guid: e0b864592bf8fbf4f8547ed07f426e0d, type: 3}
+  openShopGachaSkinSfx: {fileID: 8300000, guid: 4249f438c8b02fb498de484959bb2057,
+    type: 3}
+  sfx_eggAppear: {fileID: 8300000, guid: 11bea46a1c2492042a62b733d12db53d, type: 3}
+  sfx_eggHatch: {fileID: 8300000, guid: 61e7e55edf928d141924790a042bb444, type: 3}
+  sfx_tada: {fileID: 8300000, guid: 4275eebf71430ca4da46f26c20b2b8b2, type: 3}
+  sfx_popup: {fileID: 8300000, guid: be907a5181d2d3d45952c1b0871fbbfe, type: 3}
+  sfx_MatchFound: {fileID: 8300000, guid: 53885837ba7c5f1478c356cd451e34df, type: 3}
+  sfx_Water: {fileID: 8300000, guid: 09d7a787e0010d64c930204c3537554a, type: 3}
+  sfx_bodyCollide: {fileID: 8300000, guid: 4928f3aff8ce67f4f97202256975e91c, type: 3}
 --- !u!82 &6142630820733300972
 AudioSource:
   m_ObjectHideFlags: 0

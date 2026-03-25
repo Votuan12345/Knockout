@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 475913211939349460}
   - component: {fileID: 5974922964758247246}
   - component: {fileID: 8805500456390107475}
-  m_Layer: 0
+  - component: {fileID: 3242826290791374942}
+  m_Layer: 13
   m_Name: Jelly
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27,13 +28,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2141866323444553169}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0.000000014901161, y: -0.103721894, z: -3.8991027}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalRotation: {x: -0.7069834, y: 0, z: 0, w: 0.7072302}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 80, y: 80, z: 80}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -89.98, y: 0, z: 0}
 --- !u!33 &475913211939349460
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -62,7 +63,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -987345549116471771, guid: 918143b0caf396c4894c0175a429c776, type: 3}
+  - {fileID: 2100000, guid: 5faaa5b406ddac54c9797435913c2dce, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -104,4 +105,17 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 0.0175
-  m_Center: {x: 0, y: 0.0000000027939673, z: 0.010849701}
+  m_Center: {x: 0, y: 0.0000000027939673, z: 0.007}
+--- !u!114 &3242826290791374942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2141866323444553169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5e04cc7a8714c2695b1b7ecee070d0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bounceForce: 12

@@ -40,6 +40,12 @@ public class NpcChaseState : NpcBaseState
             return;
         }
 
+        if (target == null)
+        {
+            sm.ChangeState(sm.IdleState);
+            return;
+        }
+        
         if (!target.gameObject.activeSelf)
         {
             sm.ChangeState(sm.IdleState);

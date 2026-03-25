@@ -15,6 +15,7 @@ public class LoseUI :PopupUI
 
     private void OnClickHomeButton()
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
         Time.timeScale = 1;
         Hide();
         GameplayManager.Instance.ReturnToHome();    
@@ -22,6 +23,7 @@ public class LoseUI :PopupUI
 
     private void OnClickRestartButton()
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
         Time.timeScale = 1;
         Hide();
         GameplayUIManager.Instance.RestartGameUI();

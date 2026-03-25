@@ -28,7 +28,7 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
 
     public void RestartGameUI()
     {
-        inGameUI.StopCountDown();
+        inGameUI.RestartUI();
         fadeUI.FadeIn(duration: 0.4f, onComplete: () =>
         {
             GameplayManager.Instance.SetUpRestartGame();

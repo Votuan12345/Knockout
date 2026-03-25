@@ -159,6 +159,8 @@ public class MatchGameController : MonoBehaviour
                 
                 await penguinPhase.RunTurn(_turn, _turnCts.Token);
                 await arena.OnTurnEnd(_turn, _turnCts.Token);
+                var result = resultChecker.CheckResult();
+                OnResultChanged(result);
             }
             catch (System.OperationCanceledException)
             {
@@ -214,15 +216,17 @@ public class MatchGameController : MonoBehaviour
     private async UniTask DoRevive(CancellationToken matchToken)
     {
         // delay 1 frame => top unitask
-        GameplayManager.Instance.SetDampingPenguinCamera(Vector3.zero);
         await UniTask.Yield(matchToken);
+        GameplayManager.Instance.SetDampingPenguinCamera(Vector3.zero);
         
         // Restore map
         arenaShrinkSystem.RestoreSnapshot();
 
         // Restore penguin
         RestorePenguinSnapshot();
-
+        
+        await UniTask.NextFrame(cancellationToken: matchToken);
+        
         // Reset state
         GameplayManager.Instance.ResetCameraPenguinCamera();
         _isReviving    = false;

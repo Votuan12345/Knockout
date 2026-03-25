@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System.Threading;
@@ -23,6 +24,9 @@ public class Platform : MonoBehaviour
     private Vector3 _originalSize;
     private Vector3 _originalCenter;
     
+    public event Action<Platform, PlatformSnapshot>  OnRestoreFromSnapshot;
+    
+    public Bounds GetCurrentBounds() => platformCollider.bounds;
     public int   ShrinkGroup => shrinkGroup;
     public bool  IsActive    { get; private set; } = true;
     public bool  IsWarning   { get; private set; } = false;
@@ -202,14 +206,14 @@ public class Platform : MonoBehaviour
         transform.localScale = snapshot.Scale;
         transform.position   = _originalPosition;
         
-        GameLogger.Log(gameObject.name + " restored snapshot " + snapshot.IsActive);
-        
         IsActive = snapshot.IsActive;
         platformCollider.enabled = snapshot.IsActive;
         platformRenderer.enabled = snapshot.IsActive;
 
         if (snapshot.IsWarning) ShowWarning();
         else                    ResetWarning();
+        
+        OnRestoreFromSnapshot?.Invoke(this, snapshot);
     }
 
     // =============================================

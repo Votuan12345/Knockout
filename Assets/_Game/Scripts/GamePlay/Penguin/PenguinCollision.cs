@@ -6,14 +6,15 @@ namespace Game.Penguin
     {
         [SerializeField] private float forceMultiplier = 0.5f;
         [SerializeField] private float minImpact = 1.5f;
-
-        private const float BALANCE_THRESHOLD = 0.45f;
+        [SerializeField] private bool isSound = false;
+        
+        private const float BALANCE_THRESHOLD = 0.5f;
         private const float mutipleImpact = 0.2f;
         private const float mutiplePush = 0.75f;
 
         private PenguinController _self;
         private Rigidbody _rb;
-
+        
         private void Awake()
         {
             _self = GetComponent<PenguinController>();
@@ -29,12 +30,17 @@ namespace Game.Penguin
             if (!collision.gameObject.TryGetComponent<PenguinController>(out var other))
                 return;
 
+            if (isSound)
+            {
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_bodyCollide);
+            }
+            
             if (_self.GetInstanceID() > other.GetInstanceID())
                 return;
-
+            
             float impact = collision.relativeVelocity.magnitude;
             if (impact < minImpact) return;
-
+        
             Rigidbody otherRb = other.Rigidbody;
 
             Vector3 collisionAxis = (_rb.position - otherRb.position);

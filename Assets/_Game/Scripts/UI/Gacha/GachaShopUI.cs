@@ -46,10 +46,21 @@ public class GachaShopUI : PopupUI
             foreach (var tab in tabs)
                 tab.OnTabClicked += SwitchTab;
         }
+        
+        // spawn 
+        var tiers = database.GetTiers(GachaTabType.Penguin);
+        
+        while (_tierUIs.Count < tiers.Count)
+        {
+            var ui = Instantiate(tierPrefab, scrollContent);
+            ui.OnGachaClicked += OnGachaClicked;
+            _tierUIs.Add(ui);
+        }
     }
 
     public override void Show(System.Action callback = null)
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.openShopGachaSkinSfx);
         cameraRender.ChangeGachaPreview();
         RefreshCoin();
         SwitchTab(_currentTab);
@@ -122,7 +133,7 @@ public class GachaShopUI : PopupUI
         if (isAds)
         {
             var result = GachaManager.Instance.GachaByAds(tier);
-            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.LocalScale, tier.EggMaterials);
+            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.LocalScale, tier.LocalPosition, tier.EggMaterials);
         }
         else
         {
@@ -133,11 +144,11 @@ public class GachaShopUI : PopupUI
                 AudioManager.Instance.PlaySFX(AudioManager.Instance.buySFx);
             }
             
-            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.LocalScale, tier.EggMaterials);
+            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.LocalScale, tier.LocalPosition, tier.EggMaterials);
         }
     }
 
-    private void HandleResult(GachaResult result, Sprite eggSprite, Mesh eggMesh, Vector3 localScale, Material[] eggMaterials)
+    private void HandleResult(GachaResult result, Sprite eggSprite, Mesh eggMesh, Vector3 localScale, Vector3 localPosition, Material[] eggMaterials)
     {
         if (!result.IsSuccess)
         {
@@ -155,13 +166,15 @@ public class GachaShopUI : PopupUI
             {
                 gachaContentPanel.gameObject.SetActive(false);
                 
-                gachaOpenUI.ShowGacha(result, eggSprite, eggMesh, localScale, eggMaterials, onClose: () =>
+                gachaOpenUI.ShowGacha(result, eggSprite, eggMesh, localScale, localPosition, eggMaterials, onClose: () =>
                 {
                     gachaContentPanel.gameObject.SetActive(true);
                     gachaContentPanel.DOScale(Vector3.one, 0.25f)
                         .SetUpdate(true)
                         .SetLink(gameObject)
                         .SetEase(Ease.OutBack);
+                    
+                    AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_popup);
                 });
             });
     }

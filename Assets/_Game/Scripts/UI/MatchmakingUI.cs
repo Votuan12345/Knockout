@@ -65,12 +65,15 @@ using UnityEngine.UI;
         _cts?.Cancel();
         _cts?.Dispose();
         _cts = new CancellationTokenSource();
-
-        RunMatchmaking(_cts.Token).Forget();
+        
+        var soundCts = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token);
+        RunMatchmaking(_cts.Token, soundCts).Forget();
     }
 
-    private async UniTaskVoid RunMatchmaking(CancellationToken token)
+    private async UniTaskVoid RunMatchmaking(CancellationToken token, CancellationTokenSource soundCts)
     {
+        PlaySfx(soundCts.Token).Forget();
+        
         playerSlots[0].SetFound();
         UpdateText(1);
         
@@ -97,12 +100,38 @@ using UnityEngine.UI;
             playerSlots[index].SetFound();
             UpdateText(++foundCount);
         }
-
+        
+        soundCts?.Cancel();
+        soundCts?.Dispose();
+        
         await UniTask.Delay(500, cancellationToken: token);
 
         SceneLoader.Instance.LoadScene(SceneId.Gameplay).Forget();
     }
 
+    private async UniTask PlaySfx(CancellationToken token)
+    {
+        int currentSfx = -1;
+        
+        while (!token.IsCancellationRequested)
+        {
+            try
+            {
+                var clip = AudioManager.Instance.sfx_MatchFound;
+                AudioManager.Instance.PlaySFX(clip);
+                currentSfx = AudioManager.Instance.CurrentSfxIndex;
+
+                int delayMs = Mathf.CeilToInt(clip.length * 1000f);
+                await UniTask.Delay(delayMs, ignoreTimeScale: true, cancellationToken: token);
+            }
+            catch (OperationCanceledException)
+            {
+                AudioManager.Instance.StopSfx(currentSfx);
+                break;
+            }
+        }
+    }
+    
     private void UpdateText(int found)
     {
         findingText.SetText(ZString.Concat("Finding... ", found, "/", totalPlayers));
