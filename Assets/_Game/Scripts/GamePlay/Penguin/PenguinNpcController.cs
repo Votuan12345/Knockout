@@ -99,7 +99,7 @@ namespace Game.Penguin
             
             try
             {
-                await UniTask.Delay(5000, cancellationToken: _deadCTS.Token);
+                await UniTask.Delay(2000, cancellationToken: _deadCTS.Token);
 
                 gameObject.SetActive(false);
             }

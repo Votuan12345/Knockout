@@ -3,23 +3,30 @@ using Game.Penguin;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 
 public enum MatchResult
 {
     None,
     PlayerWin,
-    PlayerLose
+    PlayerLose,
+    PlayerRevive
 }
 
 public class MatchResultChecker : MonoBehaviour
 {
     private readonly List<PenguinNpcController> npcs = new List<PenguinNpcController>();
     private PenguinPlayerController player;
-
+    private MatchGameController matchGameController;
+    
+    private CancellationTokenSource _checkCts;
+    
     public event Action<MatchResult> OnResultChanged;
     
-    public void Init(IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController)
+    public void Init(MatchGameController matchGameController, IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController)
     {
+        this.matchGameController = matchGameController;
         this.npcs.AddRange(penguinNpcs);
         this.player = penguinPlayerController;
         
@@ -28,39 +35,79 @@ public class MatchResultChecker : MonoBehaviour
         foreach (var npc in npcs)
             npc.OnDeath += HandleNpcDeath;
     }
-    
+
     private void HandlePlayerDeath()
     {
+        CancelPendingChecks();
         OnResultChanged?.Invoke(MatchResult.PlayerLose);
     }
     
     [Button("Check Win/Lose")]
     private void HandleNpcDeath()
     {
-
+        if (matchGameController.Result != MatchResult.None) return;
+        CheckWinCondition().Forget();
     }
     
-    public MatchResult CheckResult()
+    private async UniTaskVoid CheckWinCondition()
     {
+        var token = GetOrCreateCheckToken();
+
+        try
+        {
+            await UniTask.Delay(500, ignoreTimeScale: true, cancellationToken: token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        if (matchGameController.Result != MatchResult.None) return;
+        
+        GameLogger.Log("Check Win/Lose");
+        
         if (!player.IsAlive)
         {
-            return MatchResult.PlayerLose;
+            CancelPendingChecks();
+            OnResultChanged?.Invoke(MatchResult.PlayerLose);
+            return;
         }
-        
+
         bool allDead = true;
         foreach (var npc in npcs)
             if (npc.IsAlive) { allDead = false; break; }
-        
+
         if (allDead)
         {
-            return MatchResult.PlayerWin;
+            CancelPendingChecks();
+            OnResultChanged?.Invoke(MatchResult.PlayerWin);
         }
-
-        return MatchResult.None;
     }
 
+    private void CancelPendingChecks()
+    {
+        if (_checkCts != null)
+        {
+            _checkCts.Cancel();
+            _checkCts.Dispose();
+            _checkCts = null;
+        }
+    }
+
+    private CancellationToken GetOrCreateCheckToken()
+    {
+        if (_checkCts == null || _checkCts.IsCancellationRequested)
+        {
+            _checkCts?.Dispose();
+            _checkCts = new CancellationTokenSource();
+        }
+        return _checkCts.Token;
+    }
+    
     public void OnDisable()
     {
+        CancelPendingChecks();
+        
         player.OnDeath -= HandlePlayerDeath;
         foreach (var npc in npcs)
             npc.OnDeath -= HandleNpcDeath;
@@ -74,4 +121,5 @@ public class MatchResultChecker : MonoBehaviour
         
         player = FindObjectOfType<PenguinPlayerController>();
     }
+
 }

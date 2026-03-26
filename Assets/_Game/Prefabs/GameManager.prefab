@@ -26,7 +26,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4568322169877281908}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -51,6 +51,7 @@ MonoBehaviour:
   penguinSkinDatabase: {fileID: 11400000, guid: 00c84c04ed4dadb4088c0f77e55ac7ff,
     type: 2}
   vibrationManager: {fileID: 233010675796201373}
+  _debugMapId: 1
 --- !u!114 &233010675796201373
 MonoBehaviour:
   m_ObjectHideFlags: 0

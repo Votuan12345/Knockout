@@ -5,7 +5,7 @@ public class PenguinForceComponent : MonoBehaviour
 {
     [SerializeField] private PenguinForceConfig config;
     [SerializeField] private PenguinForceArrow arrow;
-    [SerializeField, Range(1, 9)] private int currentTier = 3;
+    [SerializeField] private int currentTier = 3;
 
     public int CurrentTier => currentTier;
     

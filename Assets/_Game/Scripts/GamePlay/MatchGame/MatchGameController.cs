@@ -36,6 +36,8 @@ public class MatchGameController : MonoBehaviour
     private PenguinSnapshot[]                   _npcSnapshots;
     private PenguinSnapshot                     _playerSnapshot;
     
+    public MatchResult Result => _pendingResult;
+    
     public void Initialize(ArenaController arena, IReadOnlyList<PenguinNpcController> penguinNpcs,
         PenguinPlayerController penguinPlayerController)
     {
@@ -46,7 +48,7 @@ public class MatchGameController : MonoBehaviour
         this.arena = arena;
         this.arena.Init(arenaShrinkSystem, penguinNpcs, penguinPlayerController);
         penguinPhase.Init(penguinNpcs, penguinPlayerController);
-        resultChecker.Init(penguinNpcs, penguinPlayerController);
+        resultChecker.Init(this, penguinNpcs, penguinPlayerController);
         resultChecker.OnResultChanged += OnResultChanged;
 
         foreach (var penguinNpcController in penguinNpcs)
@@ -65,6 +67,8 @@ public class MatchGameController : MonoBehaviour
         
         GameplayUIManager.Instance.InGameUI.StopCountDown();
         
+        GameLogger.Log("Result: " + result);
+        
         switch (result)
         {
             case MatchResult.PlayerLose:
@@ -72,7 +76,7 @@ public class MatchGameController : MonoBehaviour
                 {
                     _turnCts?.Cancel();
                     _reviveDecisionSource = new UniTaskCompletionSource();
-                    
+                    _pendingResult = MatchResult.PlayerRevive;
                     GameplayUIManager.Instance.ReviveUI.Show();
                 }
                 else
@@ -85,7 +89,7 @@ public class MatchGameController : MonoBehaviour
             
             case MatchResult.PlayerWin:
                 _pendingResult = result;
-                _turnCts.Cancel();
+                _turnCts?.Cancel();
                 _cts?.Cancel();
                 break;
         }
@@ -159,8 +163,6 @@ public class MatchGameController : MonoBehaviour
                 
                 await penguinPhase.RunTurn(_turn, _turnCts.Token);
                 await arena.OnTurnEnd(_turn, _turnCts.Token);
-                var result = resultChecker.CheckResult();
-                OnResultChanged(result);
             }
             catch (System.OperationCanceledException)
             {
@@ -203,6 +205,8 @@ public class MatchGameController : MonoBehaviour
             _cts?.Cancel();
         }
         
+        GameLogger.Log("Revive");
+        
         _reviveDecisionSource?.TrySetResult();
     }
 
@@ -215,6 +219,8 @@ public class MatchGameController : MonoBehaviour
     
     private async UniTask DoRevive(CancellationToken matchToken)
     {
+        GameLogger.Log("DORevive~!");
+        
         // delay 1 frame => top unitask
         await UniTask.Yield(matchToken);
         GameplayManager.Instance.SetDampingPenguinCamera(Vector3.zero);

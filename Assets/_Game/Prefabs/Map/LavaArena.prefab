@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 295306335995987583}
   - component: {fileID: 8575707702874030563}
   m_Layer: 0
-  m_Name: VolcanoArena
+  m_Name: LavaArena
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63,6 +63,7 @@ Transform:
   m_Children:
   - {fileID: 856314545136137482}
   - {fileID: 3993824846094646847}
+  - {fileID: 7957700281891046445}
   - {fileID: 5654047328248586444}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -445,6 +446,80 @@ Transform:
   m_Children: []
   m_Father: {fileID: 856314545136137482}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6026124742982429679
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 295306335995987583}
+    m_Modifications:
+    - target: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344791693994928969, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+        type: 3}
+      propertyPath: m_Name
+      value: LavaBoiling
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8e0e5213b0bb8a64ab70305755d0289e, type: 3}
+--- !u!4 &7957700281891046445 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4453627614271942594, guid: 8e0e5213b0bb8a64ab70305755d0289e,
+    type: 3}
+  m_PrefabInstance: {fileID: 6026124742982429679}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8984049157534361917
 PrefabInstance:
   m_ObjectHideFlags: 0

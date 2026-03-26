@@ -10,7 +10,7 @@ namespace Game.Penguin
         
         private const float BALANCE_THRESHOLD = 0.5f;
         private const float mutipleImpact = 0.2f;
-        private const float mutiplePush = 0.75f;
+        private const float mutiplePush = 0.7f;
 
         private PenguinController _self;
         private Rigidbody _rb;
@@ -56,7 +56,12 @@ namespace Game.Penguin
             float netForce = (selfMomentum - otherMomentum) * forceMultiplier;
             Vector3 selfForce;
             Vector3 otherForce;
-            
+
+            if (gameObject.CompareTag(GameConst.PlayerTag))
+            {
+                GameLogger.Log("V: " + collisionAxis);
+                
+            }
             if (Mathf.Abs(netForce) <= BALANCE_THRESHOLD)
             {
                 // //  Cân bằng → cả 2 bật ra đều nhau
@@ -80,6 +85,11 @@ namespace Game.Penguin
                 
                 otherRb.AddForce(otherForce, ForceMode.Impulse);
                 _rb.AddForce(selfForce, ForceMode.Impulse);
+
+                if (gameObject.CompareTag(GameConst.PlayerTag))
+                {
+                    GameLogger.Log("Self Win");
+                }
             }
             else
             {
@@ -92,6 +102,11 @@ namespace Game.Penguin
                 
                 _rb.AddForce(selfForce, ForceMode.Impulse);
                 otherRb.AddForce(otherForce, ForceMode.Impulse);
+
+                if (gameObject.CompareTag(GameConst.PlayerTag))
+                {
+                    GameLogger.Log("Other Win");
+                }
             }
         }
     }

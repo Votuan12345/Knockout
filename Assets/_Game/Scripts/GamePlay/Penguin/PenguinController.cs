@@ -58,6 +58,8 @@ namespace Game.Penguin
             if (!IsAlive)
                 return;
 
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_Water);
+            
             IsAlive = false;
 
             _rb.velocity = Vector3.zero;
