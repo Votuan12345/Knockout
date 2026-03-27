@@ -6,21 +6,21 @@ using UnityEngine;
 
 public class PolarPortalsArena : ArenaController
 {
-    [Header("Portal")]
-    [SerializeField] private PortalManager portalManager;
+    [Header("Portal")] [SerializeField] private PortalManager portalManager;
 
-    [Header("Shrink Config")]
-    [SerializeField] private int warningEveryTurn = 3;
+    [Header("Shrink Config")] [SerializeField]
+    private int warningEveryTurn = 3;
 
     private readonly CustomShrinkStrategy _strategy = new();
     private int _turnCount = 0;
 
     public override void Init(
-        ArenaShrinkSystem                shrinkSystem,
+        MatchGameController matchGameController,
+        ArenaShrinkSystem shrinkSystem,
         IReadOnlyList<PenguinController> npcs,
-        PenguinController                player)
+        PenguinController player)
     {
-        base.Init(shrinkSystem, npcs, player);
+        base.Init(matchGameController, shrinkSystem, npcs, player);
         _strategy.OnGroupDeactivated += OnGroupDeactivated;
         _strategy.OnRestart += OnRestart;
         _shrink.Init(platformGroup, _strategy);
@@ -30,14 +30,15 @@ public class PolarPortalsArena : ArenaController
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
         _turnCount++;
-
-        if (_turnCount % warningEveryTurn == 1)
+        
+        if (_turnCount == warningEveryTurn - 1)
         {
             _shrink.WarningNextGroup();
         }
-        else if (_turnCount % warningEveryTurn == 0)
+        else if (_turnCount == warningEveryTurn)
         {
             await _shrink.ShrinkNext(_penguins, token);
+            _turnCount = 0;
         }
     }
 
@@ -52,7 +53,7 @@ public class PolarPortalsArena : ArenaController
             .ContinueWith(() => cts.Dispose())
             .Forget();
     }
-    
+
     private void OnRestart()
     {
         portalManager.Restart();
@@ -63,5 +64,4 @@ public class PolarPortalsArena : ArenaController
         _strategy.OnGroupDeactivated -= OnGroupDeactivated;
         _strategy.OnRestart -= OnRestart;
     }
-    
 }

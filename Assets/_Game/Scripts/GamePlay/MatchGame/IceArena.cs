@@ -11,11 +11,12 @@ public class IceArena : ArenaController
     private ScaleShrinkStrategy _strategy;
 
     public override void Init(
+        MatchGameController matchGameController,
         ArenaShrinkSystem shrinkSystem,
         System.Collections.Generic.IReadOnlyList<Game.Penguin.PenguinController> npcs,
         Game.Penguin.PenguinController player)
     {
-        base.Init(shrinkSystem, npcs, player);
+        base.Init(matchGameController, shrinkSystem, npcs, player);
 
         _strategy = new ScaleShrinkStrategy(scaleReducePerTurn, minScale);
         _shrink.Init(platformGroup, _strategy);

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: 4
   Thumbnail: {fileID: 21300000, guid: ccfcb71b282c22a4faf80a03da334887, type: 3}
-  Name: Map Polar Portals
+  Name: Polar Portals
   Description: 

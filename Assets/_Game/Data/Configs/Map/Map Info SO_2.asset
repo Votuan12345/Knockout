@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: 1
   Thumbnail: {fileID: 21300000, guid: 9f9d0f8b1f1d84747b954446644c09fa, type: 3}
-  Name: Map Ice
+  Name: Frozen Island
   Description: 

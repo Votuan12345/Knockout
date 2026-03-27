@@ -17,3 +17,4 @@ MonoBehaviour:
   background: {fileID: 21300000, guid: a25cc9c6b66fe604babbd7f6cbe61071, type: 3}
   type: 2
   adsToUnlock: 1
+  canAdsUnlock: 0

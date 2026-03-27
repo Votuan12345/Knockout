@@ -64,19 +64,33 @@ public class PenguinPhase : MonoBehaviour
             p.RandomDirAndForce();
             p.ShowArrow(false);
         }
-        //await Countdown(5, token);
+        
+        Countdown(5, token).Forget();
         await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.TurnPlanning, 5f, 0f, turn);
     }
 
     private async UniTask ExecutePhase(CancellationToken token)
     {
         GameLogger.Log("Execute phase");
-
+        
+        await UniTask.Delay(500, cancellationToken: token);
+        
+        var tasks = new List<UniTask>();
+        
         foreach (var p in penguinNpcs)
         {
             if(!p.IsAlive) continue;
-            p.ShowArrow(true); 
-            p.ConfirmAndRotate();
+            tasks.Add(p.ConfirmAndRotate(token));
+        }
+        
+        await UniTask.WhenAll(tasks);
+        
+        await UniTask.Delay(250, cancellationToken: token);
+        
+        foreach (var p in penguinNpcs)
+        {
+            if(!p.IsAlive) continue;
+            p.ShowArrow(true);
         }
         
         await UniTask.Delay(2000, cancellationToken: token);
@@ -104,8 +118,9 @@ public class PenguinPhase : MonoBehaviour
     {
         for (int i = seconds; i > 0; i--)
         {
-            GameLogger.Log($"Turn countdown {i}");
             await UniTask.Delay(1000, cancellationToken: token);
+            
+            if(i <= 3) AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_counDown);
         }
     }
 }

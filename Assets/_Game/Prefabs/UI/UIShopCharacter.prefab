@@ -784,7 +784,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   panel: {fileID: 5420907207579747158}
-  main: {fileID: 4460180856044043053}
+  main: {fileID: 2135427168820262529}
   showDuration: 0.35
   hideDuration: 0.25
   animateOnHide: 0

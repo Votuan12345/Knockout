@@ -42,10 +42,12 @@ public class CustomShrinkStrategy : IShrinkStrategy
             tasks[i] = platforms[i].DeactivateSink(duration, token);
 
         int deactivatedGroup = _currentGroup;
-        await UniTask.WhenAll(tasks);
-
+        
         // Event Action
         OnGroupDeactivated?.Invoke(deactivatedGroup);
+        
+        await UniTask.WhenAll(tasks);
+        
         _currentGroup++;
     }
 

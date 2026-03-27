@@ -9,9 +9,9 @@ public class ColorArena : ArenaController
 {
     private readonly RandomShrinkStrategy _strategy = new(1);
 
-    public override void Init(ArenaShrinkSystem shrinkSystem, IReadOnlyList<PenguinController> npcs, PenguinController player)
+    public override void Init(MatchGameController matchGameController, ArenaShrinkSystem shrinkSystem, IReadOnlyList<PenguinController> npcs, PenguinController player)
     {
-        base.Init(shrinkSystem, npcs, player);
+        base.Init(matchGameController, shrinkSystem, npcs, player);
         _shrink.Init(platformGroup, _strategy);
     }
 

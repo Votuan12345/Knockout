@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 using Game.Penguin;
@@ -35,6 +36,10 @@ public class MatchGameController : MonoBehaviour
     private PenguinPlayerController             _penguinPlayer;
     private PenguinSnapshot[]                   _npcSnapshots;
     private PenguinSnapshot                     _playerSnapshot;
+
+    public event Action OnTakeSnapshot;
+    public event Action OnRevive;
+    public event Action OnRestartGame;
     
     public MatchResult Result => _pendingResult;
     
@@ -46,7 +51,7 @@ public class MatchGameController : MonoBehaviour
         _npcSnapshots  = new PenguinSnapshot[penguinNpcs.Count];
         
         this.arena = arena;
-        this.arena.Init(arenaShrinkSystem, penguinNpcs, penguinPlayerController);
+        this.arena.Init(this, arenaShrinkSystem, penguinNpcs, penguinPlayerController);
         penguinPhase.Init(penguinNpcs, penguinPlayerController);
         resultChecker.Init(this, penguinNpcs, penguinPlayerController);
         resultChecker.OnResultChanged += OnResultChanged;
@@ -130,7 +135,8 @@ public class MatchGameController : MonoBehaviour
         _turn = 0;
 
         arenaShrinkSystem.Restart();
-
+        OnRestartGame?.Invoke();
+        
         await penguinPhase.DisablePenguins();
 
         await characterPhase.Run(matchToken);
@@ -215,6 +221,8 @@ public class MatchGameController : MonoBehaviour
         await UniTask.Delay(2000, cancellationToken: matchToken);
         arenaShrinkSystem.TakeSnapshot();
         TakePenguinSnapshot();
+        
+        OnTakeSnapshot?.Invoke();
     }
     
     private async UniTask DoRevive(CancellationToken matchToken)
@@ -229,7 +237,7 @@ public class MatchGameController : MonoBehaviour
         arenaShrinkSystem.RestoreSnapshot();
 
         // Restore penguin
-        RestorePenguinSnapshot();
+        await RestorePenguinSnapshot(matchToken);
         
         await UniTask.NextFrame(cancellationToken: matchToken);
         
@@ -238,6 +246,8 @@ public class MatchGameController : MonoBehaviour
         _isReviving    = false;
         _pendingResult = MatchResult.None;
         _turn--;
+        
+        OnRevive?.Invoke();
     }
     
     #region Penguin Snapshot
@@ -263,16 +273,25 @@ public class MatchGameController : MonoBehaviour
         }
     }
     
-    private void RestorePenguinSnapshot()
+    private async UniTask RestorePenguinSnapshot(CancellationToken matchToken)
     {
         RestorePenguin(_penguinPlayer.Rigidbody, _playerSnapshot);
         _penguinPlayer.ReviveReset();
-
+        
         for (int i = 0; i < _npcs.Count; i++)
         {
             if(!_npcSnapshots[i].IsAlive)  continue;
             RestorePenguin(_npcs[i].Rigidbody, _npcSnapshots[i]);
             _npcs[i].ReviveReset();
+        }
+        
+        await UniTask.Yield(matchToken);
+        if (!_penguinPlayer.gameObject.activeSelf) _penguinPlayer.gameObject.SetActive(true);
+
+        for (int i = 0; i < _npcs.Count; i++)
+        {
+            if(!_npcSnapshots[i].IsAlive)  continue;
+            if(!_npcs[i].gameObject.activeSelf) _npcs[i].gameObject.SetActive(true);
         }
     }
 
@@ -280,9 +299,13 @@ public class MatchGameController : MonoBehaviour
     {
         rb.velocity        = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
+        rb.isKinematic = false;
+        
         rb.MovePosition(snap.Position);
         rb.MoveRotation(snap.Rotation);
     }
+    
+    
     #endregion
 
     private async UniTask HandleGameOver(MatchResult result, CancellationToken token)

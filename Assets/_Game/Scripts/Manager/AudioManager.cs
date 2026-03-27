@@ -40,6 +40,7 @@ public class AudioManager : Singleton<AudioManager>
     public AudioClip sfx_MatchFound;
     public AudioClip sfx_Water;
     public AudioClip sfx_bodyCollide;
+    public AudioClip sfx_counDown;
     
     public PlayerData AudioData { get; private set; }
     public bool IsMusicOn { get; private set; }

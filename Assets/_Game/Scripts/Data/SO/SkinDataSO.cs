@@ -15,13 +15,15 @@ public abstract class SkinDataSO : ScriptableObject
     [Header("Unlock")]
     [Tooltip("Number of ad views required to unlock. If 0, it's free.")]
     [SerializeField] private int adsToUnlock;
-
+    [SerializeField] private bool canAdsUnlock = true;
+    
     public string Id             => id;
     public Sprite Icon           => icon;
     public Sprite Background     => background;
     public int    AdsToUnlock    => adsToUnlock;
     public bool   IsFree         => adsToUnlock <= 0;
     public SkinType Type          => type;
+    public bool   CanAdsUnlock => canAdsUnlock;
     
     #if UNITY_EDITOR
     public void OnSetUp(string id, Sprite icon, Sprite background, SkinType type)

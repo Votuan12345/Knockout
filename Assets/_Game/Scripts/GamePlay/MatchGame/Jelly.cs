@@ -23,7 +23,8 @@ public class Jelly : MonoBehaviour
     {
         if (!collision.gameObject.TryGetComponent<PenguinController>(out var penguin)) return;
         if (!penguin.IsAlive) return;
-
+        
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_bodyCollide);
         Bounce(penguin, collision);
     }
 

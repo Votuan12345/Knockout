@@ -16,22 +16,24 @@ public class BubbleGumArena : ArenaController
     private ScaleShrinkStrategy _strategy;
 
     public override void Init(
-        ArenaShrinkSystem                        shrinkSystem,
-        IReadOnlyList<PenguinController>         npcs,
-        PenguinController                        player)
+        MatchGameController matchGameController,
+        ArenaShrinkSystem                shrinkSystem,
+        IReadOnlyList<PenguinController> npcs,
+        PenguinController                player)
     {
-        base.Init(shrinkSystem, npcs, player);
+        base.Init(matchGameController, shrinkSystem, npcs, player);
         _strategy = new ScaleShrinkStrategy(scaleReducePerTurn, minScale);
         _shrink.Init(platformGroup, _strategy);
         
-        jellySpawner.Init();
+        jellySpawner.Init(matchGameController, _penguins);
     }
 
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
-        await UniTask.WhenAll(
-            _shrink.ShrinkNext(_penguins, token),
-            jellySpawner.RandomizePositions(token)
-        );
+        await jellySpawner.HideAll(token);
+
+        await _shrink.ShrinkNext(_penguins, token);
+
+        await jellySpawner.ShowAtRandomPositions(token);
     }
 }

@@ -24,8 +24,6 @@ namespace Game.Penguin
         private Quaternion _targetRotation;
         private bool _isRotating;
         
-        private CancellationTokenSource _deadCTS;
-        
         // =============================================
         // Public API
         // =============================================
@@ -48,13 +46,19 @@ namespace Game.Penguin
 
             _chosenDirection = ChooseDirection();
         }
-
-        public void ConfirmAndRotate()
+        
+        
+        public async UniTask ConfirmAndRotate(CancellationToken token)
         {
-            if(_chosenDirection == Vector3.zero)  return;
-            
+            if (_chosenDirection == Vector3.zero) return;
+
             _targetRotation = Quaternion.LookRotation(_chosenDirection, Vector3.up);
-            _isRotating = true;
+            _isRotating     = true;
+            
+            await UniTask.WaitUntil(
+                () => !_isRotating,
+                cancellationToken: token
+            );
         }
 
         public Vector3 ChosenDirection => _chosenDirection;
@@ -82,38 +86,6 @@ namespace Game.Penguin
                 _rb.MoveRotation(_targetRotation);
                 _isRotating = false;
             }
-        }
-
-        public override void Kill()
-        {
-            base.Kill();
-            StartDeathSequence().Forget();
-        }
-
-        private async UniTaskVoid StartDeathSequence()
-        {
-            _deadCTS?.Cancel();
-            _deadCTS?.Dispose();
-            
-            _deadCTS = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
-            
-            try
-            {
-                await UniTask.Delay(2000, cancellationToken: _deadCTS.Token);
-
-                gameObject.SetActive(false);
-            }
-            catch (System.OperationCanceledException)
-            {
-            }
-        }
-
-        public override void ReviveReset()
-        {
-            base.ReviveReset();
-            _deadCTS?.Cancel();
-            _deadCTS?.Dispose();
-            _deadCTS = null;
         }
     }
 }
