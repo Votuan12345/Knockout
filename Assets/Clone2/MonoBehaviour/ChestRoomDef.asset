@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0e0bba91ad008f70e5450d85cd26263, type: 3}
+  m_Name: ChestRoomDef
+  m_EditorClassIdentifier:
+  startLevel: 3
+  everyXLevels: 5
+  numberOfChests: 9
+  keyCountPerLevel:
+    progression: 0000000001000000
+  rewardUnlocks:
+    progression:
+    - currencyRewardUnlocks:
+      - element: {fileID: 11400000, guid: 5e7e73f91b4dd424dbeab057c7d97836, type: 2}
+        weight: 4
+      - element: {fileID: 11400000, guid: a514b77c4b5f2034d91aa83b15d42b3b, type: 2}
+        weight: 6
+      - element: {fileID: 11400000, guid: c908b433677376d4ab9fc038694cb929, type: 2}
+        weight: 2
+      - element: {fileID: 11400000, guid: 6876bcebc86f13d4b876f09b79c48273, type: 2}
+        weight: 2
+      - element: {fileID: 11400000, guid: d05f0d1239c3324459fb4b0ef2d17a07, type: 2}
+        weight: 1
+      winBestRewardRatio: 1
+    - currencyRewardUnlocks:
+      - element: {fileID: 11400000, guid: 5e7e73f91b4dd424dbeab057c7d97836, type: 2}
+        weight: 4
+      - element: {fileID: 11400000, guid: a514b77c4b5f2034d91aa83b15d42b3b, type: 2}
+        weight: 6
+      - element: {fileID: 11400000, guid: c908b433677376d4ab9fc038694cb929, type: 2}
+        weight: 1
+      - element: {fileID: 11400000, guid: 6876bcebc86f13d4b876f09b79c48273, type: 2}
+        weight: 1
+      - element: {fileID: 11400000, guid: d05f0d1239c3324459fb4b0ef2d17a07, type: 2}
+        weight: 1
+      winBestRewardRatio: 0.05
+  gainedAttemptsOnRewardedAd: 3
+  rewardUnlocksAfterRV:
+    currencyRewardUnlocks:
+    - element: {fileID: 11400000, guid: 5e7e73f91b4dd424dbeab057c7d97836, type: 2}
+      weight: 1
+    - element: {fileID: 11400000, guid: a514b77c4b5f2034d91aa83b15d42b3b, type: 2}
+      weight: 3
+    - element: {fileID: 11400000, guid: c908b433677376d4ab9fc038694cb929, type: 2}
+      weight: 2
+    - element: {fileID: 11400000, guid: 6876bcebc86f13d4b876f09b79c48273, type: 2}
+      weight: 2
+    - element: {fileID: 11400000, guid: d05f0d1239c3324459fb4b0ef2d17a07, type: 2}
+      weight: 1
+    winBestRewardRatio: 0.7
+  gainedAttemptsOnRewardedAd_different: 1
+  rewardUnlocksAfterRV_different:
+    currencyRewardUnlocks:
+    - element: {fileID: 11400000, guid: 5e7e73f91b4dd424dbeab057c7d97836, type: 2}
+      weight: 1
+    - element: {fileID: 11400000, guid: a514b77c4b5f2034d91aa83b15d42b3b, type: 2}
+      weight: 3
+    - element: {fileID: 11400000, guid: c908b433677376d4ab9fc038694cb929, type: 2}
+      weight: 3
+    - element: {fileID: 11400000, guid: 6876bcebc86f13d4b876f09b79c48273, type: 2}
+      weight: 3
+    - element: {fileID: 11400000, guid: d05f0d1239c3324459fb4b0ef2d17a07, type: 2}
+      weight: 3
+    winBestRewardRatio: 0.2

@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c891ac98576a851562dbd0632f984f1f, type: 3}
+  m_Name: CurrencyReward_1000
+  m_EditorClassIdentifier:
+  currencies: 1000
+  thumbnail: {fileID: 21300000, guid: 5d6e17491dee62f4a93e51d4d3f2676e, type: 2}

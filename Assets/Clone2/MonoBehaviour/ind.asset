@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -732467153, guid: 1d8d4f62e02cf5437d84e87fb75e694a, type: 3}
+  m_Name: ind
+  m_EditorClassIdentifier:
+  language: 20
+  languageCode: ind
+  keys:
+    keys:
+    - retry
+    - play
+    - gameover
+    - collect
+    - enter_your_name
+    - your_name
+    - player
+    - tuto_swipe_to_turn
+    - rank_1
+    - rank_2
+    - rank_3
+    - rank_mod100__11_12_13
+    - rank_end_with_1
+    - rank_end_with_2
+    - rank_end_with_3
+    - rank_x
+    - settings_vibrations
+    - settings_audio
+    - settings_joystick
+    - settings_privacy
+    - settings_restore_purchase
+    - settings
+    - coming_soon
+    - no_thanks
+    - continue
+    - you_killed
+    - random_unlock
+    - free
+    - next_round
+    - round_number
+    - shop_tab_common
+    - shop_tab_rare
+    - shop_tab_legendary
+    - rewards
+    - use_now
+    - lvl_number
+    - confirm_back_title
+    - confirm_back_description
+    - while_away
+    - you_won
+    - collect_multiplied
+    - title_up_planks_count_start
+    - title_up_idle_short
+    - level_incremental
+    - lvl_max
+    - up_idle_value
+    - chest_room_more_unlocks
+    - chest_room_choose_cards
+    - missions_title
+    - missions_new
+    - mission_claim_reward
+    - mission_completed
+    - mission_next_in
+    - mission_complete_level
+    - mission_finish_first
+    - mission_collect_planks
+    - mission_collect_planks_level
+    - mission_build_bridge
+    - mission_build_bridge_level
+    - mission_boost_activation
+    - mission_boost_activation_level
+    - mission_hit_opponents
+    - mission_hit_opponents_level
+    - mission_steal
+    - mission_steal_level
+    - mission_buy_common
+    - mission_buy_rare
+    - mission_buy_legendary
+    - mission_player_skin
+    - mission_plank_skin
+    - mission_end_level
+    - mission_jumper_use
+    - mission_opponent_bridges
+    - mission_plank_unlock
+    - mission_change_name
+    - mission_jumps
+    - mission_jumps_level
+    - collect_coins
+    - chest_room_best_reward_teaser
+    values:
+    - COBA LAGI
+    - MAIN
+    - TAMAT
+    - AMBIL
+    - Masukkan namamu
+    - Namamu
+    - Pemain
+    - GESER UNTUK BERBELOK
+    - 1<sup>º</sup>
+    - 2<sup>º</sup>
+    - 3<sup>º</sup>
+    - '{0}<sup>º</sup>'
+    - '{0}<sup>º</sup>'
+    - '{0}<sup>º</sup>'
+    - '{0}<sup>º</sup>'
+    - '{0}<sup>º</sup>'
+    - Getaran
+    - Audio
+    - Joystick
+    - Kebijakan Privasi
+    - Pulihkan Pembelian
+    - Pengaturan
+    - SEGERA HADIR
+    - TIDAK, TRIMS
+    - LANJUTKAN
+    - Kamu menyingkirkan {0}!
+    - Buka acak
+    - GRATIS!
+    - PUTARAN BERIKUTNYA
+    - PUTARAN {0}/{1}
+    - UMUM
+    - LANGKA
+    - LEGENDARIS
+    - Hadiah
+    - Gunakan sekarang
+    - Lvl. {0}
+    - Kembali ke menu?
+    - Kemajuanmu akan hilang pada level saat ini.
+    - saat kamu pergi
+    - ANDA MENANG
+    - DAPATKAN X {0}
+    - PAPAN
+    - PENDAPATAN OFFLINE
+    - Lvl. {0}
+    - Lvl. MAKS
+    - '{0}<sprite name="coin">/h'
+    - BUKA {0} LEBIH
+    - Buka {0} peti
+    - Misi
+    - Misi baru
+    - DAPATKAN X {0}
+    - Misi selesai!
+    - Misi berikutnya di {0}:{1}:{2}
+    - Selesaikan {0} level
+    - Selesai pertama dalam {0} level
+    - Kumpulkan {0} papan
+    - Kumpulkan {0} papan dalam satu level
+    - Letakkan {0} papan
+    - Letakkan {0} papan dalam satu level
+    - Aktifkan penguat di jembatan {0} kali
+    - Aktifkan penguat di jembatan {0} kali dalam satu level
+    - Pukul {0} lawan
+    - Pukul {0} lawan dalam satu level
+    - Curilah {0} papan ke lawanmu
+    - Curilah {0} papan ke lawanmu dalam satu level
+    - Beli tampilan umum di toko ini
+    - Beli tampilan langka di toko ini
+    - Beli tampilan legendaris di toko ini
+    - Selesaikan {0} balapan dengan tampilan pemain ini
+    - Selesaikan {0} balapan dengan tampilan papan ini
+    - Capailah x15 {0} kali di akhir level
+    - Gunakan {0} pelompat
+    - Lari di atas {0} jembatan yang dibangun lawanmu
+    - Aktifkan {0} tampilan papan baru
+    - Ganti namamu di menu utama
+    - Lompat saat kamu kehabisan papan {0} kali
+    - Lompat saat kamu kehabisan papan {0} kali dalam satu level
+    - Kumpulkan {0} <sprite name = "coin">
+    - Imbalan Terbaik

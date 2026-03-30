@@ -82,7 +82,7 @@ public class MatchGameController : MonoBehaviour
                     _turnCts?.Cancel();
                     _reviveDecisionSource = new UniTaskCompletionSource();
                     _pendingResult = MatchResult.PlayerRevive;
-                    GameplayUIManager.Instance.ReviveUI.Show();
+                    ShowRevive(_cts.Token).Forget();
                 }
                 else
                 {
@@ -196,6 +196,12 @@ public class MatchGameController : MonoBehaviour
             await HandleGameOver(_pendingResult, CancellationToken.None);
     }
 
+    private async UniTask ShowRevive(CancellationToken matchToken)
+    {
+        await UniTask.Delay(1000, cancellationToken: matchToken);
+        GameplayUIManager.Instance.ReviveUI.Show();
+    }
+    
     // button call
     public void OnReviveDecision(bool acceptRevive)
     {

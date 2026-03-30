@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10f984a9d0b6ce6d7ec5feed1fa63f7a, type: 3}
+  m_Name: skateboard
+  m_EditorClassIdentifier:
+  purchaseCost: 999999999
+  premium: 0
+  thumbnail: {fileID: 21300000, guid: c6ac66874a6264345be3516e16540208, type: 2}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  bridgePrefab: {fileID: 114234497485460792, guid: f95697451bdfc844e806d06d59941249, type: 2}
+  stackPrefab: {fileID: 114244125102721172, guid: f79db7cb974c9bc4ea4c4a84064103d7, type: 2}
+  unlockAfterLevel: 100

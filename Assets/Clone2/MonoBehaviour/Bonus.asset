@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: daffb0eeda04a1cb814b5a7ac7d4b688, type: 3}
+  m_Name: Bonus
+  m_EditorClassIdentifier:
+  thumb: {fileID: 21300000, guid: 9762a36af8fca5149a947fe6e9b3a587, type: 2}
+  fogDistance: {fileID: 11400000, guid: ebef59a480397e2469c5d4b652cf4b21, type: 2}
+  skyPano: {fileID: 2800000, guid: 64aa47f8ec63f4a42b87a5f7bbdc3b63, type: 3}
+  fogColor: {r: 0, g: 0, b: 0, a: 1}
+  specialColors:
+  - id: ground
+    color: {r: 1, g: 1, b: 1, a: 1}
+    colorAdd: {r: 1, g: 1, b: 1, a: 1}
+    texture: {fileID: 2800000, guid: f05ac9ff21085d5458dffd6f792f7ed7, type: 3}
+    colorEmission: {r: 0.11414204, g: 0.29193607, b: 0.4245283, a: 1}
+    textureEmission: {fileID: 2800000, guid: f05ac9ff21085d5458dffd6f792f7ed7, type: 3}
+  - id: stars
+    color: {r: 1, g: 1, b: 1, a: 1}
+    colorAdd: {r: 1, g: 1, b: 1, a: 0}
+    texture: {fileID: 2800000, guid: edd01bd87b6dca7409ed8d34e8ac5741, type: 3}
+    colorEmission: {r: 0.063036054, g: 0, b: 0.1981132, a: 0}
+    textureEmission: {fileID: 2800000, guid: edd01bd87b6dca7409ed8d34e8ac5741, type: 3}
+  - id: walls
+    color: {r: 0, g: 0, b: 0, a: 0}
+    colorAdd: {r: 0, g: 0, b: 0, a: 0}
+    texture: {fileID: 2800000, guid: b4ed16a099f0ca345a51f1a86db2b345, type: 3}
+    colorEmission: {r: 0.6320754, g: 0.6320754, b: 0.6320754, a: 0}
+    textureEmission: {fileID: 2800000, guid: b4ed16a099f0ca345a51f1a86db2b345, type: 3}
+  specialPrefabs:
+  - id: deathFx
+    prefab: {fileID: 4930892554041086, guid: d9deb0d96da55e0488ee1ecbb0a1c421, type: 2}
+    offsetMin: {x: 0, y: 0, z: 0}
+    offsetMax: {x: 0, y: 0, z: 0}
+  hiddenElementsIds:
+  - wall
+  - ground_bottom
+  - water
+  fireAmbiance: {fileID: 0}

@@ -14,4 +14,110 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   searchId: 
   skinCollection:
-    items: []
+    items:
+    - id: Colorful_p_1
+      currentAdsWatched: 0
+    - id: Colorful_p_2
+      currentAdsWatched: 1
+    - id: Colorful_p_3
+      currentAdsWatched: 0
+    - id: Colorful_p_4
+      currentAdsWatched: 0
+    - id: Colorful_p_5
+      currentAdsWatched: 0
+    - id: Colorful_p_6
+      currentAdsWatched: 0
+    - id: Pastel_p_1
+      currentAdsWatched: 0
+    - id: Pastel_p_2
+      currentAdsWatched: 0
+    - id: Pastel_p_3
+      currentAdsWatched: 0
+    - id: Pastel_p_4
+      currentAdsWatched: 0
+    - id: Pastel_p_5
+      currentAdsWatched: 0
+    - id: Pastel_p_6
+      currentAdsWatched: 0
+    - id: Neon_p_1
+      currentAdsWatched: 0
+    - id: Neon_p_2
+      currentAdsWatched: 0
+    - id: Neon_p_3
+      currentAdsWatched: 0
+    - id: Neon_p_4
+      currentAdsWatched: 0
+    - id: Neon_p_5
+      currentAdsWatched: 0
+    - id: Neon_p_6
+      currentAdsWatched: 0
+    - id: Metallic_p_1
+      currentAdsWatched: 0
+    - id: Metallic_p_2
+      currentAdsWatched: 0
+    - id: Metallic_p_3
+      currentAdsWatched: 0
+    - id: Metallic_p_4
+      currentAdsWatched: 0
+    - id: Metallic_p_5
+      currentAdsWatched: 0
+    - id: Fruit_p_1
+      currentAdsWatched: 0
+    - id: Fruit_p_2
+      currentAdsWatched: 0
+    - id: Fruit_p_3
+      currentAdsWatched: 0
+    - id: Fruit_p_4
+      currentAdsWatched: 0
+    - id: Fruit_p_5
+      currentAdsWatched: 0
+    - id: Duck_p_1
+      currentAdsWatched: 0
+    - id: Duck_p_2
+      currentAdsWatched: 0
+    - id: Duck_p_3
+      currentAdsWatched: 0
+    - id: Duck_p_4
+      currentAdsWatched: 0
+    - id: Duck_p_5
+      currentAdsWatched: 0
+    - id: Ice Cream_p_1
+      currentAdsWatched: 0
+    - id: Ice Cream_p_2
+      currentAdsWatched: 0
+    - id: Ice Cream_p_3
+      currentAdsWatched: 0
+    - id: Ice Cream_p_4
+      currentAdsWatched: 0
+    - id: Ice Cream_p_5
+      currentAdsWatched: 0
+    - id: Job_p_1
+      currentAdsWatched: 0
+    - id: Job_p_2
+      currentAdsWatched: 0
+    - id: Job_p_3
+      currentAdsWatched: 0
+    - id: Job_p_4
+      currentAdsWatched: 0
+    - id: Job_p_5
+      currentAdsWatched: 0
+    - id: Dinosaur_p_1
+      currentAdsWatched: 0
+    - id: Dinosaur_p_2
+      currentAdsWatched: 0
+    - id: Dinosaur_p_3
+      currentAdsWatched: 0
+    - id: Dinosaur_p_4
+      currentAdsWatched: 0
+    - id: Dinosaur_p_5
+      currentAdsWatched: 0
+    - id: Hunter_p_1
+      currentAdsWatched: 0
+    - id: Hunter_p_2
+      currentAdsWatched: 0
+    - id: Hunter_p_3
+      currentAdsWatched: 0
+    - id: Hunter_p_4
+      currentAdsWatched: 0
+    - id: Hunter_p_5
+      currentAdsWatched: 0

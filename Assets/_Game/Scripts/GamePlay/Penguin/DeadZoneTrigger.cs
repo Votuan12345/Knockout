@@ -8,7 +8,7 @@ namespace Game.Penguin
         private void OnTriggerEnter(Collider other)
         {
             if (!other.TryGetComponent(out PenguinController penguin)) return;
-
+            
             penguin.Kill();
         }
     }

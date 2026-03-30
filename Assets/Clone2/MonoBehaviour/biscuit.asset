@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10f984a9d0b6ce6d7ec5feed1fa63f7a, type: 3}
+  m_Name: biscuit
+  m_EditorClassIdentifier:
+  purchaseCost: 999999999
+  premium: 0
+  thumbnail: {fileID: 21300000, guid: 7fb38a7697287254f902a1dbcc987085, type: 2}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  bridgePrefab: {fileID: 114270394610231446, guid: 3063ddce36b653546883e893090f1865, type: 2}
+  stackPrefab: {fileID: 114980929145205003, guid: 4e9bfd6bd4d6f304fa7b83d6c721f48a, type: 2}
+  unlockAfterLevel: 30

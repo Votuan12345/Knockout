@@ -98,4 +98,10 @@ public class GameManager : Singleton<GameManager>
         PlayerData.AddMoney(value);
         OnCoinChanged?.Invoke(value);
     }
+
+    public void RewardHitPenguin(int value)
+    {
+        PlayerData.AddMoney(value);
+        OnCoinChanged?.Invoke(value);
+    }
 }

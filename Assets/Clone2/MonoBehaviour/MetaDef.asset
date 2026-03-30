@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9721b3e8f85cfffc8751e8c69b2a537c, type: 3}
+  m_Name: MetaDef
+  m_EditorClassIdentifier:
+  freeCoinsRv: 1500
+  playerSkins:
+  - {fileID: 11400000, guid: 012811d11846688498127c50251a5343, type: 2}
+  - {fileID: 11400000, guid: 3a290adeedfe50e4b89f68366f35f231, type: 2}
+  - {fileID: 11400000, guid: 960f3f644e0ec884c95aa562bdd4f927, type: 2}
+  - {fileID: 11400000, guid: b2da30a1b0e379b4582d9bcac082f5d4, type: 2}
+  - {fileID: 11400000, guid: 335dfc1c740cc024c9d77e4bf2e25785, type: 2}
+  - {fileID: 11400000, guid: 9c8ad0e270189614fbb6e2a6811be9b1, type: 2}
+  - {fileID: 11400000, guid: 9f0746ac723e9584a82d2b2bfb327b33, type: 2}
+  - {fileID: 11400000, guid: 369fd6d962a4c494cafb40977dd74dd1, type: 2}
+  - {fileID: 11400000, guid: d8a2b8bcf0a20fd40b43cfc25c602995, type: 2}
+  - {fileID: 11400000, guid: b511b5b3ab92e91498c37aabf6ff5e3f, type: 2}
+  - {fileID: 11400000, guid: a9c631ad2ebcd8d41827fb332cfb8964, type: 2}
+  - {fileID: 11400000, guid: 88e4a967e0a291c4ca12c03b26af9b24, type: 2}
+  - {fileID: 11400000, guid: 40eeca0115f668d4b961a993bf0656d0, type: 2}
+  - {fileID: 11400000, guid: 7ec6b0be111d2ff43838fcbdacf4ea3c, type: 2}
+  - {fileID: 11400000, guid: fe73846a15f59f048b16282d028a8304, type: 2}
+  - {fileID: 11400000, guid: 66842f81edc03b34d865d9c8313ce71a, type: 2}
+  - {fileID: 11400000, guid: 7b08c7060ef08b04e9c7249aae16e145, type: 2}
+  - {fileID: 11400000, guid: c6c872b0b7c542f4d9818594876d669d, type: 2}
+  - {fileID: 11400000, guid: 139a86387beff8842828fe1c23c8b406, type: 2}
+  - {fileID: 11400000, guid: 2903821a1cffdd4468236e8206056513, type: 2}
+  - {fileID: 11400000, guid: 5ad39dad03ed3a94a86b1651819f60ba, type: 2}
+  - {fileID: 11400000, guid: ed5fb0dfb209ce844a235b427e1a0cd3, type: 2}
+  - {fileID: 11400000, guid: 3658d94f54f5d244ead9af8ae32e9d36, type: 2}
+  - {fileID: 11400000, guid: 1ce230acf092d0843a9a4590b15e80d6, type: 2}
+  - {fileID: 11400000, guid: e7e67f93bd48727478765035ea9e5fc7, type: 2}
+  - {fileID: 11400000, guid: 981ba84fece08e94e9381faeda755649, type: 2}
+  - {fileID: 11400000, guid: fa55569a8dd7b2e4dba3276b8f8a0ef8, type: 2}
+  - {fileID: 11400000, guid: ca9aedd4c0fa0f748be76726afd8ac66, type: 2}
+  - {fileID: 11400000, guid: f1ace47687d514c439c9d616b512c9ac, type: 2}
+  - {fileID: 11400000, guid: 2d2f9eab7c54a6a4986e652f0bf46f00, type: 2}
+  - {fileID: 11400000, guid: 2f6c1915371b4ce4094c68c3c1064389, type: 2}
+  - {fileID: 11400000, guid: 7d17ea8c78d0ce24080e58beab176c05, type: 2}
+  - {fileID: 11400000, guid: c5b1bfa33f48f0348b5bc8e1487d447e, type: 2}
+  - {fileID: 11400000, guid: fcb0aeeec2f82d54181e0e2f039a64be, type: 2}
+  - {fileID: 11400000, guid: 5b7ac3fb98f3cf245960a9b234b7eee4, type: 2}
+  - {fileID: 11400000, guid: ead26ddeed245174eae7cc6e65bbe785, type: 2}
+  - {fileID: 11400000, guid: a6b272a8a2cadd9439489820c798011e, type: 2}
+  - {fileID: 11400000, guid: 5392cf98d23a97a499a16df92148ac82, type: 2}
+  - {fileID: 11400000, guid: b77bb8c7f4270714c990c0c77bf0b8db, type: 2}
+  - {fileID: 11400000, guid: 85804b6b6f7d87640adf0859645050b5, type: 2}
+  - {fileID: 11400000, guid: dda904e15d9e2ff4ea6ba857e4da382e, type: 2}
+  - {fileID: 11400000, guid: 19b8350e65f13624aa2fc7fb9797ce83, type: 2}
+  - {fileID: 11400000, guid: dce76409ef7543e4fa4b76d1395b60e8, type: 2}
+  - {fileID: 11400000, guid: 35cb4d4c80acd684092a0396c8994bbb, type: 2}
+  - {fileID: 11400000, guid: 223528a061bca624b978071d630cfe3b, type: 2}
+  plankSkins:
+  - {fileID: 11400000, guid: b3c997ae228c7034b9d868bff8bbda72, type: 2}
+  - {fileID: 11400000, guid: b352900c5051f724a868910fae67e06a, type: 2}
+  - {fileID: 11400000, guid: d023320435391454fa3ee6b42fbbb040, type: 2}
+  - {fileID: 11400000, guid: e98a0b0dd3d6b034291d0e468432b044, type: 2}
+  - {fileID: 11400000, guid: 7083c11aea198f040b50c75dea98237f, type: 2}
+  - {fileID: 11400000, guid: 2648e27c2a2ee104a91e7093c4e7e92b, type: 2}
+  - {fileID: 11400000, guid: 8200fca7ee3fd6543994ab1e4575f966, type: 2}
+  - {fileID: 11400000, guid: 92ca60064d39a3e478573c2a0416cdf4, type: 2}
+  - {fileID: 11400000, guid: 3eb7918b66d921748b45dd89dd21fde2, type: 2}
+  - {fileID: 11400000, guid: d3276bb5efd924043871f6db0e533750, type: 2}
+  - {fileID: 11400000, guid: addca54ff0a89d94f8c5a2c58ef63db5, type: 2}
+  - {fileID: 11400000, guid: 29054ccc942729c45b02970bf9db0f68, type: 2}
+  - {fileID: 11400000, guid: f62bc3fda2c44d84faf057831e53c3e6, type: 2}
+  - {fileID: 11400000, guid: 64f2c4e11dfe212489d783d62c435198, type: 2}
+  - {fileID: 11400000, guid: cf173c48af20f2945a232ca49624edf3, type: 2}
+  - {fileID: 11400000, guid: c0c10694faae63640b2fc9bb5aef988b, type: 2}
+  gachaDef:
+    gachaCostPerRarity:
+    - rarity: 0
+      cost: 2500
+    - rarity: 1
+      cost: 5000
+    - rarity: 2
+      cost: 10000
+    - rarity: 3
+      cost: 20000
+    stepCount: 10
+    stepStartDuration: 0.1
+    stepIncDuration: 0.01
+  idleConf:
+    minIdleDurationSeconds: 3600
+    maxIdleDurationSeconds: 86400
+    rewardedVideoMultiplier: 2
+  upgradeableDef: {fileID: 11400000, guid: 1288bd475cfc01b48a9956ebf29bf572, type: 2}
+  chestRoomDef: {fileID: 11400000, guid: b3124ce52fd351545a12adb1c46ceac9, type: 2}

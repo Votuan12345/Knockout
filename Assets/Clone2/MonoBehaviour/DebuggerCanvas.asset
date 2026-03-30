@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045d869fbeba97e88c4f2780620afb8f, type: 3}
+  m_Name: DebuggerCanvas
+  m_EditorClassIdentifier:
+  screenPrefabs:
+  - {fileID: 114278121692054907, guid: d21d64f47d56e284f967f7fecb0a1813, type: 2}
+  - {fileID: 114516548375345813, guid: ca733ff5d1e09644daaccb448dc87a29, type: 2}
+  - {fileID: 114954527199812075, guid: b5d0592e7273fd8459bb7730cd66562a, type: 2}
+  - {fileID: 114011393267389368, guid: 6b329f072f9fd2e47be4e1f66022adc0, type: 2}
+  - {fileID: 114855520690970192, guid: fa05f9059738d4a40b47a94d3d7b649d, type: 2}
+  - {fileID: 114941410161193767, guid: 46d2d5123b73eee46badf3a221d2f133, type: 2}
+  - {fileID: 114235161973788506, guid: a7d8a1331eb5b2449b98b2b6f8eca146, type: 2}
+  - {fileID: 114324901732837300, guid: 0a490f93f7eda534494baae9e4960757, type: 2}
+  - {fileID: 114146622338522040, guid: de4d0659261fed0479e7abb9735098df, type: 2}
+  - {fileID: 114834312421096966, guid: 0d1ecf34423d48242be06f0d6d9b5bd0, type: 2}
+  - {fileID: 114439133150220741, guid: 5b9f5c4e75cc25d4ea72ed97a808b597, type: 2}
+  - {fileID: 114452216119160706, guid: bd2998391ae42044e9d90de2775ca7b6, type: 2}
+  - {fileID: 114252218566066546, guid: 0c90a78fef39d8d4a8dfa70432ce3d48, type: 2}

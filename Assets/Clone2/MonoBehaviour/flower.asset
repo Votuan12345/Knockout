@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10f984a9d0b6ce6d7ec5feed1fa63f7a, type: 3}
+  m_Name: flower
+  m_EditorClassIdentifier:
+  purchaseCost: 999999999
+  premium: 0
+  thumbnail: {fileID: 21300000, guid: 3ad939d6143be34498ce89582d4ac884, type: 2}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  bridgePrefab: {fileID: 114956571515758071, guid: 2ce07b1bf39d23b4a9c304eab0aaf55f, type: 2}
+  stackPrefab: {fileID: 114798036645895261, guid: 4598e5062b98d644185175ae0c9392a0, type: 2}
+  unlockAfterLevel: 20

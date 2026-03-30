@@ -26,7 +26,11 @@ public class NpcChaseState : NpcBaseState
         {
             sm.ChangeState(sm.IdleState);
         }
-        else agent.SetDestination(target.position);
+        else
+        {
+            agent.SetDestination(target.position);
+            agent.isStopped = false;
+        }
     }
 
     public override void OnUpdate()

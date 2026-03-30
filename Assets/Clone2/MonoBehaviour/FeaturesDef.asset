@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1132940742, guid: 1d8d4f62e02cf5437d84e87fb75e694a, type: 3}
+  m_Name: FeaturesDef
+  m_EditorClassIdentifier:
+  features:
+  - id: Boost_On_Bridge
+    defaultOn: 1
+    modifierCohort:
+    - cohort: No_Boost_On_Bridge
+      onModifier: 0
+    - cohort: Tournament
+      onModifier: 1
+  - id: Final_Momentum
+    defaultOn: 1
+    modifierCohort:
+    - cohort: No_Final_Momentum
+      onModifier: 0
+  - id: Final_Momentum_1st_Only
+    defaultOn: 1
+    modifierCohort:
+    - cohort: Final_Momentum_All
+      onModifier: 0
+  - id: Variable_Ai_Count
+    defaultOn: 1
+    modifierCohort:
+    - cohort: Fixed_Ai_Count
+      onModifier: 0
+  - id: Boosts
+    defaultOn: 1
+    modifierCohort:
+    - cohort: NoBoostsAndObstacles
+      onModifier: 0
+  - id: Obstacles
+    defaultOn: 1
+    modifierCohort:
+    - cohort: NoBoostsAndObstacles
+      onModifier: 0
+  - id: Plank_Skins
+    defaultOn: 1
+    modifierCohort:
+    - cohort: No_Plank_Skins
+      onModifier: 0
+  - id: Sound_Default_On
+    defaultOn: 1
+    modifierCohort:
+    - cohort: Sound_Default_Off
+      onModifier: 0
+  - id: Incremental_Upgrades
+    defaultOn: 1
+    modifierCohort:
+    - cohort: No_Incremental_Upgrades
+      onModifier: 0
+  - id: Offline_Earnings
+    defaultOn: 1
+    modifierCohort:
+    - cohort: No_Incremental_Upgrades
+      onModifier: 1
+  - id: Collect_Multiply
+    defaultOn: 1
+    modifierCohort:
+    - cohort: No_Collect_Multiply
+      onModifier: 0
+  - id: Random_Planks_Scale
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Random_Planks_Scale
+      onModifier: 1
+  - id: Decrement_RV_Mult
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Decrement_RV_Mult
+      onModifier: 1
+  - id: Tournament
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Tournament
+      onModifier: 1
+  - id: Ranking_Bar
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Ranking_Bar
+      onModifier: 1
+  - id: Opponents_Arrows
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Opponents_Arrows
+      onModifier: 1
+  - id: Chest_Room
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Chest_Room_Different_Chances_After_RV_v1.13
+      onModifier: 1
+  - id: Daily_Mission
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Daily_Mission_v1.12
+      onModifier: 1
+  - id: Missions_Notif
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Daily_Mission_v1.12
+      onModifier: 1
+  - id: Vertical_Path
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Vertical_Path_v1.13
+      onModifier: 1
+    - cohort: Plank_Height_Input_v1.14
+      onModifier: 1
+  - id: Chest_Room_Different_Chances_After_RV
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Chest_Room_Different_Chances_After_RV_v1.13
+      onModifier: 1
+  - id: Bonus_Level
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Bonus_Level_v1.14
+      onModifier: 1
+  - id: Plank_Height_Input
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Plank_Height_Input_v1.14
+      onModifier: 1
+  - id: Final_Momentum_Machine
+    defaultOn: 0
+    modifierCohort:
+    - cohort: Final_Momentum_Machine_v1.14
+      onModifier: 1

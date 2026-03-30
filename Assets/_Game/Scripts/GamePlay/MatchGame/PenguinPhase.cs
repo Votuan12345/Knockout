@@ -11,6 +11,8 @@ public class PenguinPhase : MonoBehaviour
     private readonly List<PenguinNpcController> penguinNpcs = new List<PenguinNpcController>();
     private PenguinPlayerController penguinPlayerController;
 
+    private const int countDown = 7;
+    
     public void Init(IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController)
     {
         this.penguinNpcs.AddRange(penguinNpcs);
@@ -58,15 +60,18 @@ public class PenguinPhase : MonoBehaviour
     {
         GameLogger.Log("Planning phase");
         penguinPlayerController.ShowArrow(true);
+        penguinPlayerController.ResetHit();
+        
         foreach (var p in penguinNpcs)
         {
             if(!p.IsAlive) continue;
             p.RandomDirAndForce();
             p.ShowArrow(false);
+            p.ResetHit();
         }
         
-        Countdown(5, token).Forget();
-        await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.TurnPlanning, 5f, 0f, turn);
+        Countdown(countDown, token).Forget();
+        await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.TurnPlanning, countDown, 0f, turn);
     }
 
     private async UniTask ExecutePhase(CancellationToken token)

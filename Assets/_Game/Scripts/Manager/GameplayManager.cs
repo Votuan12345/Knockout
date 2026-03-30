@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using System.Threading;
 using Cinemachine;
 using Game.Camera;
 
@@ -12,6 +13,8 @@ public class GameplayManager : Singleton<GameplayManager>
     [SerializeField] private MatchGameController matchGameController;
     [SerializeField] private MapManager mapManager;
     [SerializeField] private CinemachineVirtualCamera cameraPenguin;
+    [SerializeField] private List<SplashEffectInfo> splashEffects;
+    [SerializeField] private Transform splashEffectParent;
     
     public event Action<int> OnTierChange;
     
@@ -20,6 +23,8 @@ public class GameplayManager : Singleton<GameplayManager>
     
     private Vector3 _oldDampingCameraPenguin;
     private Cinemachine3rdPersonFollow _penguinFollow;
+    
+    private ObjectPool<GameObject> _objectPool;
     
     private void Start()
     {
@@ -30,6 +35,13 @@ public class GameplayManager : Singleton<GameplayManager>
         _penguinFollow = cameraPenguin.GetCinemachineComponent<Cinemachine3rdPersonFollow>();
 
         _oldDampingCameraPenguin = _penguinFollow.Damping;
+        
+        var splashEffect = splashEffects.Find(x => x.MapId == GameManager.Instance.CurrentMapId).SplashEffect;
+
+        if (splashEffect != null)
+        {
+            _objectPool = new ObjectPool<GameObject>(splashEffect, splashEffectParent, 2);
+        }
     }
     
     public void ChangeTier(int tier)
@@ -66,4 +78,20 @@ public class GameplayManager : Singleton<GameplayManager>
     {
         _penguinFollow.Damping = _oldDampingCameraPenguin;
     }
+
+    public GameObject ShowSplashEffect(Vector3 position)
+    {
+        if (_objectPool == null) return null;
+        var splashEffect = _objectPool.Get();
+        splashEffect.transform.position = position;
+        
+        return splashEffect;
+    }
+
+    public void HideSplashEffect(GameObject splashEffect)
+    {
+        _objectPool.Release(splashEffect);
+    }
 }
+
+

@@ -87,5 +87,21 @@ namespace Game.Penguin
                 _isRotating = false;
             }
         }
+
+        public override void Kill()
+        {
+            if (WasRecentlyHit() && LastAttacker != null && IsAlive)
+            {
+                if (LastAttacker.CompareTag(GameConst.PlayerTag))
+                {
+                    //GameManager.Instance.RewardHitPenguin(15);
+                    GameplayUIManager.Instance.ShowRewardPopup();
+                    
+                    GameLogger.Log(gameObject.name + " Reward Killed");
+                }
+            }
+            
+            base.Kill();
+        }
     }
 }

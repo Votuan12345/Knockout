@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -732467153, guid: 1d8d4f62e02cf5437d84e87fb75e694a, type: 3}
+  m_Name: ru
+  m_EditorClassIdentifier:
+  language: 30
+  languageCode: ru
+  keys:
+    keys:
+    - retry
+    - play
+    - gameover
+    - collect
+    - enter_your_name
+    - your_name
+    - player
+    - tuto_swipe_to_turn
+    - rank_1
+    - rank_2
+    - rank_3
+    - rank_mod100__11_12_13
+    - rank_end_with_1
+    - rank_end_with_2
+    - rank_end_with_3
+    - rank_x
+    - settings_vibrations
+    - settings_audio
+    - settings_joystick
+    - settings_privacy
+    - settings_restore_purchase
+    - settings
+    - coming_soon
+    - no_thanks
+    - continue
+    - you_killed
+    - random_unlock
+    - free
+    - next_round
+    - round_number
+    - shop_tab_common
+    - shop_tab_rare
+    - shop_tab_legendary
+    - rewards
+    - use_now
+    - lvl_number
+    - confirm_back_title
+    - confirm_back_description
+    - while_away
+    - you_won
+    - collect_multiplied
+    - title_up_planks_count_start
+    - title_up_idle_short
+    - level_incremental
+    - lvl_max
+    - up_idle_value
+    - chest_room_more_unlocks
+    - chest_room_choose_cards
+    - missions_title
+    - missions_new
+    - mission_claim_reward
+    - mission_completed
+    - mission_next_in
+    - mission_complete_level
+    - mission_finish_first
+    - mission_collect_planks
+    - mission_collect_planks_level
+    - mission_build_bridge
+    - mission_build_bridge_level
+    - mission_boost_activation
+    - mission_boost_activation_level
+    - mission_hit_opponents
+    - mission_hit_opponents_level
+    - mission_steal
+    - mission_steal_level
+    - mission_buy_common
+    - mission_buy_rare
+    - mission_buy_legendary
+    - mission_player_skin
+    - mission_plank_skin
+    - mission_end_level
+    - mission_jumper_use
+    - mission_opponent_bridges
+    - mission_plank_unlock
+    - mission_change_name
+    - mission_jumps
+    - mission_jumps_level
+    - collect_coins
+    - chest_room_best_reward_teaser
+    values:
+    - ПОВТОРИТЬ
+    - ИГРАТЬ
+    - ИГРА ЗАКОНЧЕНА
+    - ПОЛУЧИТЬ
+    - Введите свое имя
+    - Ваше имя
+    - Игрок
+    - ПРОВЕДИТЕ ПО ЭКРАНУ, ЧТОБЫ ПОВЕРНУТЬ
+    - 1<sup>ый</sup>
+    - 2<sup>ой</sup>
+    - 3<sup>ий</sup>
+    - '{0}<sup>й</sup>'
+    - '{0}<sup>й</sup>'
+    - '{0}<sup>й</sup>'
+    - '{0}<sup>й</sup>'
+    - '{0}<sup>й</sup>'
+    - Вибрация
+    - Звук
+    - Джойстик
+    - Политика конфиденциальности
+    - Восстановить покупки
+    - Настройки
+    - СКОРО БУДЕТ
+    - НЕТ, СПАСИБО
+    - ПРОДОЛЖИТЬ
+    - Ты убил {0}!
+    - Случайная разблокировка
+    - БЕСПЛАТНО!
+    - СЛЕДУЮЩИЙ РАУНД
+    - РАУНД {0}/{1}
+    - ОБЫЧНЫЕ
+    - РЕДКИЕ
+    - ЛЕГЕНДАРНЫЕ
+    - Награды
+    - Использовать
+    - Ур. {0}
+    - Вернуться в меню?
+    - Вы потеряете все достижения этого уровня.
+    - пока вас не было
+    - ВЫ ВЫИГРАЛИ
+    - ПОЛУЧИТЬ X{0}
+    - Доски
+    - ОПЛАТА ЗА ВРЕМЯ ВНЕ ИГРЫ
+    - Ур. {0}
+    - МАКСИМУМ
+    - '{0}<sprite name="coin">. время'
+    - ОТКРЫТЬ {0} ЕЩЕ
+    - Открыть {0} сундуков
+    - Миссии
+    - Новые миссии
+    - Получить
+    - Миссия выполнена!
+    - Следующие миссии через {0}:{1}:{2}
+    - Пройдите {0} ур.
+    - Финишировать первым в {0} уровнях
+    - Собрать {0} досок
+    - Собрать {0} досок на одном уровне
+    - Положить {0} досок
+    - Положить {0} досок на одном уровне
+    - Активировать усиление на мосту {0} раз
+    - Активировать усиление на мосту {0} раз на одном уровне
+    - Ударить {0}оппонентов
+    - Ударить {0}оппонентов на одном уровне
+    - Украсть {0} досок своим противникам
+    - Украсть {0} досок своим противникам на одном уровне
+    - Купить в магазине обычный скин
+    - Купить в магазине редкий скин
+    - Купить в магазине легендарный скин
+    - Завершить {0} гонку с этим скином игрока
+    - Завершить {0} гонку с этим скином доски
+    - Достичь x15 {0} раз в конце уровня
+    - Использовать {0} прыгунов
+    - Бежать на {0} мостов, созданных оппонентами
+    - Разблокировать {0} новых скинов досок
+    - Изменить свое имя в главном меню
+    - Прыгать, когда заканчиваются доски {0} раз
+    - Прыгать, когда заканчиваются доски {0} раз на одном уровне
+    - Получить {0}<sprite name="coin">
+    - Лучшая награда

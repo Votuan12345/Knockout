@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -732467153, guid: 1d8d4f62e02cf5437d84e87fb75e694a, type: 3}
+  m_Name: en
+  m_EditorClassIdentifier:
+  language: 10
+  languageCode: en
+  keys:
+    keys:
+    - retry
+    - play
+    - gameover
+    - collect
+    - enter_your_name
+    - your_name
+    - player
+    - tuto_swipe_to_turn
+    - rank_1
+    - rank_2
+    - rank_3
+    - rank_mod100__11_12_13
+    - rank_end_with_1
+    - rank_end_with_2
+    - rank_end_with_3
+    - rank_x
+    - settings_vibrations
+    - settings_audio
+    - settings_joystick
+    - settings_privacy
+    - settings_restore_purchase
+    - settings
+    - coming_soon
+    - no_thanks
+    - continue
+    - you_killed
+    - random_unlock
+    - free
+    - next_round
+    - round_number
+    - shop_tab_common
+    - shop_tab_rare
+    - shop_tab_legendary
+    - rewards
+    - use_now
+    - lvl_number
+    - confirm_back_title
+    - confirm_back_description
+    - while_away
+    - you_won
+    - collect_multiplied
+    - title_up_planks_count_start
+    - title_up_idle_short
+    - level_incremental
+    - lvl_max
+    - up_idle_value
+    - chest_room_more_unlocks
+    - chest_room_choose_cards
+    - missions_title
+    - missions_new
+    - mission_claim_reward
+    - mission_completed
+    - mission_next_in
+    - mission_complete_level
+    - mission_finish_first
+    - mission_collect_planks
+    - mission_collect_planks_level
+    - mission_build_bridge
+    - mission_build_bridge_level
+    - mission_boost_activation
+    - mission_boost_activation_level
+    - mission_hit_opponents
+    - mission_hit_opponents_level
+    - mission_steal
+    - mission_steal_level
+    - mission_buy_common
+    - mission_buy_rare
+    - mission_buy_legendary
+    - mission_player_skin
+    - mission_plank_skin
+    - mission_end_level
+    - mission_jumper_use
+    - mission_opponent_bridges
+    - mission_plank_unlock
+    - mission_change_name
+    - mission_jumps
+    - mission_jumps_level
+    - collect_coins
+    - chest_room_best_reward_teaser
+    values:
+    - RETRY
+    - PLAY
+    - GAME OVER
+    - GET
+    - Enter your name
+    - Your Name
+    - Player
+    - SWIPE TO TURN
+    - 1<sup>st</sup>
+    - 2<sup>nd</sup>
+    - 3<sup>rd</sup>
+    - '{0}<sup>th</sup>'
+    - '{0}<sup>st</sup>'
+    - '{0}<sup>nd</sup>'
+    - '{0}<sup>rd</sup>'
+    - '{0}<sup>th</sup>'
+    - Vibrations
+    - Audio
+    - Joystick
+    - Privacy Policy
+    - Restore Purchases
+    - Settings
+    - COMING SOON
+    - NO, THANKS
+    - CONTINUE
+    - You've pushed {0}!
+    - Random Unlock
+    - FREE!
+    - NEXT ROUND
+    - ROUND {0}/{1}
+    - COMMON
+    - RARE
+    - LEGENDARY
+    - Rewards
+    - Use now
+    - Lvl. {0}
+    - Back to menu?
+    - You will lose your progression on the current level.
+    - while you were away
+    - YOU WON
+    - GET X{0}
+    - BOARDS
+    - OFFLINE EARNINGS
+    - Lvl. {0}
+    - Lvl. MAX
+    - '{0}<sprite name="coin">/h'
+    - OPEN {0} MORE
+    - Open {0} chests
+    - Missions
+    - New missions
+    - Get
+    - Mission complete!
+    - Next missions in {0}:{1}:{2}
+    - Complete {0} levels
+    - Finish first {0} times
+    - Collect {0} planks
+    - Collect {0} planks in one level
+    - Lay {0} planks
+    - Lay {0} planks in one level
+    - Activate the boost on bridge {0} times
+    - Activate the boost on bridge {0} times in one level
+    - Hit {0} opponents
+    - Hit {0} opponents in one level
+    - Steal {0} planks to your opponents
+    - Steal {0} planks to your opponents in one level
+    - Buy a common skin in the shop
+    - Buy a rare skin in the shop
+    - Buy a legendary skin in the shop
+    - Complete {0} race with this player skin
+    - Complete {0} race with this plank skin
+    - Reach x15 {0} times in the end of level
+    - Use {0} launching pads
+    - Run on {0} bridges created by your opponents
+    - Unlock {0} new plank skins
+    - Change your name in the main menu
+    - Jump when you run out of planks {0} times
+    - Jump when you run out of planks {0} times in one level
+    - Collect {0}<sprite name="coin">
+    - Best Reward

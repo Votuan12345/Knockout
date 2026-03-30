@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -732467153, guid: 1d8d4f62e02cf5437d84e87fb75e694a, type: 3}
+  m_Name: zh-hant
+  m_EditorClassIdentifier:
+  language: 41
+  languageCode: zh-hant
+  keys:
+    keys:
+    - retry
+    - play
+    - gameover
+    - collect
+    - enter_your_name
+    - your_name
+    - player
+    - tuto_swipe_to_turn
+    - rank_1
+    - rank_2
+    - rank_3
+    - rank_mod100__11_12_13
+    - rank_end_with_1
+    - rank_end_with_2
+    - rank_end_with_3
+    - rank_x
+    - settings_vibrations
+    - settings_audio
+    - settings_joystick
+    - settings_privacy
+    - settings_restore_purchase
+    - settings
+    - coming_soon
+    - no_thanks
+    - continue
+    - you_killed
+    - random_unlock
+    - free
+    - next_round
+    - round_number
+    - shop_tab_common
+    - shop_tab_rare
+    - shop_tab_legendary
+    - rewards
+    - use_now
+    - lvl_number
+    - confirm_back_title
+    - confirm_back_description
+    - while_away
+    - you_won
+    - collect_multiplied
+    - title_up_planks_count_start
+    - title_up_idle_short
+    - level_incremental
+    - lvl_max
+    - up_idle_value
+    - chest_room_more_unlocks
+    - chest_room_choose_cards
+    - missions_title
+    - missions_new
+    - mission_claim_reward
+    - mission_completed
+    - mission_next_in
+    - mission_complete_level
+    - mission_finish_first
+    - mission_collect_planks
+    - mission_collect_planks_level
+    - mission_build_bridge
+    - mission_build_bridge_level
+    - mission_boost_activation
+    - mission_boost_activation_level
+    - mission_hit_opponents
+    - mission_hit_opponents_level
+    - mission_steal
+    - mission_steal_level
+    - mission_buy_common
+    - mission_buy_rare
+    - mission_buy_legendary
+    - mission_player_skin
+    - mission_plank_skin
+    - mission_end_level
+    - mission_jumper_use
+    - mission_opponent_bridges
+    - mission_plank_unlock
+    - mission_change_name
+    - mission_jumps
+    - mission_jumps_level
+    - collect_coins
+    - chest_room_best_reward_teaser
+    values:
+    - 重試
+    - 開始
+    - 遊戲結束
+    - 獲得
+    - 輸入你的姓名
+    - 你的名字
+    - 玩家
+    - 滑動可轉彎
+    - 1<sup>名</sup>
+    - 2<sup>名</sup>
+    - 3<sup>名</sup>
+    - '{0}<sup>名</sup>'
+    - '{0}<sup>名</sup>'
+    - '{0}<sup>名</sup>'
+    - '{0}<sup>名</sup>'
+    - '{0}<sup>名</sup>'
+    - 震動
+    - 語音
+    - 控制桿
+    - '隱私權政策 '
+    - 恢復購買
+    - 設定
+    - 快來了
+    - 不，謝謝
+    - 繼續
+    - 你殺了 {0}
+    - 隨機解鎖
+    - 免費！
+    - 下一回合
+    - 第 {0}/{1} 回合
+    - 一般
+    - 極好
+    - 傳奇
+    - 獎勵
+    - 立即使用
+    - '{0} 級'
+    - 回到選單？
+    - 你將遺失目前關卡的進度。
+    - 儘管你不在
+    - 你獲勝
+    - 獲得 X{0}
+    - 板子
+    - 離線獎勵
+    - '{0} 級'
+    - 最大值 級
+    - '{0} <sprite name="coin">/小時'
+    - 再打開 {0} 個
+    - 打開{0}個箱子
+    - 任務
+    - 新的任務
+    - 獲得
+    - 任務完成！
+    - 距離下個任務開啟時間還有 {0}：{1}：{2}
+    - 完成 {0} 個關卡
+    - 在{0}個等級獲得第一名
+    - 收集{0}個木板
+    - 在每一等級中，收集{0}個木板
+    - 鋪設{0}個木板
+    - 在每一等級中，鋪設{0}個木板
+    - 使用橋樑上的強化{0}次
+    - 在每一等級中，使用橋樑上的強化{0}次
+    - 擊中{0}個對手
+    - 在每一等級中，擊中{0}個對手
+    - 從對手處偷走{0}個木板
+    - 在每一等級中，從對手處偷走{0}個木板
+    - 在商店中購買普通造型
+    - 在商店中購買稀有造型
+    - 在商店中購買傳奇造型
+    - 使用此玩家造型完成{0}次比賽
+    - 使用此木板造型完成{0}次比賽
+    - 完成等級時達到15倍{0}次
+    - 使用{0}個跳躍者
+    - 在你的對手建造的{0}座橋樑上奔跑
+    - 解鎖{0}新木板造型
+    - 在主功能表中變更你的名稱
+    - 木板用完{0}次時，需跳躍
+    - 每一等級中的木板用完{0}次時，需跳躍
+    - 收集 {0}<sprite name="coin">
+    - 最佳獎勵

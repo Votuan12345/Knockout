@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: daffb0eeda04a1cb814b5a7ac7d4b688, type: 3}
+  m_Name: purple
+  m_EditorClassIdentifier:
+  thumb: {fileID: 21300000, guid: 27cd469437b7796408d38957fda8af19, type: 2}
+  fogDistance: {fileID: 11400000, guid: ccf77f6de484947448196c5de0e52427, type: 2}
+  skyPano: {fileID: 2800000, guid: f96f40f307bdff24f8c08ef0e2111096, type: 3}
+  fogColor: {r: 0.38431376, g: 0.82745105, b: 0.4156863, a: 1}
+  specialColors:
+  - id: ground
+    color: {r: 1, g: 1, b: 1, a: 1}
+    colorAdd: {r: 1, g: 1, b: 1, a: 1}
+    texture: {fileID: 2800000, guid: 986e78b669169fe408d0ba961fe7edba, type: 3}
+    colorEmission: {r: 0.023529412, g: 0.023529412, b: 0.023529412, a: 1}
+    textureEmission: {fileID: 2800000, guid: 986e78b669169fe408d0ba961fe7edba, type: 3}
+  - id: water
+    color: {r: 1, g: 1, b: 1, a: 0.7607843}
+    colorAdd: {r: 0.16760744, g: 0.16660734, b: 0.3018868, a: 0}
+    texture: {fileID: 2800000, guid: 9cd16bcfea8e8c34889876bd7bbc4f81, type: 3}
+    colorEmission: {r: 0.0497508, g: 0.24528301, b: 0.13549148, a: 0}
+    textureEmission: {fileID: 2800000, guid: 9cd16bcfea8e8c34889876bd7bbc4f81, type: 3}
+  - id: walls
+    color: {r: 1, g: 1, b: 1, a: 1}
+    colorAdd: {r: 1, g: 1, b: 1, a: 0}
+    texture: {fileID: 2800000, guid: eb7bab01439ba7d4285c1a5451998c7f, type: 3}
+    colorEmission: {r: 0.3490566, g: 0.21898362, b: 0.30743328, a: 1}
+    textureEmission: {fileID: 2800000, guid: eb7bab01439ba7d4285c1a5451998c7f, type: 3}
+  specialPrefabs:
+  - id: deathFx
+    prefab: {fileID: 4384737380246201, guid: b5752de2dae0675488304e6a5edaef0c, type: 2}
+    offsetMin: {x: 0, y: 0, z: 0}
+    offsetMax: {x: 0, y: 0, z: 0}
+  hiddenElementsIds:
+  - ground_bottom
+  - stars
+  fireAmbiance: {fileID: 0}

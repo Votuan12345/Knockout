@@ -154,6 +154,11 @@ public class NpcController : MonoBehaviour, ICharacterActor
         return targetsTemp[index];
     }
     
+    private void OnEnable()
+    {
+        FSM.ChangeState(FSM.IdleState);
+    }
+    
     private void OnDisable()
     {
         CanAttack = true;
@@ -162,10 +167,8 @@ public class NpcController : MonoBehaviour, ICharacterActor
         {
             hitReaction.EndHit();
         }
-
-        FSM.ChangeState(FSM.IdleState);
     }
-    
+
     [Button("Get State")]
     private void GetState()
     {

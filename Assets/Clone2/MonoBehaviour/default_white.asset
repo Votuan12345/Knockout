@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: daffb0eeda04a1cb814b5a7ac7d4b688, type: 3}
+  m_Name: default_white
+  m_EditorClassIdentifier:
+  thumb: {fileID: 21300000, guid: 64e02bf6370e8174aa378fd68d5ada19, type: 2}
+  fogDistance: {fileID: 11400000, guid: ccf77f6de484947448196c5de0e52427, type: 2}
+  skyPano: {fileID: 2800000, guid: f96f40f307bdff24f8c08ef0e2111096, type: 3}
+  fogColor: {r: 0.37647063, g: 0.82745105, b: 0.41960788, a: 1}
+  specialColors:
+  - id: ground
+    color: {r: 0.8584906, g: 0.83149403, b: 0.7977483, a: 1}
+    colorAdd: {r: 1, g: 1, b: 1, a: 0}
+    texture: {fileID: 2800000, guid: 9a668c1328fcf064a948fa85f192a699, type: 3}
+    colorEmission: {r: 0.3773585, g: 0.3374412, b: 0.32217872, a: 1}
+    textureEmission: {fileID: 2800000, guid: 9a668c1328fcf064a948fa85f192a699, type: 3}
+  - id: water
+    color: {r: 1, g: 1, b: 1, a: 0.6862745}
+    colorAdd: {r: 0.175, g: 0.175, b: 0.175, a: 1}
+    texture: {fileID: 2800000, guid: ca14b0f148d94e94887b615f8198f1cb, type: 3}
+    colorEmission: {r: 0, g: 0.30639142, b: 0.43529412, a: 0.105882354}
+    textureEmission: {fileID: 2800000, guid: ca14b0f148d94e94887b615f8198f1cb, type: 3}
+  - id: walls
+    color: {r: 1, g: 1, b: 1, a: 1}
+    colorAdd: {r: 0, g: 0, b: 0, a: 0}
+    texture: {fileID: 2800000, guid: 9292cc1d30f21b74f8fbcb431b348df6, type: 3}
+    colorEmission: {r: 0.3679245, g: 0.3679245, b: 0.3679245, a: 1}
+    textureEmission: {fileID: 2800000, guid: 9292cc1d30f21b74f8fbcb431b348df6, type: 3}
+  specialPrefabs:
+  - id: deathFx
+    prefab: {fileID: 4384737380246201, guid: b5752de2dae0675488304e6a5edaef0c, type: 2}
+    offsetMin: {x: 0, y: 0, z: 0}
+    offsetMax: {x: 0, y: 0, z: 0}
+  hiddenElementsIds:
+  - ground_bottom
+  - stars
+  fireAmbiance: {fileID: 0}

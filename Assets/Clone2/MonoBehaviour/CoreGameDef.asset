@@ -1,0 +1,462 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9c69e165e588b999a307f701cc465be, type: 3}
+  m_Name: CoreGameDef
+  m_EditorClassIdentifier:
+  player:
+    prefab: {fileID: 114390288910039816, guid: 4f66ee573a0eaa24595285a0b57bacd6, type: 2}
+    forwardSpeed: 11.5
+    obstacleOvercomeSpeed: 3
+    maxRotationSpeed: 2000
+    rotationSensibility: 0.75
+    yHeightSensibility: 0.002
+    heightMinAngle: -60
+    heightMaxAngle: 60
+    jumpStrength: 5
+    dropBridgeAcceleration: 0
+    onBridgeAcceleration: 0
+    onBridgeMaxSpeedRatio: 1
+    fireStartAtSpeedRatio: 1000000
+    fireStopAtSpeedRatio: 1000000
+    notOnBridgeOnFireDeceleration: 0
+    notOnBridgeNotOnFireDeceleration: 0
+    stealOnEject: 1
+  playerAbTestBoostOnBridge:
+    prefab: {fileID: 114390288910039816, guid: 4f66ee573a0eaa24595285a0b57bacd6, type: 2}
+    forwardSpeed: 11
+    obstacleOvercomeSpeed: 3
+    maxRotationSpeed: 2000
+    rotationSensibility: 0.75
+    yHeightSensibility: 1
+    heightMinAngle: -60
+    heightMaxAngle: 60
+    jumpStrength: 5
+    dropBridgeAcceleration: 0.8
+    onBridgeAcceleration: 1
+    onBridgeMaxSpeedRatio: 1.7
+    fireStartAtSpeedRatio: 1.5
+    fireStopAtSpeedRatio: 1.2
+    notOnBridgeOnFireDeceleration: -0.5
+    notOnBridgeNotOnFireDeceleration: -0.8
+    stealOnEject: 1
+  ai:
+    prefab: {fileID: 114767258175508802, guid: ef69b39af5981324a9019c8538122b2a, type: 2}
+    aiCount: 3
+    minCheatDistanceGain: 5
+    maxCheatBridgeDistance: 120
+    minCheatCheckTime: 0.25
+    farBehindSpeedRatio: 1.8
+    minMaxBehindDistance: {x: 10, y: 20}
+    behindPickupRatio: 1.5
+    aheadSpeedRatio: 0.95
+    aheadPickupRatio: 1.2
+    finalSpeedRatio: 0.85
+    finalDistance: 80
+  playerColor: {r: 0, g: 1, b: 0.107001305, a: 1}
+  characColors:
+  - {r: 0, g: 0.38447738, b: 1, a: 1}
+  - {r: 1, g: 0.65517235, b: 0, a: 1}
+  - {r: 1, g: 0, b: 0.7661834, a: 1}
+  - {r: 1, g: 0.24174649, b: 0, a: 1}
+  - {r: 0, g: 1, b: 0.8205149, a: 1}
+  - {r: 0.49497414, g: 0, b: 1, a: 1}
+  - {r: 0.9507495, g: 0.9528302, b: 0.06741722, a: 1}
+  - {r: 0.09789959, g: 0.65036523, b: 0.8301887, a: 1}
+  - {r: 0.6645577, g: 0.0786757, b: 0.9811321, a: 1}
+  names: {fileID: 11400000, guid: d747eae7a30d9cc40a80ef995dae2396, type: 2}
+  respawnPickupDelay: 3
+  ranks:
+  - coins: 100
+    fontColor: {r: 1, g: 0.7914926, b: 0, a: 1}
+    uiSlotRatio: 1
+  - coins: 75
+    fontColor: {r: 0.54147387, g: 0.6792453, b: 0.66864747, a: 1}
+    uiSlotRatio: 0.95
+  - coins: 50
+    fontColor: {r: 0.9716981, g: 0.42038018, b: 0.068752214, a: 1}
+    uiSlotRatio: 0.9
+  - coins: 25
+    fontColor: {r: 0.16037738, g: 0.14449094, b: 0.14449094, a: 1}
+    uiSlotRatio: 0.8
+  - coins: 20
+    fontColor: {r: 0.16078432, g: 0.14509805, b: 0.14509805, a: 1}
+    uiSlotRatio: 0.8
+  - coins: 15
+    fontColor: {r: 0.16078432, g: 0.14509805, b: 0.14509805, a: 1}
+    uiSlotRatio: 0.8
+  - coins: 10
+    fontColor: {r: 0.16078432, g: 0.14509805, b: 0.14509805, a: 1}
+    uiSlotRatio: 0.8
+  - coins: 5
+    fontColor: {r: 0.16078432, g: 0.14509805, b: 0.14509805, a: 1}
+    uiSlotRatio: 0.8
+  - coins: 2
+    fontColor: {r: 0.16078432, g: 0.14509805, b: 0.14509805, a: 1}
+    uiSlotRatio: 0.8
+  - coins: 1
+    fontColor: {r: 0.16078432, g: 0.14509805, b: 0.14509805, a: 1}
+    uiSlotRatio: 0.8
+  flags:
+  - {fileID: 21300000, guid: de7a5e2f83dc5044a8dbad1740c19c84, type: 2}
+  - {fileID: 21300000, guid: c9b34165737be0541ac5a794a26fd6f7, type: 2}
+  - {fileID: 21300000, guid: c80275ebb8c7435408f9b0c4f9d893f1, type: 2}
+  - {fileID: 21300000, guid: 6eafbe0c1d3aa6d4291c7cd5ff2cebe5, type: 2}
+  - {fileID: 21300000, guid: 5e23f03baddf17d4eb121a9121f56f04, type: 2}
+  - {fileID: 21300000, guid: 48d8ae394290ce946bc0652e27bbab75, type: 2}
+  - {fileID: 21300000, guid: aedd873982e1be74f865e3ba80a09ffb, type: 2}
+  - {fileID: 21300000, guid: e93ee19b07e5c374ba3ec39009ebc8b0, type: 2}
+  - {fileID: 21300000, guid: 59a9b70a455de7e4783668e5b33fedf3, type: 2}
+  - {fileID: 21300000, guid: ccd6fe464e23ba24683d40a1c15917a4, type: 2}
+  sectionEndingDuration: 0.1
+  sectionTransitionDuration: 0.1
+  maxRespawnDuration: 3
+  respawnPlateformsCount: 20
+  currencies:
+    currencyMultiplier: 3
+    decrementMultMax: 10
+    decrementMultDt: 1
+  maxRounds: 3
+  bonusLevelStart: 5
+  bonusEveryXLevels: 5
+  bonusLevels:
+  - {fileID: 114933624843757011, guid: d92a158424c49e54384e65c27a3999ca, type: 2}
+  - {fileID: 114225396605240514, guid: e21eeacc53ab610439f40c6b9bdeb669, type: 2}
+  - {fileID: 114652527135223876, guid: 415f9c12980a7bd4f9665c940d8ed354, type: 2}
+  - {fileID: 114729133270086280, guid: 477d5e1251e81b044af0fd7ffe12ae0e, type: 2}
+  - {fileID: 114726083214994720, guid: 661dbbef51f2a8c48bcca6794036befd, type: 2}
+  - {fileID: 114577987120194398, guid: 7fdf1d5ecb1ed4c46814437d96c84fa2, type: 2}
+  coinPickupMultiplier: 5
+  levels:
+  - levelCount: 1
+    sectionCount: 1
+    obstaclesRatio: 0
+    randomDiffPool:
+    - element: 0
+      weight: 1
+    randomDiffPoolAlt: []
+    forcedSections:
+    - {fileID: 114963312427524349, guid: f0ecdbd13ea57c5499e97f4bb266dd31, type: 2}
+  - levelCount: 1
+    sectionCount: 1
+    obstaclesRatio: 0
+    randomDiffPool:
+    - element: 0
+      weight: 1
+    randomDiffPoolAlt: []
+    forcedSections:
+    - {fileID: 114406894715442710, guid: 773ed542a471a654ca336c00024f2efc, type: 2}
+  - levelCount: 1
+    sectionCount: 1
+    obstaclesRatio: 0
+    randomDiffPool:
+    - element: 0
+      weight: 1
+    randomDiffPoolAlt: []
+    forcedSections:
+    - {fileID: 114579153011524325, guid: a666de2420b534f4a832cda81aa5c7b3, type: 2}
+  - levelCount: 1
+    sectionCount: 1
+    obstaclesRatio: 0
+    randomDiffPool:
+    - element: 0
+      weight: 1
+    randomDiffPoolAlt: []
+    forcedSections:
+    - {fileID: 114310183952536868, guid: 184068f8b1bb34c45b1050a735ee2340, type: 2}
+  - levelCount: 1
+    sectionCount: 1
+    obstaclesRatio: 1
+    randomDiffPool:
+    - element: 0
+      weight: 1
+    randomDiffPoolAlt: []
+    forcedSections:
+    - {fileID: 114717776969761282, guid: 332786aa06a5f2148976483735b182e6, type: 2}
+  - levelCount: 1
+    sectionCount: 1
+    obstaclesRatio: 0
+    randomDiffPool:
+    - element: 0
+      weight: 1
+    randomDiffPoolAlt: []
+    forcedSections:
+    - {fileID: 114003160026394211, guid: 08b49956a3508ab4d96757716eedb74d, type: 2}
+  - levelCount: 1
+    sectionCount: 1
+    obstaclesRatio: 0
+    randomDiffPool: []
+    randomDiffPoolAlt: []
+    forcedSections:
+    - {fileID: 114696699279095962, guid: b1a6e6ace297ccb4a89478932ed40f99, type: 2}
+  - levelCount: 1
+    sectionCount: 1
+    obstaclesRatio: 1
+    randomDiffPool:
+    - element: 0
+      weight: 1
+    randomDiffPoolAlt: []
+    forcedSections:
+    - {fileID: 114102938629834469, guid: 5d034db986c14f443a6ff102427d6780, type: 2}
+  - levelCount: 1
+    sectionCount: 1
+    obstaclesRatio: 0
+    randomDiffPool:
+    - element: 0
+      weight: 1
+    randomDiffPoolAlt: []
+    forcedSections:
+    - {fileID: 114263479771496921, guid: 9e714714ce0f15440aa8ed4c933079b4, type: 2}
+  - levelCount: 1
+    sectionCount: 1
+    obstaclesRatio: 1
+    randomDiffPool: []
+    randomDiffPoolAlt: []
+    forcedSections:
+    - {fileID: 114378057528565884, guid: b0d9af12218cb4242a78870f6b480151, type: 2}
+  - levelCount: 10
+    sectionCount: 1
+    obstaclesRatio: 0.6
+    randomDiffPool:
+    - element: 0
+      weight: 3
+    - element: 1
+      weight: 2
+    randomDiffPoolAlt: []
+    forcedSections: []
+  - levelCount: 20
+    sectionCount: 1
+    obstaclesRatio: 0.7
+    randomDiffPool:
+    - element: 0
+      weight: 5
+    - element: 1
+      weight: 2
+    - element: 2
+      weight: 1
+    randomDiffPoolAlt: []
+    forcedSections: []
+  - levelCount: 10
+    sectionCount: 1
+    obstaclesRatio: 0.8
+    randomDiffPool:
+    - element: 0
+      weight: 3
+    - element: 1
+      weight: 2
+    - element: 2
+      weight: 1
+    randomDiffPoolAlt: []
+    forcedSections: []
+  initialSection: {fileID: 0}
+  finalSection: {fileID: 0}
+  verticalPathChance: 0.85
+  finalMoment:
+    endPrefab: {fileID: 114314465497574874, guid: 38759599f3e1d5246859e7739c742db4, type: 2}
+    prefab: {fileID: 114772437575031529, guid: e3ee18861db3c4944af94a31f1fda99f, type: 2}
+    zones:
+    - multMin: 2
+      multMax: 2
+      dz: 10
+      maxDx: 0
+      maxZ: 10
+    - multMin: 3
+      multMax: 3
+      dz: 10
+      maxDx: 10
+      maxZ: 20
+    - multMin: 4
+      multMax: 4
+      dz: 10
+      maxDx: 10
+      maxZ: 30
+    - multMin: 5
+      multMax: 5
+      dz: 10
+      maxDx: 10
+      maxZ: 40
+    - multMin: 6
+      multMax: 6
+      dz: 10
+      maxDx: 11
+      maxZ: 50
+    - multMin: 7
+      multMax: 7
+      dz: 10
+      maxDx: 11
+      maxZ: 60
+    - multMin: 8
+      multMax: 8
+      dz: 10
+      maxDx: 11
+      maxZ: 70
+    - multMin: 9
+      multMax: 9
+      dz: 10
+      maxDx: 11
+      maxZ: 80
+    - multMin: 10
+      multMax: 10
+      dz: 10
+      maxDx: 11
+      maxZ: 90
+    - multMin: 11
+      multMax: 11
+      dz: 10
+      maxDx: 11
+      maxZ: 100
+    - multMin: 12
+      multMax: 12
+      dz: 10
+      maxDx: 11
+      maxZ: 110
+    - multMin: 13
+      multMax: 13
+      dz: 10
+      maxDx: 11
+      maxZ: 120
+    - multMin: 14
+      multMax: 14
+      dz: 30
+      maxDx: 11
+      maxZ: 130
+    - multMin: 15
+      multMax: 15
+      dz: 30
+      maxDx: 11
+      maxZ: 165
+    multDef:
+    - mult: 2
+      color: {r: 0, g: 1, b: 0.12156534, a: 1}
+      scale: 0.8
+      best: 0
+      audioClip: {fileID: 8300000, guid: edfd3504fbe54ff40928da4c21d00db5, type: 3}
+    - mult: 3
+      color: {r: 0, g: 0.6733866, b: 1, a: 1}
+      scale: 0.8
+      best: 0
+      audioClip: {fileID: 8300000, guid: a7b3d15cefa3ad94d9c4ba46c1a2c1ff, type: 3}
+    - mult: 4
+      color: {r: 1, g: 0, b: 0.8313726, a: 1}
+      scale: 0.8
+      best: 0
+      audioClip: {fileID: 8300000, guid: d74f6f06f4c189243bde4aa59cb05cf7, type: 3}
+    - mult: 5
+      color: {r: 1, g: 0.45098042, b: 0, a: 1}
+      scale: 0.8
+      best: 0
+      audioClip: {fileID: 8300000, guid: edfd3504fbe54ff40928da4c21d00db5, type: 3}
+    - mult: 6
+      color: {r: 0, g: 1, b: 0.121568635, a: 1}
+      scale: 0.7
+      best: 0
+      audioClip: {fileID: 8300000, guid: 676c2a7165b02b247b366de17f2b4f9f, type: 3}
+    - mult: 7
+      color: {r: 0, g: 0.6745098, b: 1, a: 1}
+      scale: 0.7
+      best: 0
+      audioClip: {fileID: 8300000, guid: 30f0677db3418e64694d973cea2cb43b, type: 3}
+    - mult: 8
+      color: {r: 1, g: 0, b: 0.8313726, a: 1}
+      scale: 0.7
+      best: 0
+      audioClip: {fileID: 8300000, guid: f8ca5f57fff85c142940a7b3cde630b1, type: 3}
+    - mult: 9
+      color: {r: 1, g: 0.449203, b: 0, a: 1}
+      scale: 0.7
+      best: 0
+      audioClip: {fileID: 8300000, guid: 676c2a7165b02b247b366de17f2b4f9f, type: 3}
+    - mult: 10
+      color: {r: 0, g: 1, b: 0.121568635, a: 1}
+      scale: 0.7
+      best: 0
+      audioClip: {fileID: 8300000, guid: d5b53423dd8aa7b4c8dde62b2fb34a3b, type: 3}
+    - mult: 11
+      color: {r: 0, g: 0.6745098, b: 1, a: 1}
+      scale: 0.6
+      best: 0
+      audioClip: {fileID: 8300000, guid: e8c282d89a07528448d783255d9a4977, type: 3}
+    - mult: 12
+      color: {r: 1, g: 0, b: 0.8313726, a: 1}
+      scale: 0.6
+      best: 0
+      audioClip: {fileID: 8300000, guid: fd2324eb468f0d743a17d000fb56045a, type: 3}
+    - mult: 13
+      color: {r: 1, g: 0.45098042, b: 0, a: 1}
+      scale: 0.6
+      best: 0
+      audioClip: {fileID: 8300000, guid: d5b53423dd8aa7b4c8dde62b2fb34a3b, type: 3}
+    - mult: 14
+      color: {r: 0, g: 1, b: 0.121568635, a: 1}
+      scale: 0.6
+      best: 0
+      audioClip: {fileID: 8300000, guid: e8c282d89a07528448d783255d9a4977, type: 3}
+    - mult: 15
+      color: {r: 0.6226659, g: 0, b: 1, a: 1}
+      scale: 2
+      best: 1
+      audioClip: {fileID: 8300000, guid: 17994c580acfed24eb01fe510210999b, type: 3}
+    playerAccelRatio: 0.15
+    playerMaxSpeedRatio: 1.2
+  finalMomentumMachine: {fileID: 114037880547648257, guid: 136e748f289f0ef4f8aca16a19b24ae8, type: 2}
+  finalMomentumMachineFXAddPlank: {fileID: 114379476127337614, guid: 52bbdf1b9d942fc4fb1b2b104c9b5def, type: 2}
+  finalMomentumMachineSpeedMultiplier: 2.5
+  finalMomentumMachineTimeMaxOnMachine: 5
+  finalMomentumMachineTimeToBuildAPlank: 0.04
+  finalMomentumMachinePlatformInventoryDurationMultiplier: 0.75
+  randomBoostMinDists: 10
+  randomBoosts:
+  - prefab: {fileID: 1092667040525468, guid: 3e95b6a5faebde649ac040a8c647c8a0, type: 2}
+    count: 5
+    minDistFromGround: 5
+    maxDistFromGround: 20
+  optionalRatioMin: 0.5
+  optionalRatioMax: 0.8
+  endPrefab: {fileID: 114120583186807194, guid: 202e0300713f7ce40a7e1bafc71b4c0c, type: 2}
+  startPrefab: {fileID: 114497938603986652, guid: adff5a5ffd9a36946be08ee4e576a785, type: 2}
+  sections:
+  - {fileID: 114200771341631094, guid: 7033152464d20f047b239cccdad5080b, type: 2}
+  - {fileID: 114696699279095962, guid: b1a6e6ace297ccb4a89478932ed40f99, type: 2}
+  - {fileID: 114758280635943849, guid: c51de9e30d6d4c74fa65bc16917ec9f7, type: 2}
+  - {fileID: 114178227636665683, guid: 965b1f3c94340e04abfa002176ef32ad, type: 2}
+  - {fileID: 114620315992352542, guid: c1d73db79dca355439d9ef65212f74b0, type: 2}
+  - {fileID: 114859996192590739, guid: a3ca2c12b032c0a439920039643905ad, type: 2}
+  - {fileID: 114963312427524349, guid: f0ecdbd13ea57c5499e97f4bb266dd31, type: 2}
+  - {fileID: 114197148793673200, guid: b8b6fe4a503f39a4982285cc30240727, type: 2}
+  - {fileID: 114318325873116577, guid: 29d79590cd1013a428bd695939c63ea4, type: 2}
+  - {fileID: 114656243007313977, guid: b2adcfb0db6a4134d993900c91d75bee, type: 2}
+  - {fileID: 114043271234061315, guid: 9024d1d6c2a34074f89fae9ad272ba65, type: 2}
+  - {fileID: 114121130744986540, guid: 518a9f05d9a2ca74faad7744877c3aa8, type: 2}
+  - {fileID: 114579153011524325, guid: a666de2420b534f4a832cda81aa5c7b3, type: 2}
+  - {fileID: 114517156504121168, guid: 8debd992192eee74395a17927d4150b0, type: 2}
+  - {fileID: 114498966661783141, guid: 5c3e6f8a7f100e349aa95059b25bc4ce, type: 2}
+  - {fileID: 114195576030095107, guid: ef0eec083733e11488a797312dbac9a7, type: 2}
+  - {fileID: 114193652398082293, guid: 8c601f77cef978845ac049b8bee96feb, type: 2}
+  - {fileID: 114703392813200977, guid: 6c252dd57ce53734bba859abc5478988, type: 2}
+  - {fileID: 114407514496169896, guid: 272e32a19aef1fc4f842673662fea710, type: 2}
+  - {fileID: 114589502335222406, guid: dc606f072eed53a4f966c1fa2de2d791, type: 2}
+  - {fileID: 114401521158387711, guid: f141454a6b0e8364585c98dacb3ff45b, type: 2}
+  - {fileID: 114313624745739686, guid: 881100b29605fd944aff835d200bb48e, type: 2}
+  - {fileID: 114391961129598821, guid: c139c4218ab751242bd4682626a33428, type: 2}
+  - {fileID: 114670376058806858, guid: 275aec340ce855444b0f90e237ec5b6a, type: 2}
+  - {fileID: 114310183952536868, guid: 184068f8b1bb34c45b1050a735ee2340, type: 2}
+  - {fileID: 114717776969761282, guid: 332786aa06a5f2148976483735b182e6, type: 2}
+  - {fileID: 114378057528565884, guid: b0d9af12218cb4242a78870f6b480151, type: 2}
+  - {fileID: 114406894715442710, guid: 773ed542a471a654ca336c00024f2efc, type: 2}
+  - {fileID: 114003160026394211, guid: 08b49956a3508ab4d96757716eedb74d, type: 2}
+  - {fileID: 114263479771496921, guid: 9e714714ce0f15440aa8ed4c933079b4, type: 2}
+  - {fileID: 114699051677679823, guid: fa1551d13ffcaad489787293698e604b, type: 2}
+  - {fileID: 114018950381030508, guid: a088375cdbd43e249b13999044dcd38a, type: 2}
+  - {fileID: 114432174472053194, guid: 914088ae3fcdb6f4cbd13a9607acf3b3, type: 2}
+  - {fileID: 114102938629834469, guid: 5d034db986c14f443a6ff102427d6780, type: 2}
+  - {fileID: 114953316102981419, guid: ff9875814e2d9f243a1440b608720890, type: 2}
+  - {fileID: 114783805641005247, guid: 7d12819add99e8e4a9e01de8fe68355d, type: 2}
+  - {fileID: 114644416268572152, guid: 06648255e0696174abad63a5525b834a, type: 2}

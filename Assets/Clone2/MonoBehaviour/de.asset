@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -732467153, guid: 1d8d4f62e02cf5437d84e87fb75e694a, type: 3}
+  m_Name: de
+  m_EditorClassIdentifier:
+  language: 15
+  languageCode: de
+  keys:
+    keys:
+    - retry
+    - play
+    - gameover
+    - collect
+    - enter_your_name
+    - your_name
+    - player
+    - tuto_swipe_to_turn
+    - rank_1
+    - rank_2
+    - rank_3
+    - rank_mod100__11_12_13
+    - rank_end_with_1
+    - rank_end_with_2
+    - rank_end_with_3
+    - rank_x
+    - settings_vibrations
+    - settings_audio
+    - settings_joystick
+    - settings_privacy
+    - settings_restore_purchase
+    - settings
+    - coming_soon
+    - no_thanks
+    - continue
+    - you_killed
+    - random_unlock
+    - free
+    - next_round
+    - round_number
+    - shop_tab_common
+    - shop_tab_rare
+    - shop_tab_legendary
+    - rewards
+    - use_now
+    - lvl_number
+    - confirm_back_title
+    - confirm_back_description
+    - while_away
+    - you_won
+    - collect_multiplied
+    - title_up_planks_count_start
+    - title_up_idle_short
+    - level_incremental
+    - lvl_max
+    - up_idle_value
+    - chest_room_more_unlocks
+    - chest_room_choose_cards
+    - missions_title
+    - missions_new
+    - mission_claim_reward
+    - mission_completed
+    - mission_next_in
+    - mission_complete_level
+    - mission_finish_first
+    - mission_collect_planks
+    - mission_collect_planks_level
+    - mission_build_bridge
+    - mission_build_bridge_level
+    - mission_boost_activation
+    - mission_boost_activation_level
+    - mission_hit_opponents
+    - mission_hit_opponents_level
+    - mission_steal
+    - mission_steal_level
+    - mission_buy_common
+    - mission_buy_rare
+    - mission_buy_legendary
+    - mission_player_skin
+    - mission_plank_skin
+    - mission_end_level
+    - mission_jumper_use
+    - mission_opponent_bridges
+    - mission_plank_unlock
+    - mission_change_name
+    - mission_jumps
+    - mission_jumps_level
+    - collect_coins
+    - chest_room_best_reward_teaser
+    values:
+    - NOCH MAL
+    - SPIELEN
+    - SPIELENDE
+    - HOLEN
+    - Gib deinen Namen ein
+    - Dein Name
+    - Spieler
+    - WISCHEN ZUM WENDEN
+    - 1<sup>.</sup>
+    - 2<sup>.</sup>
+    - 3<sup>.</sup>
+    - '{0}<sup></sup>'
+    - '{0}<sup></sup>'
+    - '{0}<sup></sup>'
+    - '{0}<sup></sup>'
+    - '{0}<sup></sup>'
+    - Vibrationen
+    - Audio
+    - Joystick
+    - Datenschutzerklärung
+    - Käufe wiederherstellen
+    - Einstellungen
+    - DEMNÄCHST
+    - NEIN DANKE
+    - WEITER
+    - Du hast {0} gedrückt!
+    - Zufällige Freischaltung
+    - KOSTENLOS!
+    - NÄCHSTE RUNDE
+    - RUNDE {0}/{1}
+    - GEBRÄUCHLICH
+    - SELTEN
+    - LEGENDÄR
+    - Belohnungen
+    - Jetzt nutzen
+    - Lvl. {0}
+    - Zurück zum Menü?
+    - Du wirst deinen Fortschritt im aktuellen Level verlieren.
+    - als du weg warst
+    - GEWONNEN
+    - HOLEN X{0}
+    - BRETTER
+    - OFFLINE-BELOHNUNGEN
+    - Lvl. {0}
+    - Lvl. MAX
+    - '{0}<sprite name="coin">/h'
+    - ÖFFNE {0} WEITERE
+    - Öffne {0} Truhen
+    - Missionen
+    - Neue Missionen
+    - Holen
+    - Mission abgeschlossen!
+    - Nächste Missionen in {0}:{1}:{2}
+    - Schließe {0} Level ab
+    - Beende {0} Levels als Erster
+    - Sammle {0} Stege
+    - Sammle {0} Stege in einem Level
+    - Lege {0} Stege
+    - Lege {0} Stege in einem Level
+    - Aktiviere den Booster auf der Brücke {0}-mal
+    - Aktiviere den Booster auf der Brücke {0}-mal pro Level
+    - Schlage {0} Gegner
+    - Schlage {0} Gegner in einem Level
+    - Stiehl deinen Gegnern {0} Stege
+    - Stiehl deinen Gegnern {0} Stege in einem Level
+    - Baue ein herkömmliches Erscheinungsbild im Shop
+    - Baue ein seltenes Erscheinungsbild im Shop
+    - Baue ein legendäres Erscheinungsbild im Shop
+    - Beende {0} Rennen mit diesem Spieler-Erscheinungsbild
+    - Beende {0} Rennen mit dieser Stegoberfläche
+    - Erreiche am Ende des Levels {0}-mal x 15
+    - Verwende {0} Brücken
+    - Laufe auf {0} Brücken, die von deinen Gegnern erstellt wurden
+    - Schalte {0} neue Stegoberflächen frei
+    - Ändere deinen Namen im Hauptmenü
+    - Springe {0}-mal, wenn dir die Stege ausgehen
+    - Wenn dir die Stege ausgehen, springe {0}-mal pro Level
+    - Sammle {0}<sprite name="coin">
+    - Beste Belohnung

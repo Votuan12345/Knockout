@@ -7,20 +7,12 @@ using UnityEngine;
 
 namespace Game.Penguin
 {
-    [System.Serializable]
-    public struct SplashEffectInfo
-    {
-        public MapId MapId;
-        public GameObject SplashEffect;
-    }
-    
     [RequireComponent(typeof(Rigidbody))]
     public class PenguinController : MonoBehaviour
     {
         [Header("References")]
         [SerializeField] protected PenguinForceComponent force;
-        [SerializeField] protected List<SplashEffectInfo> splashEffects;
-        
+
         protected Rigidbody _rb;
 
         public bool IsAlive { get; protected set; } = true;
@@ -35,6 +27,10 @@ namespace Game.Penguin
         private GameObject splashEffectOb;
         
         protected CancellationTokenSource _deadCTS;
+        public PenguinController LastAttacker { get; private set; }
+        public float LastHitTime { get; private set; }
+
+        private const float HIT_MEMORY_DURATION = 2.0f;
         
         protected virtual void Awake()
         {
@@ -47,17 +43,6 @@ namespace Game.Penguin
             startRotation = transform.eulerAngles;
             
             if(_rb == null) _rb = GetComponent<Rigidbody>();
-
-            if (splashEffectOb == null)
-            {
-                var currentMapId = GameManager.Instance.CurrentMapId;
-            
-                if (splashEffects != null && splashEffects.Count > 0)
-                {
-                    splashEffectOb = splashEffects.Find(x => x.MapId == currentMapId).SplashEffect;
-                    splashEffectOb.SetActive(false);
-                }
-            }
         }
         
         public virtual void ExecuteAction()
@@ -78,7 +63,29 @@ namespace Game.Penguin
 
             _rb.AddForce(direction * impulse, ForceMode.Impulse);
         }
+        
+        public virtual void ShowArrow(bool show)
+        {
+            if (!IsAlive) return;
+            if(force.Arrow.gameObject.activeSelf == show) return;
+            
+            force.Arrow.gameObject.SetActive(show);
+        }
 
+        #region Hit
+        public void RegisterHit(PenguinController attacker)
+        {
+            LastAttacker = attacker;
+            LastHitTime = Time.time;
+        }
+
+        public bool WasRecentlyHit()
+        {
+            return Time.time - LastHitTime <= HIT_MEMORY_DURATION;
+        }
+        #endregion
+        
+        #region Kill
         public virtual void Kill()
         {
             if (!IsAlive)
@@ -100,15 +107,6 @@ namespace Game.Penguin
             OnDeath?.Invoke();
         }
         
-
-        public virtual void ShowArrow(bool show)
-        {
-            if (!IsAlive) return;
-            if(force.Arrow.gameObject.activeSelf == show) return;
-            
-            force.Arrow.gameObject.SetActive(show);
-        }
-        
         private async UniTaskVoid PlayDeathEffect()
         {
             _deadCTS?.Cancel();
@@ -128,6 +126,8 @@ namespace Game.Penguin
 
             try
             {
+                var effect = GameplayManager.Instance.ShowSplashEffect(transform.position);
+                
                 await transform
                     .DORotate(targetRotation, 0.4f)
                     .SetEase(Ease.OutQuad)
@@ -139,16 +139,22 @@ namespace Game.Penguin
                     splashEffectOb.SetActive(true);
                 }
                 
-                await UniTask.Delay(2000, cancellationToken: _deadCTS.Token);
+                await UniTask.Delay(2000, ignoreTimeScale: true, cancellationToken: _deadCTS.Token);
                 
                 gameObject.SetActive(false);
+                
+                await UniTask.Delay(2600, ignoreTimeScale: true, cancellationToken: _deadCTS.Token);
+                
+                if(effect != null) GameplayManager.Instance.HideSplashEffect(effect);
             }
             catch (OperationCanceledException)
             {
 
             }
         }
+        #endregion
         
+        #region Set Rb
         protected virtual void SetFreezeRositionX(Rigidbody rb, bool freeze)
         {
             if (freeze)
@@ -171,7 +177,15 @@ namespace Game.Penguin
             _rb.velocity = Vector3.zero;
             _rb.angularVelocity = Vector3.zero;
         }
+        #endregion
 
+        #region Reset
+
+        public virtual void ResetHit()
+        {
+            LastAttacker = null;
+        }
+        
         public virtual void ReviveReset()
         {
             IsAlive = true;
@@ -185,6 +199,8 @@ namespace Game.Penguin
             
             SetFreezeRositionX(_rb, true);
             SetFreezeRositionZ(_rb, true);
+            
+            ResetHit();
         }
         
         public virtual void ResetGame()
@@ -206,6 +222,10 @@ namespace Game.Penguin
             transform.position = startPosition;
             transform.eulerAngles = startRotation;
             _rb.isKinematic = false;
+            
+            ResetHit();
         }
+        
+        #endregion
     }
 }

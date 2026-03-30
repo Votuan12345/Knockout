@@ -33,19 +33,21 @@ public class Jelly : MonoBehaviour
         var rb = penguin.Rigidbody;
         
         Vector3 incomingVelocity = rb.velocity;
-        incomingVelocity.y = 0f; 
-        
-        Vector3 bounceDir = incomingVelocity.sqrMagnitude > 0.1f
-            ? -incomingVelocity.normalized
-            : (rb.position - transform.position).normalized;
+        incomingVelocity.y = 0f;
 
-        bounceDir.y = 0f;
-        bounceDir.Normalize();
+        if (incomingVelocity.sqrMagnitude > 0.1f)
+        {
+            Vector3 bounceDir = (rb.position - transform.position).normalized;
+            // (rb.position - transform.position).normalized;
+
+            bounceDir.y = 0f;
+            bounceDir.Normalize();
         
-        rb.velocity = Vector3.zero;
-        rb.AddForce(bounceDir * bounceForce, ForceMode.Impulse);
+            rb.velocity = Vector3.zero;
+            rb.AddForce(bounceDir * bounceForce, ForceMode.Impulse);
         
-        BounceAnimation();
+            BounceAnimation();
+        }
     }
 
     [Button("Test Animation")]

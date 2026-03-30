@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a12849ec51b3567d77594e1de5ae124b, type: 3}
+  m_Name: MissionsDef
+  m_EditorClassIdentifier:
+  missionBatchCount: 3
+  missionDurationsSeconds: 86400
+  allMissions:
+  - {fileID: 11400000, guid: b26b82d04f027de42a476f2beecad1e8, type: 2}
+  - {fileID: 11400000, guid: b489f236ca5d52d4ea1573bf160269e2, type: 2}
+  - {fileID: 11400000, guid: ac138e2055b079542a4283b3724d7d9f, type: 2}
+  - {fileID: 11400000, guid: 0e16f4475fd67654d9465dd858d81bb0, type: 2}
+  - {fileID: 11400000, guid: 924b7da43b6ddf944853ce4c68d76371, type: 2}
+  - {fileID: 11400000, guid: 8b161537b61c83d4dba47df1c677c44a, type: 2}
+  - {fileID: 11400000, guid: 86df8aa9f98f06746843dbd60d0fa6e2, type: 2}
+  - {fileID: 11400000, guid: 7d570a0b9254ef344a27fac73139bae0, type: 2}
+  - {fileID: 11400000, guid: 10980e6d0c7d008428f429f9ce09881a, type: 2}
+  - {fileID: 11400000, guid: b7f13da6c49bea149b433fa9b18f70b1, type: 2}
+  - {fileID: 11400000, guid: be62331e3377e284e9b415458c67ecde, type: 2}
+  - {fileID: 11400000, guid: 6e199f366df100d4c9e55a177dbe4532, type: 2}
+  - {fileID: 11400000, guid: 2ea2d40361b68244da170655dc1e82c4, type: 2}
+  - {fileID: 11400000, guid: aa7fcb91989d23c48bd6e190f1f59f78, type: 2}
+  - {fileID: 11400000, guid: a1caa61e3adda92498818b8e967a56b8, type: 2}
+  - {fileID: 11400000, guid: db496b43b5fbc74419d71a135092b1c5, type: 2}
+  - {fileID: 11400000, guid: b5c6664ff96dd364f99fe8a1f9571eae, type: 2}
+  - {fileID: 11400000, guid: bc5a374638959294d81bdd3437b14d92, type: 2}
+  - {fileID: 11400000, guid: c828ad543df242841aa642dcac75da49, type: 2}
+  - {fileID: 11400000, guid: 1c7a1efb780b7c744adb409ee4b1e67c, type: 2}
+  - {fileID: 11400000, guid: f240c34341d5705459fe1cd4092320df, type: 2}
+  - {fileID: 11400000, guid: bd16be7bfbef8f04c85a614f65cdccff, type: 2}
+  - {fileID: 11400000, guid: 1ed85b2eb353da9418498c53ee56103d, type: 2}
+  - {fileID: 11400000, guid: 475917ad1ab8c1c4eb6624e6c3966cfe, type: 2}
+  - {fileID: 11400000, guid: dea0d0004815da845bdc57bd8670bc85, type: 2}
+  - {fileID: 11400000, guid: 56d9231439475254aba43b228dbb41a6, type: 2}
+  - {fileID: 11400000, guid: c5828babc346f36488521c032e4c6f77, type: 2}
+  rewardsMultiplier: 3

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using Sirenix.OdinInspector;
+using UnityEngine.UI;
 
 public class GameplayUIManager : Singleton<GameplayUIManager>
 {
@@ -13,6 +14,15 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     [SerializeField] private LoseUI loseUI;
     [SerializeField] private WinUI winUI;
     [SerializeField] private PauseUI pauseUI;
+    [SerializeField] private RewardPopupController rewardPopupController;
+    [SerializeField] private Sprite coinIcon;
+    [SerializeField] private int rewardValue = 15;
+    [SerializeField] private Button marketingButton;
+    [SerializeField] private MarketingSkinPanel marketingPanel;
+    [SerializeField] private Button disableUI;
+    [SerializeField] private List<GameObject> marketingObjects;
+
+    private bool isDisableUI;
     
     public PauseUI PauseUI => pauseUI;
     public ReviveUI ReviveUI => reviveUI;
@@ -20,6 +30,21 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     public FadeUI FadeUI => fadeUI;
     public WinUI WinUI => winUI;
     public LoseUI LoseUI => loseUI;
+    public RewardPopupController RewardPopupController => rewardPopupController;
+
+    private void Start()
+    {
+        if (marketingButton != null && marketingPanel != null)
+        {
+            marketingButton.onClick.AddListener(marketingPanel.Show);
+        }
+        
+        if (disableUI != null && marketingObjects != null)
+        {
+            isDisableUI = true;
+            disableUI.onClick.AddListener(OnClickDisableUI);
+        }
+    }
 
     public void PlaySFXButton()
     {
@@ -39,5 +64,21 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     public void OnReviveDecisionUI(bool acceptRevive)
     {
         GameplayManager.Instance.OnReviveDecision(acceptRevive);
+    }
+
+    public void ShowRewardPopup()
+    {
+        GameManager.Instance.RewardHitPenguin(rewardValue);
+        rewardPopupController.Show(rewardValue, coinIcon);
+    }
+
+    private void OnClickDisableUI()
+    {
+        foreach (var obj in marketingObjects)
+        {
+            obj.SetActive(!isDisableUI);
+        }
+                
+        isDisableUI = !isDisableUI;
     }
 }

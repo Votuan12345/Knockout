@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6be5a0f90961ce0dd448ebbd1047a6d, type: 3}
+  m_Name: SkinBboy
+  m_EditorClassIdentifier:
+  purchaseCost: 1
+  premium: 0
+  thumbnail: {fileID: 21300000, guid: f284cc2f899236c4a9406d6710aad43f, type: 2}
+  mesh: {fileID: 4300000, guid: d352e18dea343384b8402387f2f06cb7, type: 2}
+  rarity: 1
