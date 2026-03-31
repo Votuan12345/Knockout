@@ -303,9 +303,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.43
-  m_Height: 1.4935116
+  m_Height: 1.4964849
   m_Direction: 1
-  m_Center: {x: 0.013019353, y: 0.7558177, z: 0.007254392}
+  m_Center: {x: 0.013019353, y: 0.7543302, z: 0.007254392}
 --- !u!114 &2399277185005920157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352,11 +352,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac4c5a84debe43ae88b95f9315d72c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forceMultiplier: 2.5
-  minImpact: 0.2
-  weakPushMultiplier: 0.85
-  strongPushMultiplier: 1.5
-  balanceThreshold: 0.5
 --- !u!1001 &12781611617604318
 PrefabInstance:
   m_ObjectHideFlags: 0

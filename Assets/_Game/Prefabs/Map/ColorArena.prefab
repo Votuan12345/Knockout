@@ -125,6 +125,7 @@ MonoBehaviour:
   - {fileID: 6016376826048046520}
   - {fileID: 8354965153139078889}
   platformGroup: {fileID: 4514526730913333165}
+  rainObject: {fileID: 0}
 --- !u!1 &1294400108143229063
 GameObject:
   m_ObjectHideFlags: 0

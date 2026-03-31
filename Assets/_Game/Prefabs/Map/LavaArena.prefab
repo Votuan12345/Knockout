@@ -92,6 +92,7 @@ MonoBehaviour:
   - {fileID: 6016376826048046520}
   - {fileID: 8354965153139078889}
   platformGroup: {fileID: 4282193080310514009}
+  _deadZoneTrigger: {fileID: 4986028734162256629}
 --- !u!1 &796092199264239092
 GameObject:
   m_ObjectHideFlags: 0

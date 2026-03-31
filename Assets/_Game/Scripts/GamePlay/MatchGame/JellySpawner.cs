@@ -100,7 +100,7 @@ public class JellySpawner : MonoBehaviour
     // Random vị trí tránh penguin
     // =============================================
 
-    private Vector3 GetSafeRandomPosition(float padding = 1.5f)
+    private Vector3 GetSafeRandomPosition(float padding = 2f)
     {
         for (int i = 0; i < maxRetry; i++)
         {

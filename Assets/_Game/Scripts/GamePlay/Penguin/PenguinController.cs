@@ -23,8 +23,6 @@ namespace Game.Penguin
         private Vector3 startRotation;
 
         public event Action OnDeath;
-
-        private GameObject splashEffectOb;
         
         protected CancellationTokenSource _deadCTS;
         public PenguinController LastAttacker { get; private set; }
@@ -123,29 +121,20 @@ namespace Game.Penguin
                 _rb.rotation.eulerAngles.y,
                 randomZ
             );
-
+            
             try
             {
-                var effect = GameplayManager.Instance.ShowSplashEffect(transform.position);
-                
                 await transform
                     .DORotate(targetRotation, 0.4f)
                     .SetEase(Ease.OutQuad)
                     .SetUpdate(true)
                     .ToUniTask(cancellationToken: _deadCTS.Token);
-
-                if (splashEffectOb != null)
-                {
-                    splashEffectOb.SetActive(true);
-                }
                 
-                await UniTask.Delay(2000, ignoreTimeScale: true, cancellationToken: _deadCTS.Token);
+                GameplayManager.Instance.ShowSplashEffect(transform.position).Forget();
+
+                await UniTask.Delay(2000, cancellationToken: _deadCTS.Token);
                 
                 gameObject.SetActive(false);
-                
-                await UniTask.Delay(2600, ignoreTimeScale: true, cancellationToken: _deadCTS.Token);
-                
-                if(effect != null) GameplayManager.Instance.HideSplashEffect(effect);
             }
             catch (OperationCanceledException)
             {

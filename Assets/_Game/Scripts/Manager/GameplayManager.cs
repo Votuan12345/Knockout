@@ -4,6 +4,7 @@ using UnityEngine;
 using System;
 using System.Threading;
 using Cinemachine;
+using Cysharp.Threading.Tasks;
 using Game.Camera;
 
 public class GameplayManager : Singleton<GameplayManager>
@@ -25,9 +26,12 @@ public class GameplayManager : Singleton<GameplayManager>
     private Cinemachine3rdPersonFollow _penguinFollow;
     
     private ObjectPool<GameObject> _objectPool;
+    private CancellationTokenSource _cts;
     
     private void Start()
     {
+        _cts = new CancellationTokenSource();
+        
         mapManager.SpawnMap(GameManager.Instance.CurrentMapId);
         matchGameController.Initialize(mapManager.CurrentMap, mapManager.PenguinNpcs, mapManager.PenguinPlayer);
         
@@ -79,18 +83,32 @@ public class GameplayManager : Singleton<GameplayManager>
         _penguinFollow.Damping = _oldDampingCameraPenguin;
     }
 
-    public GameObject ShowSplashEffect(Vector3 position)
+    public async UniTask ShowSplashEffect(Vector3 position)
     {
-        if (_objectPool == null) return null;
-        var splashEffect = _objectPool.Get();
-        splashEffect.transform.position = position;
-        
-        return splashEffect;
+        if (_objectPool != null)
+        {
+            var splashEffect = _objectPool.Get();
+            splashEffect.transform.position = position;
+
+            try
+            {
+                await UniTask.WaitUntil(() => !splashEffect.gameObject.activeSelf, cancellationToken: _cts.Token);
+            }
+            catch(OperationCanceledException){}
+            
+            HideSplashEffect(splashEffect);
+        }
     }
 
     public void HideSplashEffect(GameObject splashEffect)
     {
         _objectPool.Release(splashEffect);
+    }
+
+    private void OnDestroy()
+    {
+        _cts.Cancel();
+        _cts.Dispose();
     }
 }
 

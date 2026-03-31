@@ -6,9 +6,9 @@ using UnityEngine;
 
 public class Jelly : MonoBehaviour
 {
-    [Header("Config")]
-    [SerializeField] private float bounceForce     = 12f;
-
+    private const float mutiForce = 1.6f;
+    private const float maxForce = 20f;
+    
     private Tween bounceTween;
     private Vector3 _originalScale;
     
@@ -31,23 +31,24 @@ public class Jelly : MonoBehaviour
     private void Bounce(PenguinController penguin, Collision collision)
     {
         var rb = penguin.Rigidbody;
-        
+
         Vector3 incomingVelocity = rb.velocity;
         incomingVelocity.y = 0f;
 
-        if (incomingVelocity.sqrMagnitude > 0.1f)
-        {
-            Vector3 bounceDir = (rb.position - transform.position).normalized;
-            // (rb.position - transform.position).normalized;
+        float speed = incomingVelocity.magnitude;
+        if (speed < 0.12f) return;
 
-            bounceDir.y = 0f;
-            bounceDir.Normalize();
+        Vector3 bounceDir = (rb.position - transform.position);
+        bounceDir.y = 0f;
+        bounceDir.Normalize();
+
+        rb.velocity = Vector3.zero;
+
+        var force = Mathf.Clamp(mutiForce * speed, 1f, maxForce);
         
-            rb.velocity = Vector3.zero;
-            rb.AddForce(bounceDir * bounceForce, ForceMode.Impulse);
-        
-            BounceAnimation();
-        }
+        rb.AddForce(force * bounceDir, ForceMode.Impulse);
+
+        BounceAnimation();
     }
 
     [Button("Test Animation")]

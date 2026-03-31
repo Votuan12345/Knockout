@@ -91,6 +91,7 @@ MonoBehaviour:
   - {fileID: 6016376826048046520}
   - {fileID: 8354965153139078889}
   platformGroup: {fileID: 244799966022131474}
+  _deadZoneTrigger: {fileID: 2089923481405912174}
   scaleReducePerTurn: 1
   minScale: 0.1
 --- !u!1 &1294400108143229063

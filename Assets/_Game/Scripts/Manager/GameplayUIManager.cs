@@ -34,15 +34,20 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
 
     private void Start()
     {
-        if (marketingButton != null && marketingPanel != null)
+        if (marketingButton != null && marketingPanel != null && marketingButton.gameObject.activeSelf)
         {
             marketingButton.onClick.AddListener(marketingPanel.Show);
         }
         
-        if (disableUI != null && marketingObjects != null)
+        if (disableUI != null && marketingObjects != null && disableUI.gameObject.activeSelf)
         {
             isDisableUI = true;
             disableUI.onClick.AddListener(OnClickDisableUI);
+        }
+
+        if (!rewardPopupController.gameObject.activeSelf)
+        {
+            rewardPopupController.gameObject.SetActive(true);
         }
     }
 

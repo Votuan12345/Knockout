@@ -38,7 +38,7 @@ public class MatchGameController : MonoBehaviour
     private PenguinSnapshot                     _playerSnapshot;
 
     public event Action OnTakeSnapshot;
-    public event Action OnRevive;
+    public event Action OnRevive; // Revive
     public event Action OnRestartGame;
     
     public MatchResult Result => _pendingResult;

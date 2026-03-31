@@ -16,9 +16,10 @@ public class RewardPopup : MonoBehaviour
     [SerializeField] private float moveY = 100f;
     [SerializeField] private float duration = 1f;
     [SerializeField] private float popScale = 1.2f;
-
-    private Sequence _seq;
+    [SerializeField] private float delay = 0.25f;
     
+    private Sequence _seq;
+
     public void Play(string value, Sprite iconSprite, Action<RewardPopup> onComplete)
     {
         text.text = value;
@@ -37,13 +38,14 @@ public class RewardPopup : MonoBehaviour
         
         // pop scale
         _seq.Append(rect.DOScale(1f, 0.25f).SetEase(Ease.OutBack));
-
+        _seq.AppendInterval(delay);
         // move + fade
         _seq.Append(rect.DOAnchorPos(endPos, duration).SetEase(Ease.OutCubic));
         _seq.Join(canvasGroup.DOFade(0f, duration));
 
         _seq.OnComplete(() =>
         {
+            rect.anchoredPosition = startPos;
             onComplete?.Invoke(this);
         });
     }

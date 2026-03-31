@@ -59,7 +59,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -142,8 +142,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Knockout! +100
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0630d0cab8c7a424eb7d5d93b345149b, type: 2}
-  m_sharedMaterial: {fileID: -4867530295369039637, guid: 0630d0cab8c7a424eb7d5d93b345149b,
+  m_fontAsset: {fileID: 11400000, guid: 60db4c10e2c62fb42bdd2930eeac686f, type: 2}
+  m_sharedMaterial: {fileID: -4867530295369039637, guid: 60db4c10e2c62fb42bdd2930eeac686f,
     type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -246,7 +246,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 215.9, y: -8.3}
+  m_AnchoredPosition: {x: 215.9, y: 0}
   m_SizeDelta: {x: 380.00134, y: 114.1374}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &9116440015378042599
@@ -268,6 +268,7 @@ MonoBehaviour:
   moveY: 100
   duration: 1
   popScale: 1.2
+  delay: 0.25
 --- !u!225 &4737968697396566286
 CanvasGroup:
   m_ObjectHideFlags: 0

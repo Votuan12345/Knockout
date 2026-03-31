@@ -11,7 +11,7 @@ public abstract class ArenaController : MonoBehaviour
     public List<Transform> npcSpawns;
     
     [SerializeField] protected PlatformGroup platformGroup;
-
+    
     protected ArenaShrinkSystem _shrink;
     protected readonly List<PenguinController> _penguins = new();
     protected MatchGameController matchGameController;

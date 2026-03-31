@@ -45,6 +45,10 @@ public class NpcHitState : NpcBaseState
         agent.Warp(npc.transform.position);
         agent.updatePosition = true;
         agent.updateRotation = true;
-        agent.isStopped = false;
+        
+        if (agent.isOnNavMesh)
+        {
+            agent.isStopped = false;
+        }
     }
 }

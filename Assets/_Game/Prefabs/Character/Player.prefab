@@ -71,6 +71,8 @@ MonoBehaviour:
     materials: []
   ren: {fileID: 0}
   skinType: 0
+  skinsModel: []
+  skinDatabase: {fileID: 0}
 --- !u!1 &716554799947435555
 GameObject:
   m_ObjectHideFlags: 0
@@ -117,8 +119,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HorizontalForce: 150
-  range: 2
-  angle: 120
+  range: 2.2
+  angle: 135
   targetLayer:
     serializedVersion: 2
     m_Bits: 256

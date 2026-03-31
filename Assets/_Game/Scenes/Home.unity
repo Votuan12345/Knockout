@@ -6585,6 +6585,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: GachaShopUI
       objectReference: {fileID: 0}
+    - target: {fileID: 5429584391915022417, guid: 8d036ab98dae5e143a3236227960ce33,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6571199136768275033, guid: 8d036ab98dae5e143a3236227960ce33,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7335,6 +7345,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 763361036}
     m_Modifications:
+    - target: {fileID: 1379744140450574450, guid: c177fb37e5ad69549b37692abbdd17ff,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2484985394740287358, guid: c177fb37e5ad69549b37692abbdd17ff,
         type: 3}
       propertyPath: m_Pivot.x
@@ -7433,6 +7448,11 @@ PrefabInstance:
     - target: {fileID: 2484985394740287358, guid: c177fb37e5ad69549b37692abbdd17ff,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5113756822785348225, guid: c177fb37e5ad69549b37692abbdd17ff,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5681317084933102723, guid: c177fb37e5ad69549b37692abbdd17ff,

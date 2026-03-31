@@ -133,9 +133,12 @@ public class Platform : MonoBehaviour
 
         float newMinX = center.x - targetSize.x * 0.5f;
         float newMaxX = center.x + targetSize.x * 0.5f;
-        float newMinZ = center.z - targetSize.z * 0.5f;
-        float newMaxZ = center.z + targetSize.z * 0.5f;
+        // float newMinZ = center.z - targetSize.z * 0.5f;
+        // float newMaxZ = center.z + targetSize.z * 0.5f;
 
+        float newMaxZ = newMaxX;
+        float newMinZ = newMinX;
+        
         foreach (var penguin in penguins)
         {
             if (penguin == null || !penguin.IsAlive || !penguin.gameObject.activeSelf) continue;
