@@ -1,9 +1,6 @@
-﻿using Cysharp.Threading.Tasks;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
-using Sirenix.OdinInspector;
 using UnityEngine.UI;
 
 public class GameplayUIManager : Singleton<GameplayUIManager>
@@ -49,11 +46,6 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
         {
             rewardPopupController.gameObject.SetActive(true);
         }
-    }
-
-    public void PlaySFXButton()
-    {
-        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
     }
 
     public void RestartGameUI()
