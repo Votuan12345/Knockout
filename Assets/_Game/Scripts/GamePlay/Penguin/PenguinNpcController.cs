@@ -47,18 +47,24 @@ namespace Game.Penguin
             _chosenDirection = ChooseDirection();
         }
         
-        
         public async UniTask ConfirmAndRotate(CancellationToken token)
         {
             if (_chosenDirection == Vector3.zero) return;
 
             _targetRotation = Quaternion.LookRotation(_chosenDirection, Vector3.up);
             _isRotating     = true;
-            
-            await UniTask.WaitUntil(
-                () => !_isRotating,
-                cancellationToken: token
-            );
+
+            try
+            {
+                await UniTask.WaitUntil(
+                    () => !_isRotating,
+                    cancellationToken: token
+                );
+            }
+            catch (OperationCanceledException)
+            {
+                _isRotating = false;
+            }
         }
 
         public Vector3 ChosenDirection => _chosenDirection;

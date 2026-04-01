@@ -6,13 +6,10 @@ using UnityEngine;
 
 public class PolarPortalsArena : ArenaController
 {
-    [Header("Portal")] [SerializeField] private PortalManager portalManager;
-
-    [Header("Shrink Config")] [SerializeField]
-    private int warningEveryTurn = 3;
-
+    [Header("Portal")] 
+    [SerializeField] private PortalManager portalManager;
+    
     private readonly CustomShrinkStrategy _strategy = new();
-    private int _turnCount = 0;
 
     public override void Init(
         MatchGameController matchGameController,
@@ -29,27 +26,28 @@ public class PolarPortalsArena : ArenaController
 
     public override async UniTask OnTurnEnd(int turn, CancellationToken token)
     {
-        _turnCount++;
-        
-        if (_turnCount == warningEveryTurn - 1)
+        int cycle = turn % 3;
+
+        if (cycle == 2)
         {
             _shrink.WarningNextGroup();
         }
-        else if (_turnCount == warningEveryTurn)
+        else if (cycle == 0)
         {
             await _shrink.ShrinkNext(_penguins, token);
-            _turnCount = 0;
         }
+        
+        GameLogger.Log("EndTurn");
     }
 
     // =============================================
     // Khi 1 khu vực bị xóa → xóa portal thuộc khu vực đó
     // =============================================
 
-    private void OnGroupDeactivated(int groupId)
+    private void OnGroupDeactivated(int groupId, float duration)
     {
         var cts = new CancellationTokenSource();
-        portalManager.DeactivateGroup(groupId, cts.Token)
+        portalManager.DeactivateGroup(groupId, duration, cts.Token)
             .ContinueWith(() => cts.Dispose())
             .Forget();
     }

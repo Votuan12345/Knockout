@@ -5,10 +5,7 @@ using Game.Input;
 using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
-using System.Net;
-using System.Threading;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Game.Player
 {
@@ -301,6 +298,7 @@ namespace Game.Player
         {
             CanAttack = true;
             PlayerFsm.ChangeState(PlayerFsm.HitState);
+            ActionController.EndCurrent();
         }
 
         // ReSharper disable Unity.PerformanceAnalysis

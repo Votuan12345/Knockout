@@ -29,14 +29,19 @@ public class MatchGameController : MonoBehaviour
     private MatchResult _pendingResult = MatchResult.None;
     private bool _isReviving = false;
     private int _reviveCount = 0;
+    
+    [ShowInInspector, ReadOnly]
     private int _turn = 0;
-
+    
+    [ShowInInspector, ReadOnly]
+    private int _turnTakeSnapshot = 0;
+    
     // Penguin snapshots
     private IReadOnlyList<PenguinNpcController> _npcs;
     private PenguinPlayerController             _penguinPlayer;
     private PenguinSnapshot[]                   _npcSnapshots;
     private PenguinSnapshot                     _playerSnapshot;
-
+    
     public event Action OnTakeSnapshot;
     public event Action OnRevive; // Revive
     public event Action OnRestartGame;
@@ -133,7 +138,8 @@ public class MatchGameController : MonoBehaviour
         _isReviving = false;
         _reviveCount = 0;
         _turn = 0;
-
+        _turnTakeSnapshot = 0;
+        
         arenaShrinkSystem.Restart();
         OnRestartGame?.Invoke();
         
@@ -165,7 +171,8 @@ public class MatchGameController : MonoBehaviour
             
             try
             {
-                SnapshotTask(matchToken).Forget();
+                // Snapshot in new round
+                SnapshotTask(_turnCts.Token).Forget();
                 
                 await penguinPhase.RunTurn(_turn, _turnCts.Token);
                 await arena.OnTurnEnd(_turn, _turnCts.Token);
@@ -222,13 +229,19 @@ public class MatchGameController : MonoBehaviour
         _reviveDecisionSource?.TrySetResult();
     }
 
-    private async UniTask SnapshotTask(CancellationToken matchToken)
+    private async UniTask SnapshotTask(CancellationToken turnToken)
     {
-        await UniTask.Delay(2000, cancellationToken: matchToken);
-        arenaShrinkSystem.TakeSnapshot();
-        TakePenguinSnapshot();
+        try
+        {
+            await UniTask.Delay(3000, cancellationToken: turnToken);
+            arenaShrinkSystem.TakeSnapshot();
+            TakePenguinSnapshot();
+            _turnTakeSnapshot = _turn;
         
-        OnTakeSnapshot?.Invoke();
+            GameLogger.Log("Snapshot: " +  _turnTakeSnapshot);
+        
+            OnTakeSnapshot?.Invoke();
+        } catch(OperationCanceledException){}
     }
     
     private async UniTask DoRevive(CancellationToken matchToken)
@@ -251,7 +264,7 @@ public class MatchGameController : MonoBehaviour
         GameplayManager.Instance.ResetCameraPenguinCamera();
         _isReviving    = false;
         _pendingResult = MatchResult.None;
-        _turn--;
+        _turn = Mathf.Max(0, _turnTakeSnapshot - 1);
         
         OnRevive?.Invoke();
     }
@@ -263,7 +276,7 @@ public class MatchGameController : MonoBehaviour
         _playerSnapshot = new PenguinSnapshot
         {
             Position = prb.position,
-            Rotation = prb.rotation,
+            Rotation = Quaternion.Euler(0f, prb.rotation.eulerAngles.y, 0f),
             IsAlive = true
         };
 
@@ -273,7 +286,7 @@ public class MatchGameController : MonoBehaviour
             _npcSnapshots[i] = new PenguinSnapshot
             {
                 Position = rb.position,
-                Rotation = rb.rotation,
+                Rotation = Quaternion.Euler(0f, rb.rotation.eulerAngles.y, 0f),
                 IsAlive = _npcs[i].IsAlive
             };
         }

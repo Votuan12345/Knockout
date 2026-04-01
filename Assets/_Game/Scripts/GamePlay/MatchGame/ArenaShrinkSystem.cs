@@ -52,18 +52,22 @@ public class ArenaShrinkSystem : MonoBehaviour
         _platformSnapshot.Clear();
         foreach (var p in _group.GetAll())
             _platformSnapshot[p] = p.TakeSnapshot();
+        
+        _strategy.TakeSnapshot(_group);
     }
 
     public void RestoreSnapshot()
     {
         foreach (var (platform, snapshot) in _platformSnapshot)
             platform.RestoreFromSnapshot(snapshot);
+        
+        _strategy.RestoreSnapshot();
     }
 
     // =============================================
     // Restart
     // =============================================
-
+    
     public void Restart()
     {
         _strategy.Reset();

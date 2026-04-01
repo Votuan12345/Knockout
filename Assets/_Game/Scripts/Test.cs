@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
@@ -38,4 +39,11 @@ public class Test : MonoBehaviour
         if (boneMap.TryGetValue(smr.rootBone.name, out var root))
             smr.rootBone = root;
     }
+    
+    [Button("Chia du")]
+    public int ChiaDu(int a, int b)
+    {
+        return a % b;
+    }
 }
+#endif

@@ -23,7 +23,7 @@ public class PortalManager : MonoBehaviour
     /// <summary>
     /// Deactivate tất cả portal thuộc groupId bị xóa
     /// </summary>
-    public async UniTask DeactivateGroup(int groupId, CancellationToken token)
+    public async UniTask DeactivateGroup(int groupId, float duration, CancellationToken token)
     {
         var tasks = new List<UniTask>();
         
@@ -32,8 +32,8 @@ public class PortalManager : MonoBehaviour
             if (pair.GroupId != groupId) continue;
             
             // Chỉ deactivate cái còn active
-            if (pair.PortalA.IsActive) tasks.Add(pair.PortalA.Deactivate(token));
-            if (pair.PortalB.IsActive) tasks.Add(pair.PortalB.Deactivate(token));
+            if (pair.PortalA.IsActive) tasks.Add(pair.PortalA.Deactivate(duration, token));
+            if (pair.PortalB.IsActive) tasks.Add(pair.PortalB.Deactivate(duration, token));
         }
 
         if (tasks.Count > 0)

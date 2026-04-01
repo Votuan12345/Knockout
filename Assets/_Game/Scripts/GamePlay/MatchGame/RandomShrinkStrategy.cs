@@ -8,7 +8,8 @@ public class RandomShrinkStrategy : IShrinkStrategy
 {
     private readonly int _countPerTurn;
     private readonly List<Platform> _warningPlatforms = new();
-
+    private readonly List<Platform> _warningPlatformsTakeSnapshot = new();
+    
     public RandomShrinkStrategy(int countPerTurn = 3)
     {
         _countPerTurn = countPerTurn;
@@ -42,12 +43,31 @@ public class RandomShrinkStrategy : IShrinkStrategy
 
         _warningPlatforms.Clear();
         await UniTask.WhenAll(tasks);
+        
+        // Wait for objects to settle after falling
+        await UniTask.Delay(1000, cancellationToken: token);
     }
 
     public bool IsFinished(PlatformGroup group)
         => group.GetAllActive().Count <= 1;
 
-    public void Reset() { }
+    public void TakeSnapshot(PlatformGroup group)
+    {
+        _warningPlatformsTakeSnapshot.Clear();
+        _warningPlatformsTakeSnapshot.AddRange(_warningPlatforms);
+    }
+
+    public void RestoreSnapshot()
+    {
+        _warningPlatforms.Clear();
+        _warningPlatforms.AddRange(_warningPlatformsTakeSnapshot);
+    }
+
+    public void Reset()
+    {
+        _warningPlatforms.Clear();
+        _warningPlatformsTakeSnapshot.Clear();
+    }
 
     private static void Shuffle(List<Platform> list)
     {

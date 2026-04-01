@@ -59,5 +59,10 @@ public class ScaleShrinkStrategy : IShrinkStrategy
         return false;
     }
 
+    public void TakeSnapshot(PlatformGroup group)
+    {
+        
+    }
+    public void RestoreSnapshot(){}
     public void Reset() { } 
 }

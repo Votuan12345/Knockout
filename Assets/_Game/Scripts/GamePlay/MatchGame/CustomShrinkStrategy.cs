@@ -8,9 +8,11 @@ using UnityEngine;
 public class CustomShrinkStrategy : IShrinkStrategy
 {
     private int _currentGroup = 0;
+    private int _currentGroupSnapShot = 0;
+    
     private readonly List<Platform> _warningPlatforms = new();
     
-    public event Action<int> OnGroupDeactivated;
+    public event Action<int, float> OnGroupDeactivated;
     public event Action OnRestart;
     
     public void Warning(PlatformGroup group)
@@ -44,9 +46,12 @@ public class CustomShrinkStrategy : IShrinkStrategy
         int deactivatedGroup = _currentGroup;
         
         // Event Action
-        OnGroupDeactivated?.Invoke(deactivatedGroup);
+        OnGroupDeactivated?.Invoke(deactivatedGroup, duration);
         
         await UniTask.WhenAll(tasks);
+        
+        // Wait for objects to settle after falling
+        await UniTask.Delay(1000, cancellationToken: token);
         
         _currentGroup++;
     }
@@ -54,9 +59,20 @@ public class CustomShrinkStrategy : IShrinkStrategy
     public bool IsFinished(PlatformGroup group)
         => _currentGroup > group.GetMaxGroup();
 
+    public void TakeSnapshot(PlatformGroup group)
+    {
+        _currentGroupSnapShot = _currentGroup;
+    }
+
+    public void RestoreSnapshot()
+    {
+        _currentGroup = _currentGroupSnapShot;
+    }
+    
     public void Reset()
     {
         _currentGroup = 0;
+        _currentGroupSnapShot = 0;
         OnRestart?.Invoke();
     }
 }

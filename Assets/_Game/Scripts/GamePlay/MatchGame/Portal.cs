@@ -112,7 +112,7 @@ public class Portal : MonoBehaviour
     // Deactivate (khi khu vực bị xóa)
     // =============================================
 
-    public async UniTask Deactivate(CancellationToken token)
+    public async UniTask Deactivate(float duration, CancellationToken token)
     {
         IsActive = false;
 
@@ -122,7 +122,7 @@ public class Portal : MonoBehaviour
 
         //animator?.SetTrigger(DeactiveHash);
         await transform
-            .DOMoveY(transform.position.y - 8f, 0.6f)
+            .DOMoveY(transform.position.y - 8f, duration)
             .SetEase(Ease.InCubic)
             .SetUpdate(true)
             .ToUniTask(cancellationToken: token);

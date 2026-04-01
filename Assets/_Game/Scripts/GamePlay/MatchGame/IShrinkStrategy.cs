@@ -15,5 +15,7 @@ public interface IShrinkStrategy
  
     bool IsFinished(PlatformGroup group);
 
+    void TakeSnapshot(PlatformGroup group);
+    void RestoreSnapshot();
     void Reset();
 }
