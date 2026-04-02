@@ -96,6 +96,7 @@ namespace Game.Penguin
             _rb.velocity = Vector3.zero;
             _rb.angularVelocity = Vector3.zero;
             _rb.isKinematic = true;
+            _rb.useGravity = false;
             
             SetFreezeRositionX(_rb, false);
             SetFreezeRositionZ(_rb, false);
@@ -211,6 +212,7 @@ namespace Game.Penguin
             transform.position = startPosition;
             transform.eulerAngles = startRotation;
             _rb.isKinematic = false;
+            _rb.useGravity = true;
             
             ResetHit();
         }

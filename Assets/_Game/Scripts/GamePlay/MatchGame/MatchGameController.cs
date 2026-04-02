@@ -47,6 +47,7 @@ public class MatchGameController : MonoBehaviour
     public event Action OnRestartGame;
     
     public MatchResult Result => _pendingResult;
+    public ArenaController Arena => arena;
     
     public void Initialize(ArenaController arena, IReadOnlyList<PenguinNpcController> penguinNpcs,
         PenguinPlayerController penguinPlayerController)
@@ -319,6 +320,7 @@ public class MatchGameController : MonoBehaviour
         rb.velocity        = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         rb.isKinematic = false;
+        rb.useGravity = true;
         
         rb.MovePosition(snap.Position);
         rb.MoveRotation(snap.Rotation);

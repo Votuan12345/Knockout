@@ -45,7 +45,6 @@ public class AudioManager : Singleton<AudioManager>
     public PlayerData AudioData { get; private set; }
     public bool IsMusicOn { get; private set; }
     public bool IsSoundOn { get; private set; }
-    public int CurrentSfxIndex { get; private set; }
     
     private int bgIndex;
     private CancellationTokenSource cts;
@@ -98,7 +97,7 @@ public class AudioManager : Singleton<AudioManager>
             {
                 var clip = bg[bgIndex];
 
-                PlayMusic(clip);
+                PlayMusic(clip, loop: false);
                 
                 int delayMs = Mathf.CeilToInt(clip.length * 1000f);
 
@@ -137,12 +136,11 @@ public class AudioManager : Singleton<AudioManager>
     {
         if (clip == null) return;
         
-        CurrentSfxIndex = nextSfxIndex;
         AudioSource source = GetNextSfxSource();
         source.clip = clip;
         source.volume = volume;
         source.loop = false;
-        source.Play();
+        source.PlayOneShot(clip);
     }
 
     private AudioSource GetNextSfxSource()
@@ -152,6 +150,21 @@ public class AudioManager : Singleton<AudioManager>
         return source;
     }
 
+    public int PlaySFXStoppable(AudioClip clip, float volume = 1f)
+    {
+        if (clip == null) return -1;
+
+        int index = nextSfxIndex;
+        AudioSource source = GetNextSfxSource();
+        
+        source.clip   = clip;
+        source.volume = volume;
+        source.loop   = false;
+        source.Play();
+
+        return index; 
+    }
+    
     public void StopSfx(int soundIndex = 0)
     {
         if (soundIndex < 0 || soundIndex >= sfxSources.Count) return;

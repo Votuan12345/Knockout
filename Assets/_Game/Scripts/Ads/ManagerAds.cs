@@ -174,7 +174,6 @@ public class ManagerAds : MonoBehaviour
         LoadRewardedAd();
     }
 
-
     private void OnRewardedAdLoadedEvent(string adUnitId, MaxSdkBase.AdInfo adInfo)
     {
         // Rewarded ad is ready for you to show. MaxSdk.IsRewardedAdReady(adUnitId) now returns 'true'.
@@ -265,7 +264,7 @@ public class ManagerAds : MonoBehaviour
         MaxSdkCallbacks.Banner.OnAdExpandedEvent += OnBannerAdExpandedEvent;
         MaxSdkCallbacks.Banner.OnAdCollapsedEvent += OnBannerAdCollapsedEvent;
 
-        // Callback appOpen
+        // Callback appOpen 
         MaxSdk.LoadAppOpenAd(AppOpenAdUnitId);
         MaxSdkCallbacks.AppOpen.OnAdHiddenEvent += OnAppOpenDismissedEvent;
         MaxSdkCallbacks.AppOpen.OnAdRevenuePaidEvent += OnRevenueMAXPaidEvent;

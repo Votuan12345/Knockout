@@ -58,7 +58,7 @@ public class MapManager : MonoBehaviour
     [Button("Find Penguin")]
     private void FindPenguin()
     {
-        penguinPlayer = FindObjectOfType<PenguinPlayerController>();
+        penguinPlayer = FindObjectOfType<PenguinPlayerController>(true);
         
         penguinNpcs.Clear();
         penguinNpcs.AddRange(FindObjectsOfType<PenguinNpcController>(true));

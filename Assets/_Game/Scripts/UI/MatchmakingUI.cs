@@ -118,8 +118,7 @@ using UnityEngine.UI;
             try
             {
                 var clip = AudioManager.Instance.sfx_MatchFound;
-                AudioManager.Instance.PlaySFX(clip);
-                currentSfx = AudioManager.Instance.CurrentSfxIndex;
+                currentSfx = AudioManager.Instance.PlaySFXStoppable(clip);
 
                 int delayMs = Mathf.CeilToInt(clip.length * 1000f);
                 await UniTask.Delay(delayMs, ignoreTimeScale: true, cancellationToken: token);

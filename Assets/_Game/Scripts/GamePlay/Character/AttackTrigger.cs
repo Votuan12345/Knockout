@@ -15,7 +15,7 @@ public class AttackTrigger : MonoBehaviour
     protected virtual void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag(GameConst.PlayerTag) ||
-            other.CompareTag(GameConst.NPCTag))
+            other.CompareTag(GameConst.NpcTag))
         {
             targets.Add(other.transform);
         }

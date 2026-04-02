@@ -8,6 +8,7 @@ public abstract class ArenaController : MonoBehaviour
 {
     public MapId    mapId;
     public List<Transform> spawnPoints = new List<Transform>();
+    public float groundY;
     
     [SerializeField] protected PlatformGroup platformGroup;
     

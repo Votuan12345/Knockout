@@ -88,7 +88,15 @@ public class GameplayManager : Singleton<GameplayManager>
         if (_objectPool != null)
         {
             var splashEffect = _objectPool.Get();
-            splashEffect.transform.position = position;
+
+            if (matchGameController != null)
+            {
+                splashEffect.transform.position = new Vector3(position.x, matchGameController.Arena.groundY, position.z);
+            }
+            else
+            {
+                splashEffect.transform.position = position;
+            }
 
             try
             {
