@@ -23,6 +23,9 @@ public class SceneLoader : Singleton<SceneLoader>
         SceneId sceneId,
         CancellationToken token = default)
     {
+        // Hide Banner
+        if(ManagerAds.ins != null) ManagerAds.ins.HideBannerGame();
+        
         // ✅ Load scene + show splash song song
         var op = SceneManager.LoadSceneAsync(sceneId.ToString());
         op.allowSceneActivation = false;
@@ -36,6 +39,9 @@ public class SceneLoader : Singleton<SceneLoader>
         await UniTask.WaitUntil(() => op.isDone, cancellationToken: token);
 
         if (_splash != null) _splash.Hide();
+        
+        // Show Banner
+        if(ManagerAds.ins != null) ManagerAds.ins.HideBannerGame();
     }
 
     private static async UniTask WaitForSceneLoad(AsyncOperation op, CancellationToken token)

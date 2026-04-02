@@ -32,24 +32,26 @@ public class MapManager : MonoBehaviour
         currentMap.transform.localPosition = Vector3.zero;
         currentMap.transform.localRotation = Quaternion.identity;
         
-        if (penguinNpcs.Count > currentMap.npcSpawns.Count)
-            GameLogger.LogWarning($"NPC count ({penguinNpcs.Count}) > spawn points ({currentMap.npcSpawns.Count})");
-
+        if ((penguinNpcs.Count + 1) > currentMap.spawnPoints.Count)
+            GameLogger.LogWarning($"Penguins > spawn points");
+        
+        var spawnPoints = currentMap.Shuffle(currentMap.spawnPoints);
+        
         for (int i = 0; i < penguinNpcs.Count; i++)
         {
             var p = penguinNpcs[i];
 
-            if (i >= currentMap.npcSpawns.Count)
+            if (i >= spawnPoints.Count)
                 break;
             
-            p.transform.position = currentMap.npcSpawns[i].position;
-            p.transform.rotation = currentMap.npcSpawns[i].rotation;
+            p.transform.position = spawnPoints[i].position;
+            p.transform.rotation = spawnPoints[i].rotation;
             p.gameObject.SetActive(false);
             currentPenguinNpcs.Add(p);
         }
-
-        penguinPlayer.transform.position = currentMap.playerSpawn.position;
-        penguinPlayer.transform.rotation = currentMap.playerSpawn.rotation;
+        
+        penguinPlayer.transform.position = spawnPoints[^1].position;
+        penguinPlayer.transform.rotation = spawnPoints[^1].rotation;
         penguinPlayer.gameObject.SetActive(false);
     }
 

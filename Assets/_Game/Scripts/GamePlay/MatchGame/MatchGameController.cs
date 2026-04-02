@@ -337,10 +337,16 @@ public class MatchGameController : MonoBehaviour
         
         if (result == MatchResult.PlayerWin)
         {
+            if(AdsCountDownManager.Instance != null) 
+                AdsCountDownManager.Instance.ShowInterAds("WIN");
+            
             GameplayUIManager.Instance.WinUI.Show();
         }
         else if (result == MatchResult.PlayerLose)
         {
+            if(AdsCountDownManager.Instance != null) 
+                AdsCountDownManager.Instance.ShowInterAds("LOSE");
+            
             GameplayUIManager.Instance.LoseUI.Show();
         }
     }

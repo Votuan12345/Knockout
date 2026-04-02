@@ -1218,9 +1218,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1654119617}
-  - component: {fileID: 1654119616}
-  - component: {fileID: 1654119615}
-  - component: {fileID: 1654119614}
+  - component: {fileID: 1654119620}
+  - component: {fileID: 1654119619}
   - component: {fileID: 1654119618}
   m_Layer: 0
   m_Name: ManagerAds
@@ -1229,42 +1228,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1654119614
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654119613}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8b79e010af242349952ab2f146d89d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1654119615
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654119613}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8b52e1476cef08459331579d4f0d40d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1654119616
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654119613}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9377f7b6d17c744aaf4cc5e717fa3a5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1654119617
 Transform:
   m_ObjectHideFlags: 0
@@ -1277,8 +1240,7 @@ Transform:
   m_LocalPosition: {x: 960, y: 85.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2145909060}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1654119618
@@ -1290,10 +1252,46 @@ MonoBehaviour:
   m_GameObject: {fileID: 1654119613}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: db173104db73a314a9e47afbb5e0a8a9, type: 3}
+  m_Script: {fileID: 11500000, guid: a6311f6651830ee47a37b0f0fc1a4ed1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isMakingAds: 0
+  _DevKey: Mza5CYwx7pzKhdhcFcTHdm
+  _AppID: Mza5CYwx7pzKhdhcFcTHdm
+--- !u!114 &1654119619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1654119613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be847a7a91edfa04d8756af1ee3b72bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1654119620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1654119613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af228f964cb6df049bebfe1f4e62503b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SDK_KEY: 7PspscCcbGd6ohttmPcZTwGmZCihCW-Jwr7nSJN2a_9Mg0ERPs0tmGdKTK1gs__nr6XHQvK0vTNaTb1uR1mCIN
+  bannerAdUnitId: bf462b7ab72bdc73
+  colorBanner: {r: 0.74901974, g: 0.74901974, b: 0.74901974, a: 0}
+  interstitialAdUnitId: 3d4e0fa39b5c78fc
+  rewardedAdsAdUnitId: 83e453de868affea
+  timeShowAds: 90
+  isMaketing: 0
+  showAds: 1
+  AppOpenAdUnitId: a98cdae81601a9cd
+  _bannerAdUnitId: ca-app-pub-3940256099942544/9257395921
+  mrecAdUnitId: "\xABAndroid-ad-unit-ID\xBB"
 --- !u!1 &1661097190
 GameObject:
   m_ObjectHideFlags: 0
@@ -1498,7 +1496,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   loadingBar: {fileID: 1331470273}
   minLoadTime: 8
-  adsShowDelay: 7.85
 --- !u!1001 &1910764897
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1567,50 +1564,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ee6a213367ce9204eb0bd0a56a2bea95, type: 3}
---- !u!1 &2145909058
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2145909060}
-  - component: {fileID: 2145909059}
-  m_Layer: 0
-  m_Name: Mrec
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2145909059
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145909058}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: deafc234ea2b0ae4896d9f5d1c374ebf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &2145909060
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145909058}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1654119617}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4092721122994510623
 PrefabInstance:
   m_ObjectHideFlags: 0

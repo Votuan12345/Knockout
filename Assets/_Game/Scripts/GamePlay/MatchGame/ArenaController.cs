@@ -7,8 +7,7 @@ using UnityEngine;
 public abstract class ArenaController : MonoBehaviour
 {
     public MapId    mapId;
-    public Transform playerSpawn;
-    public List<Transform> npcSpawns;
+    public List<Transform> spawnPoints = new List<Transform>();
     
     [SerializeField] protected PlatformGroup platformGroup;
     
@@ -38,4 +37,20 @@ public abstract class ArenaController : MonoBehaviour
     }
 
     public abstract UniTask OnTurnEnd(int turn, CancellationToken token);
+    
+    public List<Transform> Shuffle(List<Transform> source)
+    {
+        if (source == null || source.Count <= 1)
+            return source;
+
+        var result = new List<Transform>(source); // clone list
+
+        for (int i = result.Count - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);
+            (result[i], result[j]) = (result[j], result[i]); // swap
+        }
+
+        return result;
+    }
 }

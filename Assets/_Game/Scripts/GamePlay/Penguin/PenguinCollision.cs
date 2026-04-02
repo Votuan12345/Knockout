@@ -4,7 +4,7 @@ namespace Game.Penguin
 {
     public class PenguinCollision : MonoBehaviour
     {
-        private const float minImpact = 0.1f;
+//        private const float minImpact = 0.1f;
 
         private PenguinController _self;
         private Rigidbody _rb;
@@ -26,11 +26,23 @@ namespace Game.Penguin
             if (_self.GetInstanceID() > other.GetInstanceID())
                 return;
             
-            float impact = collision.relativeVelocity.magnitude;
-            if (impact < minImpact) return;
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_bodyCollide);
             
-            other.RegisterHit(_self);
-            _self.RegisterHit(other);
+            if (_self.CompareTag(GameConst.PlayerTag))
+            {
+                other.RegisterHit(_self);
+            }
+
+            if (other.CompareTag(GameConst.PlayerTag))
+            {
+                _self.RegisterHit(other);
+            }
+            
+            //float impact = collision.relativeVelocity.magnitude;
+            // if (impact < minImpact) return;
+            //
+            // other.RegisterHit(_self);
+            // _self.RegisterHit(other);
         }
     }
 }

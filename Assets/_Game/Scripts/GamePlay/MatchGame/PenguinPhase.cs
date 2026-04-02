@@ -123,9 +123,9 @@ public class PenguinPhase : MonoBehaviour
     {
         for (int i = seconds; i > 0; i--)
         {
-            await UniTask.Delay(1000, cancellationToken: token);
-            
             if(i <= 3) AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_counDown);
+            
+            await UniTask.Delay(1000, cancellationToken: token);
         }
     }
 }

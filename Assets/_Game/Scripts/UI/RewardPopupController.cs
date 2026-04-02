@@ -69,6 +69,12 @@ public class RewardPopupController : MonoBehaviour
         _pool.Release(popup);
     }
 
+    private void OnDestroy()
+    {
+        _cts?.Cancel();
+        _cts?.Dispose();
+    }
+
     private struct RewardData
     {
         public string text;

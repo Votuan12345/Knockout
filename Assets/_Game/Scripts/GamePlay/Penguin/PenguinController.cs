@@ -28,7 +28,7 @@ namespace Game.Penguin
         public PenguinController LastAttacker { get; private set; }
         public float LastHitTime { get; private set; }
 
-        private const float HIT_MEMORY_DURATION = 2.0f;
+        private const float HIT_MEMORY_DURATION = 3.5f;
         
         protected virtual void Awake()
         {
@@ -124,13 +124,13 @@ namespace Game.Penguin
             
             try
             {
+                GameplayManager.Instance.ShowSplashEffect(transform.position).Forget();
+                
                 await transform
                     .DORotate(targetRotation, 0.4f)
                     .SetEase(Ease.OutQuad)
                     .SetUpdate(true)
                     .ToUniTask(cancellationToken: _deadCTS.Token);
-                
-                GameplayManager.Instance.ShowSplashEffect(transform.position).Forget();
 
                 await UniTask.Delay(2000, cancellationToken: _deadCTS.Token);
                 

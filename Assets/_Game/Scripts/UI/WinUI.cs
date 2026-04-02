@@ -61,8 +61,11 @@ public class WinUI : PopupUI
 
     private void OnClickClaimx2Button()
     {
-        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxCollectCoins, 0.7f);
-        Claim(rewardCount * 2);
+        ManagerAds.ins.ShowRewarded((x) =>
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxCollectCoins, 0.7f);
+            Claim(rewardCount * 2);
+        }, "REWARD_CLAIM_X2");
     }
 
     private void Claim(int value)

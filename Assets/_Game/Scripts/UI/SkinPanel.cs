@@ -155,28 +155,29 @@ public class SkinPanel : PopupUI
     {
         if (_currentTap == null) return;
 
-        GameManager.Instance.UnlockSkin(item.Id, _currentTap.Type);
-
-        // Refresh item này: có thể đã unlock + equipped
-        var playerData = DataManager.Instance.PlayerData;
-        bool equipped  = playerData.IsEquipped(item.Id, _currentTap.Type);
-
-        item.Setup(
-            GetSkinSO(item.Id),
-            DataManager.Instance.GetRuntimeData(item.Id, _currentTap.Type),
-            equipped
-        );
-
-        if (equipped)
+        ManagerAds.ins.ShowRewarded((x) =>
         {
-            if (_currentEquippedUI != null && _currentEquippedUI != item)
-                _currentEquippedUI.SetState(SkinState.Equip);
+            GameManager.Instance.UnlockSkin(item.Id, _currentTap.Type);
 
-            _currentEquippedUI = item;
-            _currentTap.ShowPreview(item.Id, ref _currentPreview);
-        }
+            // Refresh item này: có thể đã unlock + equipped
+            var playerData = DataManager.Instance.PlayerData;
+            bool equipped  = playerData.IsEquipped(item.Id, _currentTap.Type);
 
-        DataManager.Instance.SavePlayerData();
+            item.Setup(
+                GetSkinSO(item.Id),
+                DataManager.Instance.GetRuntimeData(item.Id, _currentTap.Type),
+                equipped
+            );
+
+            if (equipped)
+            {
+                if (_currentEquippedUI != null && _currentEquippedUI != item)
+                    _currentEquippedUI.SetState(SkinState.Equip);
+
+                _currentEquippedUI = item;
+                _currentTap.ShowPreview(item.Id, ref _currentPreview);
+            }
+        }, "REWARD_UNLOCK_SKIN");
     }
 
     // =============================================

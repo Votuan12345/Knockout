@@ -83,15 +83,18 @@ public class GachaTierUI : MonoBehaviour
 
     private void OnClickAdsButton()
     {
-        currentAds++;
-        
-        if (currentAds >= totalAdsCount)
+        ManagerAds.ins.ShowRewarded((x) =>
         {
-            currentAds = 0;
-            OnGachaClicked?.Invoke(_data, true);
-        }
+            currentAds++;
         
-        UpdateCurrentAdsTxt();
+            if (currentAds >= totalAdsCount)
+            {
+                currentAds = 0;
+                OnGachaClicked?.Invoke(_data, true);
+            }
+        
+            UpdateCurrentAdsTxt();
+        }, "REWARD_GACHA");
     }
 
     private void UpdateCurrentAdsTxt()

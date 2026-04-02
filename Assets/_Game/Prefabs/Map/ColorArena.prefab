@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4124107208744065981}
   m_Layer: 0
-  m_Name: NpcSpawn_1
+  m_Name: SpawnPoint_2
   m_TagString: Untagged
   m_Icon: {fileID: 3306451490063965843, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -114,8 +114,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mapId: 2
-  playerSpawn: {fileID: 3067114497751603871}
-  npcSpawns:
+  spawnPoints:
+  - {fileID: 3067114497751603871}
   - {fileID: 4124107208744065981}
   - {fileID: 7410727883325735530}
   - {fileID: 4080918336705606967}
@@ -125,7 +125,6 @@ MonoBehaviour:
   - {fileID: 6016376826048046520}
   - {fileID: 8354965153139078889}
   platformGroup: {fileID: 4514526730913333165}
-  rainObject: {fileID: 0}
 --- !u!1 &1294400108143229063
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,7 +135,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8354965153139078889}
   m_Layer: 0
-  m_Name: NpcSpawn_8
+  m_Name: SpawnPoint_9
   m_TagString: Untagged
   m_Icon: {fileID: 3306451490063965843, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -167,7 +166,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3061871180508448520}
   m_Layer: 0
-  m_Name: NpcSpawn_6
+  m_Name: SpawnPoint_7
   m_TagString: Untagged
   m_Icon: {fileID: 3306451490063965843, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -264,7 +263,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3067114497751603871}
   m_Layer: 0
-  m_Name: PlayerSpawn
+  m_Name: SpawnPoint_1
   m_TagString: Untagged
   m_Icon: {fileID: 3306451490063965843, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -295,7 +294,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7410727883325735530}
   m_Layer: 0
-  m_Name: NpcSpawn_2
+  m_Name: SpawnPoint_3
   m_TagString: Untagged
   m_Icon: {fileID: 3306451490063965843, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -366,7 +365,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4080918336705606967}
   m_Layer: 0
-  m_Name: NpcSpawn_3
+  m_Name: SpawnPoint_4
   m_TagString: Untagged
   m_Icon: {fileID: 3306451490063965843, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -397,7 +396,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7534930152736619941}
   m_Layer: 0
-  m_Name: NpcSpawn_4
+  m_Name: SpawnPoint_5
   m_TagString: Untagged
   m_Icon: {fileID: 3306451490063965843, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -483,7 +482,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7842954286872579764}
   m_Layer: 0
-  m_Name: NpcSpawn_5
+  m_Name: SpawnPoint_6
   m_TagString: Untagged
   m_Icon: {fileID: 3306451490063965843, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -567,7 +566,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6016376826048046520}
   m_Layer: 0
-  m_Name: NpcSpawn_7
+  m_Name: SpawnPoint_8
   m_TagString: Untagged
   m_Icon: {fileID: 3306451490063965843, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -775,6 +774,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7119239574041283515, guid: 7d068c8053c05044c947f0ba19f4cce9,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8152161763520630855, guid: 7d068c8053c05044c947f0ba19f4cce9,
         type: 3}
       propertyPath: m_Layer
@@ -784,6 +788,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Layer
       value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 8705155791638215035, guid: 7d068c8053c05044c947f0ba19f4cce9,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class Jelly : MonoBehaviour
 {
-    private const float mutiForce = 1.6f;
+    private const float mutiForce = 2.0f;
     private const float maxForce = 20f;
     
     private Tween bounceTween;

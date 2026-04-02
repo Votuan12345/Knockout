@@ -13,7 +13,6 @@ public class LoadingScene : MonoBehaviour
 
     [Header("Timing")]
     [SerializeField] private float minLoadTime  = 8f;  
-    [SerializeField] private float adsShowDelay = 7.85f;
 
     private CancellationTokenSource _cts;
 
@@ -49,11 +48,11 @@ public class LoadingScene : MonoBehaviour
     private async UniTask ShowAds(CancellationToken token)
     {
         await UniTask.Delay(
-            TimeSpan.FromSeconds(adsShowDelay),
+            TimeSpan.FromSeconds(minLoadTime - 0.1f),
             cancellationToken: token
         );
-
-        // ManagerAds.Instance.ShowAppOpenAd();
+        
+         ManagerAds.ins.ShowAppOpenAd("Loading");
     }
 
     // =============================================
