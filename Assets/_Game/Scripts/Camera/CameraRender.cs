@@ -10,14 +10,13 @@ public class CameraRender : MonoBehaviour
     [SerializeField] private RenderTexture characterPreview;
     [SerializeField] private RenderTexture gachaPreview;
     [SerializeField] private Camera camera;
-
-
+    
     private void Start()
     {
         camera.gameObject.SetActive(false);
     }
 
-    public void ChangeChacterPreview()
+    public void ChangeCharacterPreview()
     {
         camera.gameObject.SetActive(true);
         camera.targetTexture = characterPreview;

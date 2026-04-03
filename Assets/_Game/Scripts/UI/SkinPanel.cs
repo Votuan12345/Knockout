@@ -199,7 +199,7 @@ public class SkinPanel : PopupUI
     {
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_popup);
         base.Show(callback);
-        cameraRender.ChangeChacterPreview();
+        cameraRender.ChangeCharacterPreview();
         panel.SetActive(true);
     }
 

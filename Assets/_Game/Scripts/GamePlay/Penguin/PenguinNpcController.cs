@@ -13,9 +13,6 @@ namespace Game.Penguin
     {
         [Header("NPC Settings")] 
         [SerializeField] private float rotateSpeed = 720f;
-
-        [SerializeField] private float safeCheckDistance = 3f;
-        [SerializeField] private int maxRetryCount = 8;
         [FormerlySerializedAs("groundLayerMask")] [SerializeField] private LayerMask platformLayerMask;
         [ShowInInspector, ReadOnly] private Vector3 ArenaCenter;
         

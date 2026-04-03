@@ -62,6 +62,7 @@ public class InGameUI : PopupUI
 
     public void ShowPlanUI(bool isShow)
     {
+        GameLogger.Log("ShowPlanUI: " + isShow);
         if(penguinUI.gameObject.activeSelf != isShow) penguinUI.gameObject.SetActive(isShow);
     }
 
@@ -146,8 +147,9 @@ public class InGameUI : PopupUI
         StopCountDown();
     }
 
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
         StopCountDown();
         GameManager.Instance.OnCoinChanged -= SetCoinTxt;
     }

@@ -9,6 +9,9 @@ namespace Game.Camera
         [Header("References")] 
         [SerializeField] private Transform playerCharacter;
         [SerializeField] private Transform playerPenguin;
+        [SerializeField] private Transform playerPenguinRoot;
+        [SerializeField] private Rigidbody _penguinRigidbody;
+        
         [SerializeField] private PlayerInputHandler input;
 
         [Header("Camera Settings")] public float TopClamp = 70f;
@@ -56,15 +59,32 @@ namespace Game.Camera
             
             if (cinemachineTarget == playerPenguin && PenguinRotation)
             {
+                // cinemachineTarget.rotation = Quaternion.Euler(
+                //     _pitch + CameraAngleOverride,
+                //     playerPenguinRoot.eulerAngles.y,
+                //     0f
+                // );
+                //
+                // Vector3 rot = playerPenguinRoot.eulerAngles;
+                // rot.y = _yaw;
+                // playerPenguinRoot.eulerAngles = rot;  
+                
+                // Quaternion targetRotation = Quaternion.Euler(0f, _yaw, 0f);
+                // _penguinRigidbody.MoveRotation(targetRotation);
+                
+                Vector3 rot = playerPenguinRoot.eulerAngles;
+                rot.y = _yaw;
+                playerPenguinRoot.eulerAngles = rot;
+                
+                // fix bug rb snap
+                if (_penguinRigidbody != null)
+                    _penguinRigidbody.rotation = playerPenguinRoot.rotation;
+                
                 cinemachineTarget.rotation = Quaternion.Euler(
                     _pitch + CameraAngleOverride,
-                    playerPenguin.parent.eulerAngles.y,
+                    playerPenguinRoot.eulerAngles.y,
                     0f
                 );
-                
-                Vector3 rot = playerPenguin.parent.eulerAngles;
-                rot.y = _yaw;
-                playerPenguin.parent.eulerAngles = rot;
             }
             else
             {
@@ -73,6 +93,8 @@ namespace Game.Camera
                     _yaw,
                     0f
                 );
+                
+                //GameLogger.Log("Rotated camera " + cinemachineTarget.name);
             }
         }
 
@@ -103,5 +125,13 @@ namespace Game.Camera
         }
 
         public float CurrentYaw => _yaw;
+        
+        public void SyncYawWithPenguin()
+        {
+            if (playerPenguinRoot != null)
+            {
+                _yaw = playerPenguinRoot.eulerAngles.y;
+            }
+        }
     }
 }

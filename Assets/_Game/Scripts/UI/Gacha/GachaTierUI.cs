@@ -25,6 +25,7 @@ public class GachaTierUI : MonoBehaviour
     [SerializeField] private Button coinButton;
     [SerializeField] private Button adsButton;
 
+    private bool canClick;
     private GachaTierSO _data;
     private readonly List<GachaItemUI> _itemUIs = new();
     private int currentAds = 0;
@@ -34,7 +35,7 @@ public class GachaTierUI : MonoBehaviour
 
     private void Awake()
     {
-        coinButton.onClick.AddListener(() => OnGachaClicked?.Invoke(_data, false));
+        coinButton.onClick.AddListener(() => OnClickGachaButton());
         adsButton.onClick.AddListener(()  => OnClickAdsButton());
     }
 
@@ -42,6 +43,7 @@ public class GachaTierUI : MonoBehaviour
     {
         _data = data;
 
+        canClick = true;
         eggImage.sprite   = data.EggSprite;
         tierNameText.text = data.TierName;
         coinCostText.text = data.CoinCost.ToString();
@@ -83,6 +85,9 @@ public class GachaTierUI : MonoBehaviour
 
     private void OnClickAdsButton()
     {
+        if(!canClick) return;
+        canClick = false;
+        
         ManagerAds.ins.ShowRewarded((x) =>
         {
             currentAds++;
@@ -97,6 +102,13 @@ public class GachaTierUI : MonoBehaviour
         }, "REWARD_GACHA");
     }
 
+    private void OnClickGachaButton()
+    {
+        if (!canClick) return;
+        canClick = false;
+        OnGachaClicked?.Invoke(_data, false);
+    }
+    
     private void UpdateCurrentAdsTxt()
     {
         adsCostText.SetText(ZString.Concat(currentAds, "/", _data.AdsCost));
@@ -111,5 +123,10 @@ public class GachaTierUI : MonoBehaviour
             SkinType.PenguinSkin   => DataManager.Instance.GetPenguinSkin(id),
             _                      => null
         };
+    }
+
+    private void OnDisable()
+    {
+        canClick = true;
     }
 }

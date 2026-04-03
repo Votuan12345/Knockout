@@ -14,4 +14,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   searchId: 
   skinCollection:
-    items: []
+    items:
+    - id: arrow_1
+      currentAdsWatched: 0
+    - id: arrow_2
+      currentAdsWatched: 0
+    - id: arrow_3
+      currentAdsWatched: 0
+    - id: arrow_4
+      currentAdsWatched: 0
+    - id: arrow_5
+      currentAdsWatched: 0
+    - id: arrow_6
+      currentAdsWatched: 0
+    - id: arrow_7
+      currentAdsWatched: 0
+    - id: arrow_8
+      currentAdsWatched: 0
+    - id: arrow_9
+      currentAdsWatched: 0
+    - id: arrow_10
+      currentAdsWatched: 0
+    - id: arrow_11
+      currentAdsWatched: 0
+    - id: arrow_12
+      currentAdsWatched: 0
+    - id: arrow_13
+      currentAdsWatched: 0
+    - id: arrow_14
+      currentAdsWatched: 0
+    - id: arrow_15
+      currentAdsWatched: 0
+    - id: arrow_16
+      currentAdsWatched: 0
+    - id: arrow_17
+      currentAdsWatched: 0
+    - id: arrow_18
+      currentAdsWatched: 0

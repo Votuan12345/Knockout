@@ -22,9 +22,9 @@ MonoBehaviour:
     - id: Colorful_p_3
       currentAdsWatched: 0
     - id: Colorful_p_4
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Colorful_p_5
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Colorful_p_6
       currentAdsWatched: 0
     - id: Pastel_p_1
@@ -82,9 +82,9 @@ MonoBehaviour:
     - id: Duck_p_5
       currentAdsWatched: 0
     - id: Ice Cream_p_1
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Ice Cream_p_2
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Ice Cream_p_3
       currentAdsWatched: 0
     - id: Ice Cream_p_4
@@ -92,7 +92,7 @@ MonoBehaviour:
     - id: Ice Cream_p_5
       currentAdsWatched: 0
     - id: Job_p_1
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Job_p_2
       currentAdsWatched: 0
     - id: Job_p_3
@@ -104,7 +104,7 @@ MonoBehaviour:
     - id: Dinosaur_p_1
       currentAdsWatched: 0
     - id: Dinosaur_p_2
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Dinosaur_p_3
       currentAdsWatched: 0
     - id: Dinosaur_p_4
@@ -112,12 +112,12 @@ MonoBehaviour:
     - id: Dinosaur_p_5
       currentAdsWatched: 0
     - id: Hunter_p_1
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Hunter_p_2
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Hunter_p_3
       currentAdsWatched: 0
     - id: Hunter_p_4
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Hunter_p_5
       currentAdsWatched: 0

@@ -317,10 +317,11 @@ public class MatchGameController : MonoBehaviour
 
     private static void RestorePenguin(Rigidbody rb, PenguinSnapshot snap)
     {
-        rb.velocity        = Vector3.zero;
-        rb.angularVelocity = Vector3.zero;
         rb.isKinematic = false;
         rb.useGravity = true;
+        
+        rb.velocity        = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
         
         rb.MovePosition(snap.Position);
         rb.MoveRotation(snap.Rotation);

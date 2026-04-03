@@ -98,6 +98,9 @@ namespace Game.Penguin
             _rb.isKinematic = true;
             _rb.useGravity = false;
             
+            _rb.rotation = transform.rotation;
+            Physics.SyncTransforms();
+            
             SetFreezeRositionX(_rb, false);
             SetFreezeRositionZ(_rb, false);
             ShowArrow(false);
@@ -112,6 +115,8 @@ namespace Game.Penguin
             _deadCTS?.Dispose();
             
             _deadCTS = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+            
+            await UniTask.Yield(PlayerLoopTiming.FixedUpdate, _deadCTS.Token);
             
             float randomAngle = UnityEngine.Random.Range(60f, 90f);
             float direction   = UnityEngine.Random.value > 0.5f ? 1f : -1f;
@@ -132,7 +137,10 @@ namespace Game.Penguin
                     .SetEase(Ease.OutQuad)
                     .SetUpdate(true)
                     .ToUniTask(cancellationToken: _deadCTS.Token);
-
+                
+                _rb.rotation = transform.rotation;
+                Physics.SyncTransforms();
+                
                 await UniTask.Delay(2000, cancellationToken: _deadCTS.Token);
                 
                 gameObject.SetActive(false);
@@ -204,15 +212,17 @@ namespace Game.Penguin
                 _deadCTS = null;
             }
             
+            _rb.isKinematic = false;
+            _rb.useGravity = true;
+            
             _rb.velocity = Vector3.zero;
             _rb.angularVelocity = Vector3.zero;
+            
             SetFreezeRositionX(_rb, true);
             SetFreezeRositionZ(_rb, true);
             
             transform.position = startPosition;
             transform.eulerAngles = startRotation;
-            _rb.isKinematic = false;
-            _rb.useGravity = true;
             
             ResetHit();
         }

@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
+using Sirenix.OdinInspector.Editor;
 using UnityEngine;
 
 public class Test : MonoBehaviour
@@ -44,6 +45,12 @@ public class Test : MonoBehaviour
     public int ChiaDu(int a, int b)
     {
         return a % b;
+    }
+
+    [Button("Copy")]
+    private void Copy()
+    {
+        
     }
 }
 #endif

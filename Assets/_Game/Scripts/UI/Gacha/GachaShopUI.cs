@@ -75,8 +75,9 @@ public class GachaShopUI : PopupUI
         callback?.Invoke();
     }
     
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
         foreach (var tab in tabs)
             tab.OnTabClicked -= SwitchTab;
 

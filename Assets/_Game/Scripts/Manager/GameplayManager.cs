@@ -70,7 +70,7 @@ public class GameplayManager : Singleton<GameplayManager>
 
     public void ReturnToHome()
     {
-        SceneLoader.Instance.LoadScene(SceneId.Home);
+        SceneLoader.Instance.LoadScene(SceneId.Home).Forget();
     }
 
     public void SetDampingPenguinCamera(Vector3 newDampingCamera)

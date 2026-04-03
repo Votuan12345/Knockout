@@ -4,7 +4,6 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
 {
     [SerializeField] private float damping = 10f;
     [SerializeField] private float stopThreshold = 0.05f;
-    [SerializeField] private float maxHitSpeed = 6f;
     [SerializeField] private float speedMultiplier = 0.5f;
     [SerializeField] private float hitGravity = -50f;
     

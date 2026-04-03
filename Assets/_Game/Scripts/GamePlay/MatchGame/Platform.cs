@@ -171,7 +171,13 @@ public class Platform : MonoBehaviour
     {
         penguin.Rigidbody.isKinematic = true;
         penguin.Rigidbody.useGravity  = false;
-
+        
+        penguin.Rigidbody.position = penguin.transform.position;
+        penguin.Rigidbody.rotation = penguin.transform.rotation;
+        Physics.SyncTransforms();
+        
+        await UniTask.Yield(PlayerLoopTiming.FixedUpdate, token);
+        
         await penguin.transform
             .DOMove(targetPos, duration)
             .SetEase(Ease.InSine)
@@ -179,13 +185,20 @@ public class Platform : MonoBehaviour
             .OnKill(() =>
             {
                 if (penguin == null) return;
+                penguin.Rigidbody.position    = penguin.transform.position;
+                penguin.Rigidbody.velocity    = Vector3.zero;
                 penguin.Rigidbody.isKinematic = false;
                 penguin.Rigidbody.useGravity  = true;
+                Physics.SyncTransforms();
+
             })
             .ToUniTask(cancellationToken: token);
 
+        penguin.Rigidbody.position    = penguin.transform.position;
+        penguin.Rigidbody.velocity    = Vector3.zero;
         penguin.Rigidbody.isKinematic = false;
         penguin.Rigidbody.useGravity  = true;
+        Physics.SyncTransforms();
     }
     
     // =============================================

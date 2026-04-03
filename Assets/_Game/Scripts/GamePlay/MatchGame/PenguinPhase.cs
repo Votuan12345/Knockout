@@ -43,15 +43,31 @@ public class PenguinPhase : MonoBehaviour
         
         await UniTask.Yield();
     }
-
+    
     public async UniTask RunTurn(int turn, CancellationToken token)
     {
-        GameplayManager.Instance.CameraController.PenguinRotation = true;
+        penguinPlayerController.Rigidbody.isKinematic = true;
         
+        await UniTask.Yield(PlayerLoopTiming.FixedUpdate, token);
+        
+        penguinPlayerController.Rigidbody.position = penguinPlayerController.transform.position;        
+        penguinPlayerController.Rigidbody.rotation = penguinPlayerController.transform.rotation;  
+    
+        Physics.SyncTransforms();           
+        
+        GameplayManager.Instance.CameraController.PenguinRotation = true;
         await PlanningPhase(turn, token);
+    
+        GameplayManager.Instance.CameraController.PenguinRotation = false;
+        GameplayManager.Instance.CameraController.SyncYawWithPenguin();
+        
+        penguinPlayerController.Rigidbody.position = penguinPlayerController.transform.position;
+        penguinPlayerController.Rigidbody.rotation = penguinPlayerController.transform.rotation;
+        Physics.SyncTransforms();
+        
+        penguinPlayerController.Rigidbody.isKinematic = false;  
         
         GameplayUIManager.Instance.InGameUI.ShowPlanUI(false);
-        GameplayManager.Instance.CameraController.PenguinRotation = false;
         
         await ExecutePhase(token);
     }
