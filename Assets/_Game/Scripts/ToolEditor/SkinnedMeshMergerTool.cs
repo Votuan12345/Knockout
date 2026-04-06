@@ -10,15 +10,14 @@ public class SkinnedMeshMergerTool : EditorWindow
     // ─── Settings ───
     private GameObject rigSource;
     private List<GameObject> fbxSources = new List<GameObject>();
-    private string outputName = "Character_Merged";
+    private string outputName   = "Character_Merged";
     private string prefabFolder = "Assets/Characters/Prefabs";
-    private string meshFolder = "Assets/Characters/Meshes";
     private Vector2 scroll;
     private bool fbxListExpanded = true;
     private Vector2 fbxListScroll;
 
-    // ─── Validation State ───
-    private List<string> validationErrors = new List<string>();
+    // ─── Validation ───
+    private List<string> validationErrors   = new List<string>();
     private List<string> validationWarnings = new List<string>();
     private bool validated = false;
 
@@ -79,19 +78,18 @@ public class SkinnedMeshMergerTool : EditorWindow
         }
 
         EditorGUILayout.HelpBox(
-            "Kéo FBX hoặc Prefab chứa Armature (bones). Tool sẽ instantiate và tách độc lập khỏi asset gốc.",
+            "Kéo FBX hoặc Prefab chứa Armature (bones). " +
+            "Tool sẽ instantiate và tách độc lập khỏi asset gốc.",
             MessageType.Info);
     }
 
     private void DrawFbxList()
     {
-        // ── Header có thể collapse ──
         EditorGUILayout.BeginHorizontal();
         fbxListExpanded = EditorGUILayout.Foldout(
             fbxListExpanded,
             $"② FBX Sources ({fbxSources.Count} file)",
-            true,
-            EditorStyles.foldoutHeader);
+            true, EditorStyles.foldoutHeader);
 
         GUILayout.FlexibleSpace();
 
@@ -114,7 +112,7 @@ public class SkinnedMeshMergerTool : EditorWindow
 
         EditorGUILayout.EndHorizontal();
 
-        if (!fbxListExpanded) return; // ← collapsed thì dừng ở đây
+        if (!fbxListExpanded) return;
 
         // ── Drag & Drop Zone ──
         Rect dropRect = EditorGUILayout.GetControlRect(false, 44);
@@ -134,37 +132,30 @@ public class SkinnedMeshMergerTool : EditorWindow
             else if (evt.type == EventType.DragPerform)
             {
                 DragAndDrop.AcceptDrag();
-                int added = 0;
-                int skipped = 0;
+                int added = 0, skipped = 0;
 
                 foreach (var obj in DragAndDrop.objectReferences)
                 {
                     var go = obj as GameObject;
                     if (go == null) continue;
-
                     string path = AssetDatabase.GetAssetPath(go);
-                    if (string.IsNullOrEmpty(path)) continue; // bỏ scene object
-
-                    if (fbxSources.Contains(go)) { skipped++; continue; } // chống trùng
-
+                    if (string.IsNullOrEmpty(path)) continue;
+                    if (fbxSources.Contains(go)) { skipped++; continue; }
                     fbxSources.Add(go);
                     added++;
                 }
 
-                if (added > 0) Log($"Đã thêm {added} FBX.");
+                if (added > 0)   Log($"Đã thêm {added} FBX.");
                 if (skipped > 0) LogWarn($"Bỏ qua {skipped} file trùng.");
-
                 ResetValidation();
                 evt.Use();
             }
 
-            // Highlight khi hover
             if (evt.type == EventType.Repaint
                 && DragAndDrop.visualMode == DragAndDropVisualMode.Copy)
             {
                 EditorGUI.DrawRect(dropRect, new Color(0.3f, 0.7f, 0.3f, 0.2f));
                 Handles.BeginGUI();
-                Handles.color = new Color(0.3f, 0.9f, 0.3f, 0.9f);
                 Handles.DrawSolidRectangleWithOutline(
                     dropRect, Color.clear, new Color(0.3f, 0.9f, 0.3f, 0.9f));
                 Handles.EndGUI();
@@ -173,12 +164,6 @@ public class SkinnedMeshMergerTool : EditorWindow
 
         EditorGUILayout.Space(2);
 
-        // ── List giới hạn chiều cao ──
-        // Mỗi row ~20px, hiện tối đa 8 row, còn lại scroll
-        float rowHeight = 20f;
-        float maxVisible = 8;
-        float listHeight = Mathf.Min(fbxSources.Count, maxVisible) * rowHeight;
-
         if (fbxSources.Count == 0)
         {
             EditorGUILayout.LabelField("— Chưa có FBX nào —",
@@ -186,31 +171,29 @@ public class SkinnedMeshMergerTool : EditorWindow
             return;
         }
 
+        float rowH      = 20f;
+        float maxVisible = 8f;
+        float listH     = Mathf.Min(fbxSources.Count, maxVisible) * rowH;
+
         fbxListScroll = EditorGUILayout.BeginScrollView(
-            fbxListScroll,
-            GUILayout.Height(listHeight + 4));
+            fbxListScroll, GUILayout.Height(listH + 4));
 
         for (int i = 0; i < fbxSources.Count; i++)
         {
-            EditorGUILayout.BeginHorizontal(GUILayout.Height(rowHeight));
+            EditorGUILayout.BeginHorizontal(GUILayout.Height(rowH));
 
-            // Index label
             GUILayout.Label($"{i + 1}.", EditorStyles.miniLabel, GUILayout.Width(20));
 
-            // Object field
             EditorGUI.BeginChangeCheck();
             fbxSources[i] = (GameObject)EditorGUILayout.ObjectField(
                 fbxSources[i], typeof(GameObject), false);
             if (EditorGUI.EndChangeCheck()) ResetValidation();
 
-            // Type badge
             if (fbxSources[i] != null)
             {
-                string assetPath = AssetDatabase.GetAssetPath(fbxSources[i]);
-                bool isFbx = assetPath.ToLower().EndsWith(".fbx");
-                GUI.color = isFbx
-                    ? new Color(0.6f, 0.8f, 1f)
-                    : new Color(1f, 0.85f, 0.4f);
+                string ap  = AssetDatabase.GetAssetPath(fbxSources[i]);
+                bool isFbx = ap.ToLower().EndsWith(".fbx");
+                GUI.color  = isFbx ? new Color(0.6f, 0.8f, 1f) : new Color(1f, 0.85f, 0.4f);
                 GUILayout.Label(isFbx ? "FBX" : "Prefab",
                     EditorStyles.centeredGreyMiniLabel, GUILayout.Width(40));
                 GUI.color = Color.white;
@@ -220,7 +203,6 @@ public class SkinnedMeshMergerTool : EditorWindow
                 GUILayout.Space(44);
             }
 
-            // Xóa
             GUI.color = new Color(1f, 0.5f, 0.5f);
             if (GUILayout.Button("✕", GUILayout.Width(20), GUILayout.Height(18)))
             {
@@ -236,10 +218,9 @@ public class SkinnedMeshMergerTool : EditorWindow
 
         EditorGUILayout.EndScrollView();
 
-        // ── Footer info ──
         if (fbxSources.Count > maxVisible)
             EditorGUILayout.LabelField(
-                $"Hiển thị {maxVisible}/{fbxSources.Count} — cuộn để xem thêm",
+                $"Hiển thị {(int)maxVisible}/{fbxSources.Count} — cuộn để xem thêm",
                 EditorStyles.centeredGreyMiniLabel);
     }
 
@@ -250,28 +231,17 @@ public class SkinnedMeshMergerTool : EditorWindow
         EditorGUI.BeginChangeCheck();
         outputName = EditorGUILayout.TextField("Prefab Name", outputName);
 
-        // Prefab folder
         EditorGUILayout.BeginHorizontal();
         prefabFolder = EditorGUILayout.TextField("Prefab Folder", prefabFolder);
         if (GUILayout.Button("…", GUILayout.Width(24)))
             BrowseFolder(ref prefabFolder);
         EditorGUILayout.EndHorizontal();
 
-        // Mesh folder
-        EditorGUILayout.BeginHorizontal();
-        meshFolder = EditorGUILayout.TextField("Mesh Folder", meshFolder);
-        if (GUILayout.Button("…", GUILayout.Width(24)))
-            BrowseFolder(ref meshFolder);
-        EditorGUILayout.EndHorizontal();
-
         if (EditorGUI.EndChangeCheck()) ResetValidation();
 
-        // Preview paths
         if (!string.IsNullOrEmpty(outputName))
-        {
-            EditorGUILayout.LabelField("→ Prefab", $"{prefabFolder}/{outputName}.prefab", EditorStyles.miniLabel);
-            EditorGUILayout.LabelField("→ Meshes", $"{meshFolder}/", EditorStyles.miniLabel);
-        }
+            EditorGUILayout.LabelField("→ Prefab",
+                $"{prefabFolder}/{outputName}.prefab", EditorStyles.miniLabel);
     }
 
     private void DrawValidationPanel()
@@ -290,11 +260,8 @@ public class SkinnedMeshMergerTool : EditorWindow
             return;
         }
 
-        foreach (var err in validationErrors)
-            EditorGUILayout.HelpBox("✗ " + err, MessageType.Error);
-
-        foreach (var warn in validationWarnings)
-            EditorGUILayout.HelpBox("⚠ " + warn, MessageType.Warning);
+        foreach (var err  in validationErrors)   EditorGUILayout.HelpBox("✗ " + err,  MessageType.Error);
+        foreach (var warn in validationWarnings) EditorGUILayout.HelpBox("⚠ " + warn, MessageType.Warning);
     }
 
     private void DrawActionButtons()
@@ -306,10 +273,10 @@ public class SkinnedMeshMergerTool : EditorWindow
 
         bool canBuild = validated && validationErrors.Count == 0;
         GUI.enabled = canBuild;
-        GUI.color = canBuild ? new Color(0.4f, 0.9f, 0.4f) : Color.white;
+        GUI.color   = canBuild ? new Color(0.4f, 0.9f, 0.4f) : Color.white;
         if (GUILayout.Button("▶  Build Prefab", GUILayout.Height(30)))
             BuildPrefab();
-        GUI.color = Color.white;
+        GUI.color   = Color.white;
         GUI.enabled = true;
 
         EditorGUILayout.EndHorizontal();
@@ -319,15 +286,16 @@ public class SkinnedMeshMergerTool : EditorWindow
     {
         if (buildLog.Count == 0) return;
 
-        showLog = EditorGUILayout.Foldout(showLog, $"Build Log ({buildLog.Count} entries)", true);
+        showLog = EditorGUILayout.Foldout(showLog,
+            $"Build Log ({buildLog.Count} entries)", true);
         if (!showLog) return;
 
         logScroll = EditorGUILayout.BeginScrollView(logScroll, GUILayout.MaxHeight(160));
         foreach (var line in buildLog)
         {
-            bool isError = line.StartsWith("[ERR]");
-            bool isWarning = line.StartsWith("[WRN]");
-            GUI.color = isError ? Color.red : isWarning ? Color.yellow : Color.white;
+            GUI.color = line.StartsWith("[ERR]") ? Color.red
+                      : line.StartsWith("[WRN]") ? Color.yellow
+                      : Color.white;
             EditorGUILayout.LabelField(line, EditorStyles.miniLabel);
         }
         GUI.color = Color.white;
@@ -345,11 +313,9 @@ public class SkinnedMeshMergerTool : EditorWindow
         validationErrors.Clear();
         validationWarnings.Clear();
 
-        // Rig
         if (rigSource == null)
             validationErrors.Add("Chưa chọn Rig Source.");
 
-        // FBX list
         if (fbxSources.Count == 0)
             validationErrors.Add("Chưa có FBX source nào.");
 
@@ -357,7 +323,6 @@ public class SkinnedMeshMergerTool : EditorWindow
             if (fbxSources[i] == null)
                 validationErrors.Add($"FBX {i + 1} chưa được gán.");
 
-        // Duplicate FBX
         var dupes = fbxSources
             .Where(f => f != null)
             .GroupBy(f => f)
@@ -366,25 +331,19 @@ public class SkinnedMeshMergerTool : EditorWindow
         foreach (var d in dupes)
             validationWarnings.Add($"FBX '{d}' bị trùng trong danh sách.");
 
-        // Output name
         if (string.IsNullOrWhiteSpace(outputName))
             validationErrors.Add("Chưa đặt tên Prefab.");
         else if (outputName.IndexOfAny(System.IO.Path.GetInvalidFileNameChars()) >= 0)
             validationErrors.Add("Tên Prefab chứa ký tự không hợp lệ.");
 
-        // Paths
         if (!prefabFolder.StartsWith("Assets"))
             validationErrors.Add("Prefab Folder phải bắt đầu bằng 'Assets'.");
-        if (!meshFolder.StartsWith("Assets"))
-            validationErrors.Add("Mesh Folder phải bắt đầu bằng 'Assets'.");
 
-        // Prefab trùng tên
         string prefabPath = $"{prefabFolder}/{outputName}.prefab";
         if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null)
-            validationWarnings.Add($"Prefab '{outputName}.prefab' đã tồn tại → sẽ bị ghi đè.");
+            validationWarnings.Add($"'{outputName}.prefab' đã tồn tại → sẽ bị ghi đè.");
 
-        // Check bones preview (instantiate tạm)
-        if (rigSource != null && fbxSources.All(f => f != null) && fbxSources.Count > 0)
+        if (rigSource != null && fbxSources.Count > 0 && fbxSources.All(f => f != null))
             ValidateBoneMapping();
 
         validated = true;
@@ -393,12 +352,10 @@ public class SkinnedMeshMergerTool : EditorWindow
 
     private void ValidateBoneMapping()
     {
-        GameObject rigInst = null;
         var tempList = new List<GameObject>();
-
         try
         {
-            rigInst = (GameObject)PrefabUtility.InstantiatePrefab(rigSource);
+            var rigInst = (GameObject)PrefabUtility.InstantiatePrefab(rigSource);
             rigInst.hideFlags = HideFlags.HideAndDontSave;
             tempList.Add(rigInst);
 
@@ -423,8 +380,7 @@ public class SkinnedMeshMergerTool : EditorWindow
                     var missing = smr.bones
                         .Where(b => b != null && !rigBoneNames.Contains(b.name))
                         .Select(b => b.name)
-                        .Distinct()
-                        .ToList();
+                        .Distinct().ToList();
 
                     if (missing.Count > 0)
                         validationErrors.Add(
@@ -455,8 +411,7 @@ public class SkinnedMeshMergerTool : EditorWindow
         try
         {
             EnsureFolder(prefabFolder);
-            EnsureFolder(meshFolder);
-            Log("Folders ready.");
+            Log("Folder ready.");
 
             // 1. Tạo root
             root = new GameObject(outputName);
@@ -482,25 +437,24 @@ public class SkinnedMeshMergerTool : EditorWindow
 
             rigInstance.transform.SetParent(root.transform, false);
             rigInstance.name = rigSource.name;
-            tempInstances.Remove(rigInstance); // root sẽ destroy
+            tempInstances.Remove(rigInstance); // root destroy kéo theo
             Log($"Rig '{rigInstance.name}' parented to root.");
 
-            // 3. Build bone dictionary
+            // 3. Build bone dictionary từ rig
             var rigBones = rigInstance
                 .GetComponentsInChildren<Transform>(true)
                 .ToDictionary(t => t.name, t => t);
-            Log($"Bone dictionary built: {rigBones.Count} bones.");
+            Log($"Bone dictionary: {rigBones.Count} bones.");
 
             Transform defaultRootBone = FindRootBone(rigInstance.transform);
             Log($"Default rootBone: '{defaultRootBone.name}'");
 
             int totalSMR = 0;
-            int totalMesh = 0;
 
             // 4. Xử lý từng FBX source
             foreach (var fbx in fbxSources)
             {
-                Log($"Processing FBX: '{fbx.name}'");
+                Log($"Processing: '{fbx.name}'");
 
                 var fbxInst = (GameObject)PrefabUtility.InstantiatePrefab(fbx);
                 fbxInst.hideFlags = HideFlags.HideAndDontSave;
@@ -511,50 +465,44 @@ public class SkinnedMeshMergerTool : EditorWindow
 
                 foreach (var smr in smrs)
                 {
-                    // 5. Tạo mesh mới độc lập
-                    Mesh newMesh = Object.Instantiate(smr.sharedMesh);
-                    newMesh.name = $"{smr.sharedMesh.name}_{outputName}";
-
-                    string meshPath = $"{meshFolder}/{newMesh.name}.asset";
-                    AssetDatabase.CreateAsset(newMesh, meshPath);
-                    totalMesh++;
-                    Log($"  Mesh saved: '{meshPath}'");
-
-                    // 6. Tạo GO + SMR
                     var go = new GameObject(smr.gameObject.name);
                     go.transform.SetParent(root.transform, false);
                     go.SetActive(false);
 
                     var newSMR = go.AddComponent<SkinnedMeshRenderer>();
-                    newSMR.sharedMesh = newMesh;
+
+                    // Reference thẳng mesh gốc — không tạo mới
+                    newSMR.sharedMesh      = smr.sharedMesh;
                     newSMR.sharedMaterials = smr.sharedMaterials;
 
-                    // 7. Remap bones
+                    // Remap bones → rig mới
                     newSMR.bones = RemapBones(smr.bones, rigBones, smr.gameObject.name);
 
-                    // 8. Remap rootBone
+                    // Remap rootBone
                     newSMR.rootBone = (smr.rootBone != null
                         && rigBones.TryGetValue(smr.rootBone.name, out var rb))
                         ? rb : defaultRootBone;
 
                     newSMR.localBounds = smr.localBounds;
                     totalSMR++;
+
+                    Log($"  SMR '{smr.gameObject.name}' → mesh: '{smr.sharedMesh.name}'");
                 }
             }
 
-            // 9. Lưu Prefab
+            // 5. Lưu Prefab
             string prefabPath = $"{prefabFolder}/{outputName}.prefab";
             var saved = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
             Log($"Prefab saved: '{prefabPath}'");
-            Log($"Done — {totalSMR} SMR(s), {totalMesh} mesh(es) created.");
+            Log($"Done — {totalSMR} SMR(s). Mesh dùng reference từ FBX gốc.");
 
             EditorGUIUtility.PingObject(saved);
             EditorUtility.DisplayDialog(
                 "Build Thành Công",
-                $"Prefab: {prefabPath}\nSMR: {totalSMR}\nMesh assets: {totalMesh}",
+                $"Prefab: {prefabPath}\nSMR: {totalSMR}\n\nMesh reference thẳng từ FBX — không tạo file thừa.",
                 "OK");
         }
         catch (System.Exception e)
@@ -636,8 +584,8 @@ public class SkinnedMeshMergerTool : EditorWindow
         validationWarnings.Clear();
     }
 
-    private void Log(string msg) => buildLog.Add("[OK]  " + msg);
-    private void LogWarn(string msg) => buildLog.Add("[WRN] " + msg);
+    private void Log(string msg)      => buildLog.Add("[OK]  " + msg);
+    private void LogWarn(string msg)  => buildLog.Add("[WRN] " + msg);
     private void LogError(string msg) => buildLog.Add("[ERR] " + msg);
 
     private void DrawSeparator()
