@@ -31,18 +31,13 @@ namespace Game.Penguin
             if (_self.CompareTag(GameConst.PlayerTag))
             {
                 other.RegisterHit(_self);
+                GameManager.Instance.VibrationManager.PlayVibration();
             }
-
-            if (other.CompareTag(GameConst.PlayerTag))
+            else if (other.CompareTag(GameConst.PlayerTag))
             {
                 _self.RegisterHit(other);
+                GameManager.Instance.VibrationManager.PlayVibration();
             }
-            
-            //float impact = collision.relativeVelocity.magnitude;
-            // if (impact < minImpact) return;
-            //
-            // other.RegisterHit(_self);
-            // _self.RegisterHit(other);
         }
     }
 }
