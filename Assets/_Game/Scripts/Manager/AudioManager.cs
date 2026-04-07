@@ -177,14 +177,14 @@ public class AudioManager : Singleton<AudioManager>
     public void SetMusic(bool isOn)
     {
         IsMusicOn = isOn;
-        //AudioData.IsMusicOn = isOn;
+        AudioData.IsMusicOn = isOn;
         SetMusicMute(!isOn);
     }
 
     public void SetSound(bool isOn)
     {
         IsSoundOn = isOn;
-        //AudioData.IsSoundOn = isOn;
+        AudioData.IsSoundOn = isOn;
         SetSfxMute(!isOn);
     }
 
