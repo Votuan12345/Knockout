@@ -21,6 +21,9 @@ namespace Game.Penguin
         private Quaternion _targetRotation;
         private bool _isRotating;
         
+        private bool _isEasyMode;
+        public void SetEasyMode(bool easy) => _isEasyMode = easy;
+        
         // =============================================
         // Public API
         // =============================================
@@ -38,10 +41,18 @@ namespace Game.Penguin
         
         public void RandomDirAndForce()
         {
-            int tier = Random.Range(1, 10);
-            force.SetTier(tier);
-
-            _chosenDirection = ChooseDirection();
+            if (_isEasyMode)
+            {
+                force.SetTier(Random.Range(force.CenterTier, force.MaxTier + 1));
+                _chosenDirection = evaluator.GetWorstDirection(
+                    transform.position, ArenaCenter, transform.forward);
+            }
+            else
+            {
+                int tier = Random.Range(force.MinTier, force.MaxTier + 1);
+                force.SetTier(tier);
+                _chosenDirection = ChooseDirection();
+            }
         }
         
         public async UniTask ConfirmAndRotate(CancellationToken token)
@@ -105,6 +116,13 @@ namespace Game.Penguin
             }
             
             base.Kill();
+        }
+
+        public override void ResetGame()
+        {
+            base.ResetGame();
+
+            _isEasyMode = false;
         }
     }
 }

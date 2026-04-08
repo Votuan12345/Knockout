@@ -23,6 +23,8 @@ public class InGameUI : PopupUI
     private WorldCounter worldCounter;
     private bool isCountingDown;
 
+    public PenguinUI PenguinUI => penguinUI;
+    
     private void Awake()
     {
         worldCounter = new WorldCounter(countDownText);

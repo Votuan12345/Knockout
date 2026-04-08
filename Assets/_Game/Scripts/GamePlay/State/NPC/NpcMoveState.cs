@@ -12,8 +12,12 @@ public class NpcMoveState : NpcBaseState
     {
         animator.SetBool(IsMove, true);
         _targetPosition = npc.FSM.TargetPosition;
-        agent.SetDestination(_targetPosition);
-        agent.isStopped = false;
+
+        if (agent.isOnNavMesh)
+        {
+            agent.SetDestination(_targetPosition);
+            agent.isStopped = false;
+        }
     }
 
     public override void OnUpdate()

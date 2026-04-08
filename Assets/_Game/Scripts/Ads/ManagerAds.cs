@@ -34,10 +34,11 @@ public class ManagerAds : MonoBehaviour
     private UnityAction OnInterstitialClosed;
     private UnityAction<bool> OnCompleteRewardMethod;
 
+    public int firstOpenTime = 90;
     public int timeShowAds = 30;
     public bool isMaketing;
     public bool showAds = true;
-
+    
     private void Awake()
     {
         ins = this;

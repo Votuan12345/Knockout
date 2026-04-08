@@ -11,7 +11,10 @@ public class PenguinForceComponent : MonoBehaviour
     
     public PenguinForceArrow Arrow => arrow;
     public float CurrentForce => config.GetForce(currentTier);
-
+    public int MinTier => config.minTier;
+    public int MaxTier => config.maxTier;
+    public int CenterTier => (config.maxTier + config.minTier) / 2;
+    
     public void SetTier(int tier)
     {
         int newTier = Mathf.Clamp(tier, config.minTier, config.maxTier);

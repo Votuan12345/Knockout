@@ -24,7 +24,17 @@ public class ConfigFireBaseRemote : MonoBehaviour
         int value = (int)Firebase.RemoteConfig.FirebaseRemoteConfig.DefaultInstance.GetValue("Time_Show_Ads").LongValue;
         if(value == 0)
         {
-            value = 30;
+            value = 60;
+        }
+        return value;
+    }
+    
+    private int GetFirstTimeShowAds()
+    {
+        int value = (int)Firebase.RemoteConfig.FirebaseRemoteConfig.DefaultInstance.GetValue("First_Time_Show_Ads").LongValue;
+        if(value == 0)
+        {
+            value = 90;
         }
         return value;
     }
@@ -53,6 +63,7 @@ public class ConfigFireBaseRemote : MonoBehaviour
                 .ContinueWithOnMainThread(task =>
                 {
                     ManagerAds.ins.timeShowAds = GetTimeShowAds();
+                    ManagerAds.ins.firstOpenTime = GetFirstTimeShowAds();
                     ManagerAds.ins.showAds = ShowAds();
                     Debug.Log(String.Format("Remote data loaded and ready (last fetch time {0}).",
                                    info.FetchTime));

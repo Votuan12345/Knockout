@@ -9,9 +9,10 @@ public class PlayerData
     [SerializeField] private bool isSoundOn;
     [SerializeField] private bool isMusicOn;
     [SerializeField] private bool isVibrateOn;
-
+    
     [SerializeField] private int money;
-
+    [SerializeField] private bool isTutorial;
+    
     [SerializeField] private string equippedOutfitId;
     [SerializeField] private string equippedPenguinSkinId;
     [SerializeField] private string equippedArrowSkinId;
@@ -20,6 +21,7 @@ public class PlayerData
     public bool IsMusicOn { get => isMusicOn; set => isMusicOn = value; }
     public bool IsVibrateOn { get => isVibrateOn; set => isVibrateOn = value; }
     public int Money => money;
+    public bool IsTutorial { get => isTutorial; set => isTutorial = value; }
     
     public PlayerData()
     {
@@ -30,6 +32,7 @@ public class PlayerData
         equippedOutfitId = "";
         equippedArrowSkinId = "";
         equippedPenguinSkinId = "";
+        isTutorial = false;
     }
     
     public void SetMoney(int value)

@@ -18,7 +18,8 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     [SerializeField] private MarketingSkinPanel marketingPanel;
     [SerializeField] private Button disableUI;
     [SerializeField] private List<GameObject> marketingObjects;
-
+    [SerializeField] private TutorialUI tutorialUI;
+    
     private bool isDisableUI;
     
     public PauseUI PauseUI => pauseUI;
@@ -28,7 +29,8 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     public WinUI WinUI => winUI;
     public LoseUI LoseUI => loseUI;
     public RewardPopupController RewardPopupController => rewardPopupController;
-
+    public TutorialUI TutorialUI => tutorialUI;
+    
     private void Start()
     {
         if (marketingButton != null && marketingPanel != null && marketingButton.gameObject.activeSelf)

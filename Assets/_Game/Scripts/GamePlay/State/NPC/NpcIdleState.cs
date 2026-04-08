@@ -18,9 +18,12 @@ public class NpcIdleState : NpcBaseState
         _idleTimer = 0f;
         _idleDuration = Random.Range(_minIdleTime, _maxIdleTime);
 
-        agent.ResetPath();      
-        agent.velocity = Vector3.zero;
-        agent.isStopped = true;
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.ResetPath();      
+            agent.velocity = Vector3.zero;
+            agent.isStopped = true;
+        }
         
         float randomChaseState = UnityEngine.Random.Range(0f, 1f);
 

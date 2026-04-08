@@ -42,6 +42,29 @@ namespace Game.Penguin
 
             return PickTopK(randomness);
         }
+        
+        // =============================================
+        // Tutorial Easy
+        // =============================================
+        public Vector3 GetWorstDirection(Vector3 worldPos, Vector3 centerPos, Vector3 forward)
+        {
+            for (int i = 0; i < DIR_COUNT; i++)
+                _scores[i] = ScoreDirection(_directions[i], worldPos, centerPos, forward);
+            
+            int   worstIdx   = 0;
+            float worstScore = float.MaxValue;
+
+            for (int i = 0; i < DIR_COUNT; i++)
+            {
+                if (_scores[i] < worstScore)
+                {
+                    worstScore = _scores[i];
+                    worstIdx   = i;
+                }
+            }
+
+            return _directions[worstIdx];
+        }
 
         // =============================================
         // Score
@@ -71,7 +94,7 @@ namespace Game.Penguin
 
             return score;
         }
-
+        
         // =============================================
         // Raycast check
         // =============================================

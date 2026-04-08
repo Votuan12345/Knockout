@@ -12,7 +12,12 @@ public class NpcHitState : NpcBaseState
     public override void OnEnter()
     {
         _isEndHit = false;
-        agent.isStopped = true;
+
+        if (agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+        }
+        
         agent.updatePosition = false;
         agent.updateRotation = false;
         

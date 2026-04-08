@@ -42,6 +42,8 @@ public class MatchGameController : MonoBehaviour
     private PenguinSnapshot[]                   _npcSnapshots;
     private PenguinSnapshot                     _playerSnapshot;
     
+    private bool _isTutorialRun;
+    
     public event Action OnTakeSnapshot;
     public event Action OnRevive; // Revive
     public event Action OnRestartGame;
@@ -141,6 +143,8 @@ public class MatchGameController : MonoBehaviour
         _turn = 0;
         _turnTakeSnapshot = 0;
         
+        _isTutorialRun = !DataManager.Instance.PlayerData.IsTutorial;
+        
         arenaShrinkSystem.Restart();
         OnRestartGame?.Invoke();
         
@@ -166,6 +170,12 @@ public class MatchGameController : MonoBehaviour
         while (true)
         {
             _turn++;
+            
+            if (_isTutorialRun)
+            {
+                foreach (var npc in _npcs)
+                    npc.SetEasyMode(true);
+            }
             
             _turnCts?.Dispose();
             _turnCts = CancellationTokenSource.CreateLinkedTokenSource(matchToken);

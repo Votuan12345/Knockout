@@ -6,9 +6,6 @@ using UnityEngine;
 
 public class AdsCountDownManager : Singleton<AdsCountDownManager>
 {
-    [SerializeField] private float firstOpenTime    = 120f;
-    [SerializeField] private float fallbackCooldown = 90f;
-
     [ShowInInspector, ReadOnly]
     private bool canShowAds;
 
@@ -85,12 +82,14 @@ public class AdsCountDownManager : Singleton<AdsCountDownManager>
 
     private async UniTaskVoid StartCooldown(bool isFirstOpenTime = false)
     {
+        if (ManagerAds.ins == null) return;
+        
         Stop();
         _cts = new CancellationTokenSource();
 
         float timer = isFirstOpenTime
-            ? firstOpenTime
-            : (ManagerAds.ins != null ? ManagerAds.ins.timeShowAds : fallbackCooldown);
+            ? ManagerAds.ins.firstOpenTime
+            : ManagerAds.ins.timeShowAds;
 
 #if UNITY_EDITOR
         _debugTotalTime     = timer;

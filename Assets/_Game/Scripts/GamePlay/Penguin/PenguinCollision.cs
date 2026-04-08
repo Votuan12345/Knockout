@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 namespace Game.Penguin
 {
@@ -27,6 +28,14 @@ namespace Game.Penguin
                 return;
             
             AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_bodyCollide);
+
+            if (collision.contacts.Length > 0)
+            {
+                ContactPoint contact = collision.contacts[0];
+                Vector3 hitPoint = contact.point;
+                
+                GameplayManager.Instance.ShowHitEffect(hitPoint, 0.1f).Forget();
+            }
             
             if (_self.CompareTag(GameConst.PlayerTag))
             {

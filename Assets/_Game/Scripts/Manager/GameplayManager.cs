@@ -9,13 +9,20 @@ using Game.Camera;
 
 public class GameplayManager : Singleton<GameplayManager>
 {
+    [Header("Gameplay Settings")]
     [SerializeField] private CameraSwitcher cameraSwitcher;
     [SerializeField] private CameraController cameraController;
     [SerializeField] private MatchGameController matchGameController;
     [SerializeField] private MapManager mapManager;
     [SerializeField] private CinemachineVirtualCamera cameraPenguin;
+    
+    [Header("VFX Dead")]
     [SerializeField] private List<SplashEffectInfo> splashEffects;
     [SerializeField] private Transform splashEffectParent;
+    
+    [Header("VFX Hit")]
+    [SerializeField] private List<GameObject> hitEffects;
+    [SerializeField] private Transform hitEffectParent;
     
     public event Action<int> OnTierChange;
     
@@ -25,7 +32,9 @@ public class GameplayManager : Singleton<GameplayManager>
     private Vector3 _oldDampingCameraPenguin;
     private Cinemachine3rdPersonFollow _penguinFollow;
     
-    private ObjectPool<GameObject> _objectPool;
+    private ObjectPool<GameObject> _deadVFXPool;
+    private readonly Dictionary<int, ObjectPool<GameObject>> _hitVFXPools = new();
+    
     private CancellationTokenSource _cts;
     
     private void Start()
@@ -44,7 +53,15 @@ public class GameplayManager : Singleton<GameplayManager>
 
         if (splashEffect != null)
         {
-            _objectPool = new ObjectPool<GameObject>(splashEffect, splashEffectParent, 2);
+            _deadVFXPool = new ObjectPool<GameObject>(splashEffect, splashEffectParent, 2);
+        }
+
+        if (hitEffects != null && hitEffects.Count > 0)
+        {
+            for (int i = 0; i < hitEffects.Count; i++)
+            {
+                _hitVFXPools.Add(i, new ObjectPool<GameObject>(hitEffects[i], hitEffectParent, 1));
+            }
         }
     }
     
@@ -85,9 +102,9 @@ public class GameplayManager : Singleton<GameplayManager>
 
     public async UniTask ShowSplashEffect(Vector3 position)
     {
-        if (_objectPool != null)
+        if (_deadVFXPool != null)
         {
-            var splashEffect = _objectPool.Get();
+            var splashEffect = _deadVFXPool.Get();
 
             if (matchGameController != null)
             {
@@ -108,9 +125,26 @@ public class GameplayManager : Singleton<GameplayManager>
         }
     }
 
-    public void HideSplashEffect(GameObject splashEffect)
+    private void HideSplashEffect(GameObject splashEffect)
     {
-        _objectPool.Release(splashEffect);
+        _deadVFXPool.Release(splashEffect);
+    }
+
+    public async UniTask ShowHitEffect(Vector3 position, float delay = 0f)
+    {
+        int index = UnityEngine.Random.Range(0, hitEffects.Count);
+
+        if (_hitVFXPools.TryGetValue(index, out ObjectPool<GameObject> pool))
+        {
+            await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: _cts.Token);
+            
+            var hitEffect = pool.Get();
+            hitEffect.transform.position = position;
+
+            await UniTask.WaitUntil(() => !hitEffect.gameObject.activeSelf, cancellationToken: _cts.Token);
+            
+            pool.Release(hitEffect);
+        }
     }
 
     private void OnDestroy()

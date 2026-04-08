@@ -59,19 +59,6 @@ namespace Game.Camera
             
             if (cinemachineTarget == playerPenguin && PenguinRotation)
             {
-                // cinemachineTarget.rotation = Quaternion.Euler(
-                //     _pitch + CameraAngleOverride,
-                //     playerPenguinRoot.eulerAngles.y,
-                //     0f
-                // );
-                //
-                // Vector3 rot = playerPenguinRoot.eulerAngles;
-                // rot.y = _yaw;
-                // playerPenguinRoot.eulerAngles = rot;  
-                
-                // Quaternion targetRotation = Quaternion.Euler(0f, _yaw, 0f);
-                // _penguinRigidbody.MoveRotation(targetRotation);
-                
                 Vector3 rot = playerPenguinRoot.eulerAngles;
                 rot.y = _yaw;
                 playerPenguinRoot.eulerAngles = rot;

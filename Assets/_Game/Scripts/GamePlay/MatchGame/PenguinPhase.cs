@@ -8,6 +8,8 @@ using UnityEngine.Serialization;
 
 public class PenguinPhase : MonoBehaviour
 {
+    [SerializeField] private PenguinPhaseTutorial tutorial;
+    
     private readonly List<PenguinNpcController> penguinNpcs = new List<PenguinNpcController>();
     private PenguinPlayerController penguinPlayerController;
 
@@ -86,6 +88,13 @@ public class PenguinPhase : MonoBehaviour
             p.ResetHit();
         }
         
+        // ── Tutorial ─────────────────────────────────────────────────────
+        if (turn == 1 && !DataManager.Instance.PlayerData.IsTutorial)
+        {
+            await tutorial.RunTutorial(token);
+        }
+        
+        // ── Normal flow ─────────────────────────────────────────────────────
         Countdown(countDown, token).Forget();
         await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.TurnPlanning, countDown, 0f, turn);
     }

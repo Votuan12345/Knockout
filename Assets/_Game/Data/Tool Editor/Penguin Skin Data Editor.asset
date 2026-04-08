@@ -20,7 +20,7 @@ MonoBehaviour:
     - id: Colorful_p_2
       currentAdsWatched: 1
     - id: Colorful_p_3
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Colorful_p_4
       currentAdsWatched: 1
     - id: Colorful_p_5
@@ -42,7 +42,7 @@ MonoBehaviour:
     - id: Neon_p_1
       currentAdsWatched: 0
     - id: Neon_p_2
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Neon_p_3
       currentAdsWatched: 0
     - id: Neon_p_4
@@ -52,7 +52,7 @@ MonoBehaviour:
     - id: Neon_p_6
       currentAdsWatched: 0
     - id: Metallic_p_1
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Metallic_p_2
       currentAdsWatched: 0
     - id: Metallic_p_3
@@ -62,7 +62,7 @@ MonoBehaviour:
     - id: Metallic_p_5
       currentAdsWatched: 0
     - id: Fruit_p_1
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Fruit_p_2
       currentAdsWatched: 0
     - id: Fruit_p_3

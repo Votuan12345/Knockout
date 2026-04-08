@@ -16,7 +16,8 @@ MonoBehaviour:
     isSoundOn: 1
     isMusicOn: 1
     isVibrateOn: 1
-    money: 2195
+    money: 135
+    isTutorial: 1
     equippedOutfitId: o6
     equippedPenguinSkinId: Colorful_p_2
     equippedArrowSkinId: arrow_1

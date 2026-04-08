@@ -21,6 +21,13 @@ public class PenguinUI : MonoBehaviour
     
     private int currentPower = 3;
 
+    // ── Tutorial helpers ────────────────────────────────────────────────────
+    public bool WasAddTapped    { get; private set; }
+    public bool WasRemoveTapped { get; private set; }
+
+    public void ResetAddTapped()    => WasAddTapped    = false;
+    public void ResetRemoveTapped() => WasRemoveTapped = false;
+    
     public void Init()
     {
         powerSprites.Clear();
@@ -54,6 +61,7 @@ public class PenguinUI : MonoBehaviour
         currentPower = Mathf.Clamp(currentPower - 1, minPower, maxPower);
         GameplayManager.Instance.ChangeTier(currentPower);
         UpdateUI();
+        WasRemoveTapped = true;
     }
 
     private void OnClickTapToAdd()
@@ -65,6 +73,7 @@ public class PenguinUI : MonoBehaviour
         currentPower = Mathf.Clamp(currentPower + 1, minPower, maxPower);
         GameplayManager.Instance.ChangeTier(currentPower);
         UpdateUI();
+        WasAddTapped = true;
     }
 
     private void UpdateUI()
@@ -84,5 +93,15 @@ public class PenguinUI : MonoBehaviour
                 powerImages[i].sprite = noPowerSprite;
             }
         }
+    }
+
+    public void SetRemoveInteractable(bool value)
+    {
+        tapRemove.interactable = value;
+    }  
+    
+    public void SetAddInteractable(bool value)
+    {
+        tapAdd.interactable = value;
     }
 }
