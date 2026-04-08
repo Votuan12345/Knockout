@@ -438,11 +438,12 @@ public class BuildTool : EditorWindow
     }
 
     /// <summary>GameName_Version_DDMM  or  GameName_Version_DDMM_Developer</summary>
-    private string BuildFileName(bool isDev)
+    private string BuildFileName(bool isDev, string version = null)
     {
         string gameName = string.Concat(
             Application.productName.Split(Path.GetInvalidFileNameChars()));
-        string name = $"{gameName}_{PlayerSettings.bundleVersion}_{System.DateTime.Now:ddMM}";
+        string ver  = version ?? PlayerSettings.bundleVersion;  
+        string name = $"{gameName}_{ver}_{System.DateTime.Now:ddMM}";
         if (isDev) name += "_Developer";
         return name;
     }
@@ -614,7 +615,12 @@ public class BuildTool : EditorWindow
             ApplyKeystorePasswords();
 
             // Pick output path – dialog opens at buildOutputDir by default
-            string path = PickSavePath(BuildFileName(false), "aab");
+            string previewVersion = abb_bumpVersion 
+                ? BumpPatchVersion(PlayerSettings.bundleVersion) 
+                : PlayerSettings.bundleVersion;
+
+            string path = PickSavePath(BuildFileName(false, previewVersion), "aab");
+            
             if (string.IsNullOrEmpty(path)) { ShowInfo("Build cancelled."); return; }
 
             // ── FIX 2: Save old version for rollback ──────────────────
