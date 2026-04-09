@@ -24,8 +24,7 @@ public class GachaTierUI : MonoBehaviour
     [Header("Buttons")]
     [SerializeField] private Button coinButton;
     [SerializeField] private Button adsButton;
-
-    private bool canClick;
+    
     private GachaTierSO _data;
     private readonly List<GachaItemUI> _itemUIs = new();
     private int currentAds = 0;
@@ -42,8 +41,7 @@ public class GachaTierUI : MonoBehaviour
     public void Setup(GachaTierSO data, int oder)
     {
         _data = data;
-
-        canClick = true;
+        
         eggImage.sprite   = data.EggSprite;
         tierNameText.text = data.TierName;
         coinCostText.text = data.CoinCost.ToString();
@@ -51,7 +49,7 @@ public class GachaTierUI : MonoBehaviour
         tierOderTxt.SetText(ZString.Concat("Tier ", data.TierNumber));
         totalAdsCount = data.AdsCost;
 
-        currentAds = 0;
+        currentAds = DataManager.Instance.GachaAdsProgress.GetAdsWatched(data.TierName);
         UpdateCurrentAdsTxt();
         
         RefreshItems(data);
@@ -82,30 +80,36 @@ public class GachaTierUI : MonoBehaviour
         var runtime = GetRuntime(item.Id, item.SkinType);
         return skinSO != null && runtime != null && runtime.IsUnlocked(skinSO);
     }
-
+    
     private void OnClickAdsButton()
     {
-        if(!canClick) return;
-        canClick = false;
-        
         ManagerAds.ins.ShowRewarded((x) =>
         {
-            currentAds++;
-        
-            if (currentAds >= totalAdsCount)
+            var progress = DataManager.Instance.GachaAdsProgress;
+
+            progress.AddAds(_data.TierName, 1, _data.AdsCost);
+
+            currentAds = progress.GetAdsWatched(_data.TierName);
+            
+            if (progress.IsReadyToRoll(_data.TierName, _data.AdsCost))
             {
+                progress.ConsumeRoll(_data.TierName);
+
                 currentAds = 0;
+                UpdateCurrentAdsTxt();
+
                 OnGachaClicked?.Invoke(_data, true);
             }
-        
-            UpdateCurrentAdsTxt();
+            else
+            {
+                UpdateCurrentAdsTxt();
+            }
+
         }, "REWARD_GACHA");
     }
 
     private void OnClickGachaButton()
     {
-        if (!canClick) return;
-        canClick = false;
         OnGachaClicked?.Invoke(_data, false);
     }
     
@@ -123,10 +127,5 @@ public class GachaTierUI : MonoBehaviour
             SkinType.PenguinSkin   => DataManager.Instance.GetPenguinSkin(id),
             _                      => null
         };
-    }
-
-    private void OnDisable()
-    {
-        canClick = true;
     }
 }

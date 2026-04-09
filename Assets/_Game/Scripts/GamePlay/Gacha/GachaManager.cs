@@ -6,11 +6,6 @@ public class GachaManager : Singleton<GachaManager>
     [SerializeField] private GachaDatabaseSO database;
     public GachaDatabaseSO Database => database;
 
-    private void Start()
-    {
-        ManagerAds.ins.ShowBannerGame();
-    }
-
     public GachaResult GachaByCoin(GachaTierSO tier)
     {
         var playerData = DataManager.Instance.PlayerData;

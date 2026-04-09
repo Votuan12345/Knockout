@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using DG.Tweening;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,6 +28,9 @@ public class GachaShopUI : PopupUI
     private HomeNavigator navigator;
     private Vector2 _savedNormalized;
     private CameraRender cameraRender;
+    
+    [ShowInInspector, ReadOnly]
+    private bool _canClick = true;
     
     // =============================================
     // Init
@@ -131,6 +135,9 @@ public class GachaShopUI : PopupUI
 
     private void OnGachaClicked(GachaTierSO tier, bool isAds)
     {
+        if (!_canClick) return;
+        _canClick = false;
+        
         if (isAds)
         {
             var result = GachaManager.Instance.GachaByAds(tier);
@@ -154,6 +161,7 @@ public class GachaShopUI : PopupUI
         if (!result.IsSuccess)
         {
             HandleFail(result.FailReason);
+            _canClick = true;
             return;
         }
 
@@ -176,6 +184,7 @@ public class GachaShopUI : PopupUI
                         .SetEase(Ease.OutBack);
                     
                     AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_popup);
+                    _canClick = true;
                 });
             });
     }

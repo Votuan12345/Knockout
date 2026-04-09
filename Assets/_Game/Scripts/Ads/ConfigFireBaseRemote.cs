@@ -38,6 +38,13 @@ public class ConfigFireBaseRemote : MonoBehaviour
         }
         return value;
     }
+    
+    private bool GetIsShowInterEndTurn()
+    {
+        bool value = Firebase.RemoteConfig.FirebaseRemoteConfig.DefaultInstance.GetValue("isShowInterEndTurn").BooleanValue;
+
+        return value;
+    }
 
     private bool ShowAds()
     {
@@ -65,6 +72,8 @@ public class ConfigFireBaseRemote : MonoBehaviour
                     ManagerAds.ins.timeShowAds = GetTimeShowAds();
                     ManagerAds.ins.firstOpenTime = GetFirstTimeShowAds();
                     ManagerAds.ins.showAds = ShowAds();
+                    ManagerAds.ins.isShowInterEndTurn = GetIsShowInterEndTurn();
+                    
                     Debug.Log(String.Format("Remote data loaded and ready (last fetch time {0}).",
                                    info.FetchTime));
                 });

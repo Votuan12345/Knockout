@@ -1293,6 +1293,7 @@ MonoBehaviour:
   timeShowAds: 60
   isMaketing: 0
   showAds: 1
+  isShowInterEndTurn: 0
   AppOpenAdUnitId: a98cdae81601a9cd
   _bannerAdUnitId: ca-app-pub-3940256099942544/9257395921
   mrecAdUnitId: "\xABAndroid-ad-unit-ID\xBB"

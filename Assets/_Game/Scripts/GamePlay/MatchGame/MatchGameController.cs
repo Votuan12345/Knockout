@@ -50,7 +50,13 @@ public class MatchGameController : MonoBehaviour
     
     public MatchResult Result => _pendingResult;
     public ArenaController Arena => arena;
-    
+
+    private void Start()
+    {
+        ManagerAds.ins.SetTopLeftPos();
+        //ManagerAds.ins.ShowBannerGame();
+    }
+
     public void Initialize(ArenaController arena, IReadOnlyList<PenguinNpcController> penguinNpcs,
         PenguinPlayerController penguinPlayerController)
     {
@@ -187,6 +193,11 @@ public class MatchGameController : MonoBehaviour
                 
                 await penguinPhase.RunTurn(_turn, _turnCts.Token);
                 await arena.OnTurnEnd(_turn, _turnCts.Token);
+
+                if (AdsCountDownManager.Instance != null && ManagerAds.ins.isShowInterEndTurn)
+                {
+                    AdsCountDownManager.Instance.ShowInterAds("End Turn");
+                }
             }
             catch (System.OperationCanceledException)
             {
@@ -347,17 +358,17 @@ public class MatchGameController : MonoBehaviour
         //await characterPhase.ReturnToCharacter(token);
 
         await UniTask.Delay(1000, cancellationToken: token);
-        
+
         if (result == MatchResult.PlayerWin)
         {
-            if(AdsCountDownManager.Instance != null) 
+            if(AdsCountDownManager.Instance != null && !ManagerAds.ins.isShowInterEndTurn) 
                 AdsCountDownManager.Instance.ShowInterAds("WIN");
             
             GameplayUIManager.Instance.WinUI.Show();
         }
         else if (result == MatchResult.PlayerLose)
         {
-            if(AdsCountDownManager.Instance != null) 
+            if(AdsCountDownManager.Instance != null && !ManagerAds.ins.isShowInterEndTurn) 
                 AdsCountDownManager.Instance.ShowInterAds("LOSE");
             
             GameplayUIManager.Instance.LoseUI.Show();

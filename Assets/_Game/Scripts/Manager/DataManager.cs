@@ -13,7 +13,8 @@ public class DataManager : Singleton<DataManager>
     private static string _outfitFilePath;
     private static string _penguinSkinFilePath;
     private static string _arrowSkinFilePath;
-
+    private static string _gachaAdsFilePath;
+    
     [Header("Configs")] 
     [SerializeField] private OutfitDatabaseSO outfitDatabaseSO;
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabaseSO;
@@ -35,7 +36,10 @@ public class DataManager : Singleton<DataManager>
     public List<SkinRuntimeData> ArrowSkinDatas { get; private set; } = new();
     public Dictionary<string, SkinRuntimeData> ArrowSkinMap { get; private set; } = new();
     public HashSet<string> ArrowSkinUnlock { get; private set; } = new();
-
+    
+    // Gacha
+    public GachaAdsProgress GachaAdsProgress { get; private set; }
+    
     protected string BasePath => Application.persistentDataPath;
 
     protected override void Awake()
@@ -47,7 +51,8 @@ public class DataManager : Singleton<DataManager>
         _outfitFilePath     = Path.Combine(BasePath, "outfits.json");
         _penguinSkinFilePath = Path.Combine(BasePath, "penguinSkins.json");
         _arrowSkinFilePath   = Path.Combine(BasePath, "arrowSkins.json");
-
+        _gachaAdsFilePath = Path.Combine(BasePath, "gachaAds.json");
+        
         Init();
     }
 
@@ -77,6 +82,8 @@ public class DataManager : Singleton<DataManager>
             ArrowSkinMap,
             ArrowSkinUnlock
         );
+        
+        LoadGachaAdsData();
         
         InitDefaultEquippedSkin(SkinType.CharacterSkin, outfitDatabaseSO);
         InitDefaultEquippedSkin(SkinType.ArrowSkin, arrowSkinDatabaseSO);
@@ -121,7 +128,13 @@ public class DataManager : Singleton<DataManager>
         if (changed)
             SaveSkinData(filePath, dataList);
     }
-
+    
+    private void LoadGachaAdsData()
+    {
+        GachaAdsProgress = JsonDataHandler.LoadBase64<GachaAdsProgress>(_gachaAdsFilePath) 
+                           ?? new GachaAdsProgress();
+    }
+    
     #endregion
 
     #region Create / Validate Data
@@ -169,7 +182,8 @@ public class DataManager : Singleton<DataManager>
     public void SaveOutfitData()    => SaveSkinData(_outfitFilePath,      OutfitDatas);
     public void SavePenguinSkinData() => SaveSkinData(_penguinSkinFilePath, PenguinSkinDatas);
     public void SaveArrowSkinData()   => SaveSkinData(_arrowSkinFilePath,   ArrowSkinDatas);
-
+    public void SaveGachaAdsData()  => JsonDataHandler.SaveBase64(GachaAdsProgress, _gachaAdsFilePath);
+    
     private void SaveSkinData(string filePath, List<SkinRuntimeData> dataList)
     {
         var wrapper = new SkinRuntimeCollection(dataList);
@@ -182,6 +196,7 @@ public class DataManager : Singleton<DataManager>
         SaveOutfitData();
         SavePenguinSkinData();
         SaveArrowSkinData();
+        SaveGachaAdsData();
     }
     
     #endregion
@@ -204,16 +219,6 @@ public class DataManager : Singleton<DataManager>
     #endregion
 
     #region Helpers
-
-    private OutfitDataSO GetDefaultFreeOutfitSO()
-    {
-        foreach (var so in outfitDatabaseSO.GetAllTyped())
-        {
-            if (so.IsFree)
-                return so;
-        }
-        return null;
-    }
 
     public SkinRuntimeData GetOutfit(string id)
     {
