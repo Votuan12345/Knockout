@@ -12,9 +12,7 @@ namespace Game.Player
     [RequireComponent(typeof(CharacterController))]
     public class PlayerController : MonoBehaviour, ICharacterActor
     {
-        #region Field
-        [ShowInInspector, ReadOnly] private string _id;
-
+        #region Fields
         [Header("References")]
         [SerializeField] private PlayerInputHandler input;
         [SerializeField] private CameraController cameraController;

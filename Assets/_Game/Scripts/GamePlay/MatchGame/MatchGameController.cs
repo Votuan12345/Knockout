@@ -46,6 +46,7 @@ public class MatchGameController : MonoBehaviour
     private PenguinSnapshot                     _playerSnapshot;
     
     private bool _isTutorialRun;
+    private bool _isNextLevel;
     
     public event Action OnTakeSnapshot;
     public event Action OnRevive; // Revive
@@ -57,6 +58,7 @@ public class MatchGameController : MonoBehaviour
     public void Initialize(ArenaController arena, IReadOnlyList<PenguinNpcController> penguinNpcs,
         PenguinPlayerController penguinPlayerController)
     {
+        _isNextLevel = false;
         this._npcs = penguinNpcs;
         this._penguinPlayer = penguinPlayerController;
         _npcSnapshots  = new PenguinSnapshot[penguinNpcs.Count];
@@ -98,8 +100,6 @@ public class MatchGameController : MonoBehaviour
         
         GameplayUIManager.Instance.InGameUI.StopCountDown();
         
-        GameLogger.Log("Result: " + result);
-        
         switch (result)
         {
             case MatchResult.PlayerLose:
@@ -120,6 +120,14 @@ public class MatchGameController : MonoBehaviour
             
             case MatchResult.PlayerWin:
                 _pendingResult = result;
+                
+                // Update data 
+                if (!_isNextLevel)
+                {
+                    DataManager.Instance.PlayerData.NextLevel();
+                    _isNextLevel = true;    
+                }
+                
                 _turnCts?.Cancel();
                 _cts?.Cancel();
                 break;

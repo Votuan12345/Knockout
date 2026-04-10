@@ -16,7 +16,7 @@ MonoBehaviour:
     isSoundOn: 1
     isMusicOn: 1
     isVibrateOn: 1
-    money: 610
+    money: 1440
     isTutorial: 1
     currentLevel: 5
     equippedOutfitId: o6

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +10,8 @@ public class SkinPanel : PopupUI
     [SerializeField] private ItemSkinUI skinUIPrefab;
     [SerializeField] private RectTransform content;
     [SerializeField] private Button exitButton;
-
+    [SerializeField] private ScrollRect scrollRect;
+    
     private readonly List<ItemSkinUI> _itemSkinUis = new();
 
     private SkinTap _currentTap;
@@ -69,7 +71,7 @@ public class SkinPanel : PopupUI
     private void ShowTab(SkinTap tap)
     {
         if (tap == null || _currentTap == tap) return;
-
+        
         _currentTap?.SetTabVisible(false);
         tap.SetTabVisible(true);
         _currentTap = tap;
@@ -80,9 +82,9 @@ public class SkinPanel : PopupUI
             _currentPreview.SetActive(false);
             _currentPreview = null;
         }
-    
         
         RefreshItems();
+        ResetScrollAsync().Forget();
     }
 
     // =============================================
@@ -212,5 +214,11 @@ public class SkinPanel : PopupUI
     public void ButtonSfx()
     {
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
+    }
+    
+    private async UniTaskVoid ResetScrollAsync()
+    {
+        await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate);
+        scrollRect.verticalNormalizedPosition = 1f;
     }
 }

@@ -795,6 +795,7 @@ MonoBehaviour:
     type: 3}
   content: {fileID: 5920268056083195258}
   exitButton: {fileID: 5168638734830906188}
+  scrollRect: {fileID: 6904777336697819386}
 --- !u!1 &5471487372601481628
 GameObject:
   m_ObjectHideFlags: 0
