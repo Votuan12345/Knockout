@@ -392,7 +392,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4069177563651740945}
   m_Layer: 0
-  m_Name: PlayerCameraRoot (1)
+  m_Name: PenguinCameraRoot
   m_TagString: CinemachineTarget
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -465,7 +465,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7800867486828240165
 Transform:
   m_ObjectHideFlags: 0

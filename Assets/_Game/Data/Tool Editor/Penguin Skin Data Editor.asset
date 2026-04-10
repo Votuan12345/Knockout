@@ -28,7 +28,7 @@ MonoBehaviour:
     - id: Colorful_p_6
       currentAdsWatched: 0
     - id: Pastel_p_1
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Pastel_p_2
       currentAdsWatched: 0
     - id: Pastel_p_3
@@ -54,7 +54,7 @@ MonoBehaviour:
     - id: Metallic_p_1
       currentAdsWatched: 1
     - id: Metallic_p_2
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Metallic_p_3
       currentAdsWatched: 0
     - id: Metallic_p_4

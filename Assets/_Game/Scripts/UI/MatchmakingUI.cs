@@ -6,8 +6,6 @@ using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
-using Random = Unity.Mathematics.Random;
-using UnityEngine.UI;
 
     public class MatchmakingUI : PopupUI
 {
@@ -105,8 +103,11 @@ using UnityEngine.UI;
         soundCts?.Dispose();
         
         await UniTask.Delay(500, cancellationToken: token);
-
+        
         SceneLoader.Instance.LoadScene(SceneId.Gameplay).Forget();
+        
+        // set pos banner
+        ManagerAds.ins.SetTopLeftPos();
     }
 
     private async UniTask PlaySfx(CancellationToken token)

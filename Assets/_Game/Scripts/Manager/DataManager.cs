@@ -1,4 +1,3 @@
-using Cysharp.Text;
 using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
@@ -275,7 +274,7 @@ public class DataManager : Singleton<DataManager>
     private void GetFolder()
     {
         OpenFolder(BasePath);
-        GameLogger.Log(BasePath);
+        Debug.Log(BasePath);
     }
 
     private static void OpenFolder(string folderPath)
@@ -284,7 +283,7 @@ public class DataManager : Singleton<DataManager>
 
         if (!Directory.Exists(folderPath))
         {
-            GameLogger.LogWarning("Folder not found: " + folderPath);
+            Debug.LogWarning("Folder not found: " + folderPath);
             return;
         }
 
@@ -298,7 +297,7 @@ public class DataManager : Singleton<DataManager>
         }
         catch (System.Exception ex)
         {
-            GameLogger.LogError("Failed to open folder: " + ex);
+            Debug.LogError("Failed to open folder: " + ex);
         }
     }
 #endif

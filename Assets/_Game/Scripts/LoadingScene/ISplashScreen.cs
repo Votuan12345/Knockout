@@ -1,11 +1,8 @@
-﻿// =============================================
-// ISplashScreen.cs
-// =============================================
+﻿using System.Threading;
 using Cysharp.Threading.Tasks;
-using System.Threading;
 
 public interface ISplashScreen
 {
-    UniTask Show(CancellationToken token);
+    UniTask Show(SplashConfig config, CancellationToken token);
     void Hide();
 }

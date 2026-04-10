@@ -36,6 +36,9 @@ public class MatchGameController : MonoBehaviour
     [ShowInInspector, ReadOnly]
     private int _turnTakeSnapshot = 0;
     
+    // npc character Active
+    private readonly List<GameObject> _activeNpcCharacters = new List<GameObject>();
+    
     // Penguin snapshots
     private IReadOnlyList<PenguinNpcController> _npcs;
     private PenguinPlayerController             _penguinPlayer;
@@ -50,13 +53,7 @@ public class MatchGameController : MonoBehaviour
     
     public MatchResult Result => _pendingResult;
     public ArenaController Arena => arena;
-
-    private void Start()
-    {
-        ManagerAds.ins.SetTopLeftPos();
-        //ManagerAds.ins.ShowBannerGame();
-    }
-
+    
     public void Initialize(ArenaController arena, IReadOnlyList<PenguinNpcController> penguinNpcs,
         PenguinPlayerController penguinPlayerController)
     {
@@ -78,6 +75,21 @@ public class MatchGameController : MonoBehaviour
         penguinPlayerController.Init();
 
         playerStartPosition = playerCharacter.transform.position;
+
+        int npcCount = GameManager.Instance.GetPlayerCountByCurrentLevel() - 1;
+        npcCount = Mathf.Clamp(npcCount, 0, npcCharacters.Count);
+        
+        for (int i = 0; i < npcCharacters.Count; i++)
+        {
+            if(i < npcCount)
+            {
+                _activeNpcCharacters.Add(npcCharacters[i]);
+            }
+            else
+            {
+                npcCharacters[i].SetActive(false);
+            }
+        }
     }
 
     private void OnResultChanged(MatchResult result)
@@ -126,7 +138,7 @@ public class MatchGameController : MonoBehaviour
         
         if(!playerCharacter.activeSelf) playerCharacter.SetActive(true);
 
-        foreach (var npc in npcCharacters)
+        foreach (var npc in _activeNpcCharacters)
         {
             if(!npc.activeSelf) npc.SetActive(true);
         }
@@ -166,7 +178,7 @@ public class MatchGameController : MonoBehaviour
             playerCharacter.transform.position = playerStartPosition;
         }
         
-        foreach (var npc in npcCharacters)
+        foreach (var npc in _activeNpcCharacters)
         {
             if(npc.activeSelf) npc.SetActive(false);
         }
@@ -194,7 +206,7 @@ public class MatchGameController : MonoBehaviour
                 await penguinPhase.RunTurn(_turn, _turnCts.Token);
                 await arena.OnTurnEnd(_turn, _turnCts.Token);
 
-                if (AdsCountDownManager.Instance != null && ManagerAds.ins.isShowInterEndTurn)
+                if (AdsCountDownManager.Instance != null && ManagerAds.ins != null && ManagerAds.ins.isShowInterEndTurn)
                 {
                     AdsCountDownManager.Instance.ShowInterAds("End Turn");
                 }
@@ -361,14 +373,14 @@ public class MatchGameController : MonoBehaviour
 
         if (result == MatchResult.PlayerWin)
         {
-            if(AdsCountDownManager.Instance != null && !ManagerAds.ins.isShowInterEndTurn) 
+            if(AdsCountDownManager.Instance != null && ManagerAds.ins != null && !ManagerAds.ins.isShowInterEndTurn) 
                 AdsCountDownManager.Instance.ShowInterAds("WIN");
             
             GameplayUIManager.Instance.WinUI.Show();
         }
         else if (result == MatchResult.PlayerLose)
         {
-            if(AdsCountDownManager.Instance != null && !ManagerAds.ins.isShowInterEndTurn) 
+            if(AdsCountDownManager.Instance != null && ManagerAds.ins != null && !ManagerAds.ins.isShowInterEndTurn) 
                 AdsCountDownManager.Instance.ShowInterAds("LOSE");
             
             GameplayUIManager.Instance.LoseUI.Show();

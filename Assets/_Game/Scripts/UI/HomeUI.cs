@@ -9,8 +9,11 @@ public class HomeUI : MonoBehaviour
 
     private void Start()
     {
-        ManagerAds.ins.ResetBannerPos();
-        ManagerAds.ins.ShowBannerGame();
+        if (ManagerAds.ins != null)
+        {
+            ManagerAds.ins.ResetBannerPos();
+            ManagerAds.ins.ShowBannerGame();
+        }
         
         navigator.Init();
     }

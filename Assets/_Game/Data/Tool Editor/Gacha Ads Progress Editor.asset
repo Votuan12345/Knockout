@@ -13,4 +13,24 @@ MonoBehaviour:
   m_Name: Gacha Ads Progress Editor
   m_EditorClassIdentifier: 
   gachaAdsProgress:
-    tiers: []
+    tiers:
+    - tierId: Colorful
+      adsWatched: 0
+    - tierId: Pastel
+      adsWatched: 1
+    - tierId: Neon
+      adsWatched: 0
+    - tierId: Metallic
+      adsWatched: 0
+    - tierId: Fruit
+      adsWatched: 0
+    - tierId: Duck
+      adsWatched: 0
+    - tierId: Ice Cream
+      adsWatched: 0
+    - tierId: Job
+      adsWatched: 0
+    - tierId: Dinosaur
+      adsWatched: 0
+    - tierId: Hunter
+      adsWatched: 0

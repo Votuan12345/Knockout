@@ -21,7 +21,7 @@ public class MapManager : MonoBehaviour
     {
         var mapPrefab = mapDatabase.GetMap(mapId);
         currentPenguinNpcs.Clear();
-        
+
         if (mapPrefab == null)
         {
             GameLogger.LogError($"Map {mapId} not found");
@@ -32,29 +32,40 @@ public class MapManager : MonoBehaviour
         currentMap.transform.localPosition = Vector3.zero;
         currentMap.transform.localRotation = Quaternion.identity;
         
-        if ((penguinNpcs.Count + 1) > currentMap.spawnPoints.Count)
-            GameLogger.LogWarning($"Penguins > spawn points");
-        
+        int playerCount = GameManager.Instance.GetPlayerCountByCurrentLevel();
+
+        // npcCount = playerCount - 1 (trừ player penguin)
+        int npcCount = Mathf.Clamp(playerCount - 1, 0, penguinNpcs.Count);
+
+        if (playerCount > currentMap.spawnPoints.Count)
+            GameLogger.LogWarning($"PlayerCount ({playerCount}) > spawn points ({currentMap.spawnPoints.Count})");
+
         var spawnPoints = currentMap.Shuffle(currentMap.spawnPoints);
         
         for (int i = 0; i < penguinNpcs.Count; i++)
         {
             var p = penguinNpcs[i];
 
-            if (i >= spawnPoints.Count)
-                break;
-            
-            p.transform.position = spawnPoints[i].position;
-            p.transform.rotation = spawnPoints[i].rotation;
-            p.gameObject.SetActive(false);
-            currentPenguinNpcs.Add(p);
+            if (i < npcCount && i < spawnPoints.Count)
+            {
+                p.transform.position = spawnPoints[i].position;
+                p.transform.rotation = spawnPoints[i].rotation;
+                p.gameObject.SetActive(false);
+                currentPenguinNpcs.Add(p);
+            }
+            else
+            {
+                // hide npc penguin thừa
+                p.gameObject.SetActive(false);
+            }
         }
         
-        penguinPlayer.transform.position = spawnPoints[^1].position;
-        penguinPlayer.transform.rotation = spawnPoints[^1].rotation;
+        // spawn Player
+        int playerSpawnIdx = Mathf.Min(npcCount, spawnPoints.Count - 1);
+        penguinPlayer.transform.position = spawnPoints[playerSpawnIdx].position;
+        penguinPlayer.transform.rotation = spawnPoints[playerSpawnIdx].rotation;
         penguinPlayer.gameObject.SetActive(false);
     }
-
     [Button("Find Penguin")]
     private void FindPenguin()
     {

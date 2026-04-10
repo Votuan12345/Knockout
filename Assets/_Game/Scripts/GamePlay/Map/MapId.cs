@@ -4,5 +4,5 @@ public enum MapId
     IceArena,
     ColorArena,
     BubbleGumArena,
-    PolarPortalsArena
+    PolarPortalsArena,
 }

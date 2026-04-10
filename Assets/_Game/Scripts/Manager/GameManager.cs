@@ -8,6 +8,7 @@ using System.Diagnostics;
 public class GameManager : Singleton<GameManager>
 {
     [SerializeField] private bool enableLog = true;
+    [SerializeField] private LevelDatabaseSO levelDatabase;
     [SerializeField] private OutfitDatabaseSO outfitDatabase;
     [SerializeField] private ArrowSkinDatabaseSO arrowSkinDatabase;
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabase;
@@ -22,6 +23,7 @@ public class GameManager : Singleton<GameManager>
     public MapId CurrentMapId { get; private set; } = MapId.IceArena;
     public PlayerData PlayerData { get; private set; }
     public VibrationManager VibrationManager => vibrationManager;
+    public LevelDatabaseSO LevelDatabase => levelDatabase;
     
     protected override void Awake()
     {
@@ -103,5 +105,15 @@ public class GameManager : Singleton<GameManager>
     {
         PlayerData.AddMoney(value);
         OnCoinChanged?.Invoke(value);
+    }
+
+    public int GetPlayerCountByCurrentLevel()
+    {
+        int currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
+        var levelData    = levelDatabase.GetLevel(currentLevel);
+
+        if (levelData == null) return 8;
+        
+        return levelData.playerCount;
     }
 }

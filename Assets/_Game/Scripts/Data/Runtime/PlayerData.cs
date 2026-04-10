@@ -12,6 +12,7 @@ public class PlayerData
     
     [SerializeField] private int money;
     [SerializeField] private bool isTutorial;
+    [SerializeField] private int currentLevel;
     
     [SerializeField] private string equippedOutfitId;
     [SerializeField] private string equippedPenguinSkinId;
@@ -22,7 +23,8 @@ public class PlayerData
     public bool IsVibrateOn { get => isVibrateOn; set => isVibrateOn = value; }
     public int Money => money;
     public bool IsTutorial { get => isTutorial; set => isTutorial = value; }
-    
+    public int CurrentLevel => Mathf.Max(currentLevel, 1);
+
     public PlayerData()
     {
         money = 0;
@@ -33,6 +35,7 @@ public class PlayerData
         equippedArrowSkinId = "";
         equippedPenguinSkinId = "";
         isTutorial = false;
+        currentLevel = 1;
     }
     
     public void SetMoney(int value)
@@ -97,6 +100,11 @@ public class PlayerData
     public void SpendMoney(int value)
     {
         money = Mathf.Clamp(money - value, 0, int.MaxValue);
+    }
+
+    public void NextLevel()
+    {
+        currentLevel = Mathf.Max(currentLevel + 1, 1);
     }
 }
 

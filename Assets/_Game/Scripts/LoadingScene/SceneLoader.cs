@@ -6,6 +6,7 @@ using System;
 
 public class SceneLoader : Singleton<SceneLoader>
 {
+    [SerializeField] private MapLoadingDatabaseSO mapLoadingDatabase;
     private ISplashScreen _splash;
 
     protected override void Awake()
@@ -23,15 +24,24 @@ public class SceneLoader : Singleton<SceneLoader>
         SceneId sceneId,
         CancellationToken token = default)
     {
-        // ✅ Load scene + show splash song song
         var op = SceneManager.LoadSceneAsync(sceneId.ToString());
         op.allowSceneActivation = false;
+    
+        SplashConfig splashConfig = null;
         
-        await UniTask.WhenAll(
-            _splash?.Show(token) ?? UniTask.CompletedTask,
-            WaitForSceneLoad(op, token)
-        );
+        if (sceneId == SceneId.Gameplay && GameManager.Instance != null)
+        {
+            var mapConfig = mapLoadingDatabase.Get(GameManager.Instance.CurrentMapId);
+            if (mapConfig != null)
+                splashConfig = SplashConfig.Map(mapConfig.LoadingBackground, mapConfig.DisplayName);
+        }
         
+        var showTask = _splash != null
+            ? _splash.Show(splashConfig, token)
+            : UniTask.CompletedTask;
+
+        await UniTask.WhenAll(showTask, WaitForSceneLoad(op, token));
+
         op.allowSceneActivation = true;
         await UniTask.WaitUntil(() => op.isDone, cancellationToken: token);
 

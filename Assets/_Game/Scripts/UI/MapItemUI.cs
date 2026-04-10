@@ -7,17 +7,11 @@ using UnityEngine.UI;
 
 public class MapItemUI : MonoBehaviour
 {
-    [SerializeField] private Button button;
     [SerializeField] private Image thumbnailImg;
     [SerializeField] private TextMeshProUGUI nameText;
+    [SerializeField] private GameObject mask;
     
     private MapId mapId;
-    public event Action<MapId> OnClickEvent;
-    
-    private void Start()
-    {
-        button.onClick.AddListener(OnClick);
-    }
 
     public void Init(MapId mapId, Sprite thumbnail, string name)
     {
@@ -25,9 +19,9 @@ public class MapItemUI : MonoBehaviour
         this.thumbnailImg.sprite = thumbnail;
         this.nameText.SetText(name);
     }
-
-    private void OnClick()
+    
+    public void SetSelected(bool selected)
     {
-        OnClickEvent.Invoke(mapId);
+        mask.SetActive(!selected);
     }
 }

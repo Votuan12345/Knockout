@@ -3,7 +3,8 @@ using UnityEngine;
 public class CharacterAttackController : MonoBehaviour
 {
     [SerializeField] protected float HorizontalForce = 150f;
-
+    [SerializeField] protected GameObject attackEffect;
+    
     protected AttackExecutor attack;
     protected ICharacterActor actor;
     protected Transform actorTransform;
@@ -25,6 +26,11 @@ public class CharacterAttackController : MonoBehaviour
     public virtual void Anim_OnAttack()
     {
         attack.PerformAttack(CreateHitInfo());
+    }
+    
+    public virtual void ShowAttackEffect(bool isShow)
+    {
+        if(attackEffect != null) attackEffect.SetActive(isShow);
     }
 
     protected virtual HitInfo CreateHitInfo()

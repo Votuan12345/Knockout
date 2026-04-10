@@ -285,7 +285,8 @@ namespace Game.Player
                 {
                     ActionController.EndCurrent();
                     await UniTask.Delay(TimeSpan.FromSeconds(0.25f), cancellationToken: token);
-
+                    
+                    attackController.ShowAttackEffect(false);
                     CanAttack = true;
                 }
             }
@@ -324,7 +325,8 @@ namespace Game.Player
         private void OnDisable()
         {
             CanAttack = true;
-
+            attackController.ShowAttackEffect(false);
+            
             if (PlayerActionController.CurrentAction == PlayerActionController.attackAction)
             {
                 PlayerActionController.EndCurrent();    

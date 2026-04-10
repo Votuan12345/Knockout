@@ -240,6 +240,9 @@ MonoBehaviour:
   loadingScreen: {fileID: 1450258579}
   loadingBar: {fileID: 900219861}
   duration: 3
+  loadingText: {fileID: 801389469}
+  backgroundImage: {fileID: 1079699382}
+  defaultBackground: {fileID: 21300000, guid: 16e00151a3d5b144b9133a35f88cbc34, type: 3}
 --- !u!1 &801389467
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,8 +277,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 96}
-  m_SizeDelta: {x: 300, y: 100}
+  m_AnchoredPosition: {x: 0, y: 110}
+  m_SizeDelta: {x: 800, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &801389469
 MonoBehaviour:
@@ -299,8 +302,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Splash...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 093e4ad97b7e77e47a5c175b8a16f3b6, type: 2}
-  m_sharedMaterial: {fileID: 7307175447961609268, guid: 093e4ad97b7e77e47a5c175b8a16f3b6,
+  m_fontAsset: {fileID: 11400000, guid: 60db4c10e2c62fb42bdd2930eeac686f, type: 2}
+  m_sharedMaterial: {fileID: -4867530295369039637, guid: 60db4c10e2c62fb42bdd2930eeac686f,
     type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -980,7 +983,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 96}
+  m_AnchoredPosition: {x: 0, y: 102.3}
   m_SizeDelta: {x: 300, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1535864913
@@ -1670,6 +1673,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: SceneLoader
       objectReference: {fileID: 0}
+    - target: {fileID: 6844202866564017979, guid: 0d66a50842872034ca10c94c525ac248,
+        type: 3}
+      propertyPath: mapLoadingDatabase
+      value: 
+      objectReference: {fileID: 11400000, guid: a65d471f25f10154c8e32ba1d48cdac3,
+        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

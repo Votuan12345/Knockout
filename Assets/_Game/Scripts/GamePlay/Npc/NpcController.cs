@@ -124,6 +124,7 @@ public class NpcController : MonoBehaviour, ICharacterActor
         {
             await UniTask.Delay(TimeSpan.FromSeconds(0.5f), cancellationToken: token);
             CanAttack = true;
+            attackController.ShowAttackEffect(false);
         }
         catch (OperationCanceledException) { }
     }
@@ -131,6 +132,7 @@ public class NpcController : MonoBehaviour, ICharacterActor
     public void TakeDamage()
     {
         attackController.Anim_OnAttack();
+        attackController.ShowAttackEffect(true);
     }
 
     public bool CheckAttack()
@@ -162,7 +164,8 @@ public class NpcController : MonoBehaviour, ICharacterActor
     private void OnDisable()
     {
         CanAttack = true;
-
+        attackController.ShowAttackEffect(false);
+        
         if(FSM.CurrentState == FSM.HitState)
         {
             hitReaction.EndHit();

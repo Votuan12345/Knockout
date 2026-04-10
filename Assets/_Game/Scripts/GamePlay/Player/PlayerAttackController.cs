@@ -19,5 +19,6 @@ public class PlayerAttackController : CharacterAttackController
     public override void Anim_OnAttack()
     {
         playerAttack.PerformAttack(CreateHitInfo());
+        ShowAttackEffect(true);
     }
 }
