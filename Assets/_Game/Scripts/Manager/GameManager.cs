@@ -13,6 +13,7 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private ArrowSkinDatabaseSO arrowSkinDatabase;
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabase;
     [SerializeField] private VibrationManager vibrationManager;
+    [SerializeField] private MapSelectUI mapSelectUI;
     
 #if UNITY_EDITOR
     [SerializeField] private MapId _debugMapId = MapId.IceArena;
@@ -24,6 +25,7 @@ public class GameManager : Singleton<GameManager>
     public PlayerData PlayerData { get; private set; }
     public VibrationManager VibrationManager => vibrationManager;
     public LevelDatabaseSO LevelDatabase => levelDatabase;
+    public MapSelectUI MapSelectUI => mapSelectUI;
     
     protected override void Awake()
     {
@@ -115,5 +117,10 @@ public class GameManager : Singleton<GameManager>
         if (levelData == null) return 8;
         
         return levelData.playerCount;
+    }
+
+    public void ShowMapSelect(Action onExit = null)
+    {
+        mapSelectUI.Show(onExit);
     }
 }

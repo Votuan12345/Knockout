@@ -76,7 +76,7 @@ MonoBehaviour:
     - id: Duck_p_2
       currentAdsWatched: 0
     - id: Duck_p_3
-      currentAdsWatched: 0
+      currentAdsWatched: 1
     - id: Duck_p_4
       currentAdsWatched: 0
     - id: Duck_p_5

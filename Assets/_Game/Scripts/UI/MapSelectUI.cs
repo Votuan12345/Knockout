@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Sirenix.OdinInspector;
@@ -7,9 +8,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MapSelectUI : PopupUI
+public class MapSelectUI : MonoBehaviour
 {
     [Header("References")]
+    [SerializeField] private GameObject panel;
     [SerializeField] private MapInfoDatabaseSO    mapInfoDatabase;
     [SerializeField] private MapItemUI            mapItemUIPrefab;
     [SerializeField] private RectTransform        content;
@@ -23,32 +25,59 @@ public class MapSelectUI : PopupUI
     [SerializeField] private float decelDuration   = 0.7f;
     [SerializeField] private float delayBeforeLoad = 2f;
     [SerializeField] private int   duplicateCount  = 3;
-
-    private HomeNavigator   _homeNavigator;
+    
     private List<MapItemUI> _mapItems = new();
     private MapId           _selectedMapId;
     private float           _itemStep;
+    
+    private ObjectPool<MapItemUI> _mapItemPool;
+    private bool _isInitialized;
+    
+    private Action _onExit;
 
+    private CancellationTokenSource _cts;
+    
     // =============================================
     // Init
     // =============================================
 
-    private void Start()
+    private void Awake()
     {
-        exitBtn.onClick.AddListener(() => _homeNavigator.GoToMenu());
+        DontDestroyOnLoad(gameObject);
     }
 
-    public void Init(HomeNavigator homeNavigator)
+    private void Start()
     {
-        _homeNavigator = homeNavigator;
+        if (!_isInitialized)
+        {
+            if (SceneLoader.Instance != null)
+            {
+                SceneLoader.Instance.OnBeforeLoadScene += OnHide;
+            }
+            
+            int mapCount = mapInfoDatabase.GetAll().Count;
+            int poolSize = mapCount * (duplicateCount + 2); // +2 to ensure sufficient space for duplicates and buffers
+            _mapItemPool = new ObjectPool<MapItemUI>(mapItemUIPrefab, content, poolSize);
+            
+            exitBtn.onClick.AddListener(() =>
+            {
+                _onExit?.Invoke();
+                 Hide();
+            });
+            _isInitialized = true;
+        }
     }
 
     // =============================================
     // Show / Hide
     // =============================================
     
-    public override void Show(Action callback = null)
+    public void Show(Action onExit = null, Action callback = null)
     {
+        _onExit = onExit;
+        
+        exitBtn.gameObject.SetActive(onExit != null);
+
         panel?.SetActive(true);
 
         int currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
@@ -58,14 +87,24 @@ public class MapSelectUI : PopupUI
         _selectedMapId = ResolveMapId(levelData);
         GameManager.Instance.SetMapId(_selectedMapId);
 
-        SpawnAndAnimate().Forget();
+        _cts?.Cancel();
+        _cts = new CancellationTokenSource();
+        
+        SpawnAndAnimate(_cts.Token).Forget();
         callback?.Invoke();
     }
-
-    public override void Hide(Action callback = null)
+    
+    public void Hide(Action callback = null)
     {
+        StopTask();
         panel?.SetActive(false);
         callback?.Invoke();
+    }
+    
+    // event 
+    private void OnHide()
+    {
+        Hide();
     }
 
     // =============================================
@@ -86,16 +125,18 @@ public class MapSelectUI : PopupUI
     // =============================================
 
     [Button("Test Animate")]
-    private async UniTaskVoid SpawnAndAnimate()
+    private async UniTaskVoid SpawnAndAnimate(CancellationToken token)
     {
-        var token   = this.GetCancellationTokenOnDestroy();
         var allMaps = mapInfoDatabase.GetAll();
-
-        // ── Clear cũ ───────────────────────────────
+        
         foreach (var item in _mapItems)
-            if (item != null) Destroy(item.gameObject);
-        _mapItems.Clear();
+        {
+            if (item != null)
+                _mapItemPool.Release(item);
+        }
 
+        _mapItems.Clear();
+        
         // ── Spawn: [duplicate x N] + [list thật] + [buffer x1] ─────
         int realStartIndex = allMaps.Count * duplicateCount;
 
@@ -108,7 +149,8 @@ public class MapSelectUI : PopupUI
         for (int i = 0; i < spawnList.Count; i++)
         {
             var info    = spawnList[i];
-            var mapItem = Instantiate(mapItemUIPrefab, content);
+            var mapItem = _mapItemPool.Get();
+            mapItem.transform.localScale = Vector3.one;
             mapItem.Init(info.Id, info.Thumbnail, info.Name);
             mapItem.SetSelected(false);
             _mapItems.Add(mapItem);
@@ -116,7 +158,8 @@ public class MapSelectUI : PopupUI
 
         // ── Đợi 1 frame để Layout Group build xong ─────────────────
         await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate, token);
-
+        if (token.IsCancellationRequested) return;
+        
         // ── Lấy itemStep từ Layout Group sau khi build ──────────────
         float itemWidth = layoutGroup.cellSize.x;
         float spacing   = layoutGroup.spacing.x;
@@ -136,7 +179,6 @@ public class MapSelectUI : PopupUI
 
         float spinDistance = allMaps.Count * _itemStep * 1.5f;
         
-        //float spinDistance = duplicateCount * allMaps.Count * _itemStep;
         float targetX  = -(selectedGlobalIdx * _itemStep) + centerOffset;
         float spinEndX = targetX + spinDistance;
         float startX   = spinEndX + spinDistance;
@@ -145,14 +187,20 @@ public class MapSelectUI : PopupUI
         
         await content
             .DOAnchorPosX(spinEndX, spinDuration)
+            .SetLink(content.gameObject)
             .SetEase(Ease.InCubic)
             .ToUniTask(cancellationToken: token);
+        
+        if (token.IsCancellationRequested) return;
         
         await content
             .DOAnchorPosX(targetX, decelDuration)
             .SetEase(Ease.OutCubic)
+            .SetLink(content.gameObject)
             .ToUniTask(cancellationToken: token);
-
+        
+        if (token.IsCancellationRequested) return;
+        
         // ── Highlight ───────────────────────────────────────────────
         for (int i = 0; i < _mapItems.Count; i++)
         {
@@ -169,18 +217,39 @@ public class MapSelectUI : PopupUI
         await UniTask.Delay(
             TimeSpan.FromSeconds(delayBeforeLoad),
             cancellationToken: token);
-
+        
+        if (token.IsCancellationRequested) return;
+        
         SceneLoader.Instance?.LoadScene(SceneId.Gameplay).Forget();
     }
 
+    private void StopTask()
+    {
+        if (_cts != null)
+        {
+            _cts.Cancel();
+            _cts.Dispose();
+            _cts = null;
+        }
+        
+        content.DOKill();
+
+        foreach (var item in _mapItems)
+        {
+            if (item != null)
+                item.DOKill();
+        }
+    }
     // =============================================
     // Destroy
     // =============================================
 
-    protected override void OnDestroy()
+    protected void OnDestroy()
     {
-        base.OnDestroy();
-        content.DOKill();
+        StopTask();
+        
         _mapItems.Clear();
+        if(SceneLoader.Instance != null)
+            SceneLoader.Instance.OnBeforeLoadScene -= OnHide;
     }
 }

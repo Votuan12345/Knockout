@@ -9,6 +9,8 @@ public class SceneLoader : Singleton<SceneLoader>
     [SerializeField] private MapLoadingDatabaseSO mapLoadingDatabase;
     private ISplashScreen _splash;
 
+    public event Action OnBeforeLoadScene;
+    
     protected override void Awake()
     {
         base.Awake();
@@ -24,6 +26,8 @@ public class SceneLoader : Singleton<SceneLoader>
         SceneId sceneId,
         CancellationToken token = default)
     {
+        OnBeforeLoadScene?.Invoke();
+        
         var op = SceneManager.LoadSceneAsync(sceneId.ToString());
         op.allowSceneActivation = false;
     

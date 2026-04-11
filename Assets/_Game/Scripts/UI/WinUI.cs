@@ -13,14 +13,16 @@ public class WinUI : PopupUI
 {
     [SerializeField] private Button homeButton;
     [SerializeField] private Button restartButton;
+    [SerializeField] private Button nextLevelButton;
     [SerializeField] private Button claimButton;
     [SerializeField] private Button claimx2Button;
     [SerializeField] private int rewardCount = 100;
     [SerializeField] private GameObject rewardCountObject;
     [SerializeField] private TextMeshProUGUI rewardCountText;
+    [SerializeField] private CanvasGroup canvasGroupButton;
     
     private CancellationTokenSource cts;
-
+    
     private void Awake()
     {
         cts = new CancellationTokenSource();
@@ -32,8 +34,11 @@ public class WinUI : PopupUI
         restartButton.onClick.AddListener(OnClickRestartButton);
         claimButton.onClick.AddListener(OnClickClaimButton);
         claimx2Button.onClick.AddListener(OnClickClaimx2Button);
-        
+        nextLevelButton.onClick.AddListener(OnClickNextLevelButton);
         rewardCountText.SetText(ZString.Concat("+", rewardCount));
+        
+        canvasGroupButton.blocksRaycasts = false;
+        canvasGroupButton.alpha = 0;
     }
 
     private void OnClickHomeButton()
@@ -50,6 +55,14 @@ public class WinUI : PopupUI
         Time.timeScale = 1;
         Hide();
         GameplayUIManager.Instance.RestartGameUI();
+    }
+    
+    private void OnClickNextLevelButton()
+    {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
+        Time.timeScale = 1;
+        Hide();
+        GameManager.Instance.ShowMapSelect();
     }
 
     private void OnClickClaimButton()
@@ -73,8 +86,11 @@ public class WinUI : PopupUI
         claimx2Button.gameObject.SetActive(false);
         rewardCountObject.SetActive(false);
         
-        homeButton.gameObject.SetActive(true);
-        restartButton.gameObject.SetActive(true);
+        canvasGroupButton.DOFade(1, 0.3f)
+            .SetEase(Ease.OutSine)
+            .SetUpdate(true)
+            .SetLink(gameObject)
+            .OnComplete(() => canvasGroupButton.blocksRaycasts = true);
         
         GameManager.Instance.ClaimCoin(value);
         //GameplayUIManager.Instance.RewardUI.StartRewardEffect(value);
@@ -86,10 +102,11 @@ public class WinUI : PopupUI
         
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxVictory);
         rewardCountObject.SetActive(true);
+        
         claimButton.gameObject.SetActive(false);
-        homeButton.gameObject.SetActive(false);
-        restartButton.gameObject.SetActive(false);
         claimx2Button.gameObject.SetActive(true);
+        canvasGroupButton.alpha = 0;
+        canvasGroupButton.blocksRaycasts = false;
         
         base.Show(callback);
     }

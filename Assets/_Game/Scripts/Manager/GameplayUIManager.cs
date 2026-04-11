@@ -10,7 +10,7 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     [SerializeField] private ReviveUI reviveUI;
     [SerializeField] private LoseUI loseUI;
     [SerializeField] private WinUI winUI;
-    [SerializeField] private PauseUI pauseUI;
+    //[SerializeField] private PauseUI pauseUI;
     [SerializeField] private RewardPopupController rewardPopupController;
     [SerializeField] private Sprite coinIcon;
     [SerializeField] private int rewardValue = 15;
@@ -22,7 +22,7 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     
     private bool isDisableUI;
     
-    public PauseUI PauseUI => pauseUI;
+    //public PauseUI PauseUI => pauseUI;
     public ReviveUI ReviveUI => reviveUI;
     public InGameUI InGameUI => inGameUI;
     public FadeUI FadeUI => fadeUI;

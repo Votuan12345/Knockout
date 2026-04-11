@@ -72,8 +72,14 @@ public class SkinTap : MonoBehaviour
 
         currentPreview = newPreview;
     }
-    
-    #if UNITY_EDITOR
+
+    private void OnDisable()
+    {
+        if (modelPreviewParent != null)
+            modelPreviewParent.SetActive(false);
+    }
+
+#if UNITY_EDITOR
     
     [SerializeField] private List<GameObject> models = new List<GameObject>();
     

@@ -49,7 +49,7 @@ public class SkinPanel : PopupUI
     private void OnEnable()
     {
         if (skinTaps.Count > 0)
-            ShowTab(skinTaps[0]);
+            ShowTab(skinTaps[0], true);
     }
 
     protected override void OnDestroy()
@@ -68,9 +68,10 @@ public class SkinPanel : PopupUI
         ShowTab(tap);    
     }
 
-    private void ShowTab(SkinTap tap)
+    private void ShowTab(SkinTap tap, bool force = false)
     {
-        if (tap == null || _currentTap == tap) return;
+        if (tap == null || tap == null) return;
+        if(_currentTap == tap && !force) return;
         
         _currentTap?.SetTabVisible(false);
         tap.SetTabVisible(true);
@@ -209,6 +210,13 @@ public class SkinPanel : PopupUI
     {
         panel.SetActive(false);
         cameraRender.Hide();
+        
+        // reset current preview
+        if (_currentPreview != null)
+        {
+            _currentPreview.SetActive(false);
+            _currentPreview = null;
+        }
     }
     
     public void ButtonSfx()

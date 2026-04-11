@@ -104,7 +104,9 @@ public class PlayerData
 
     public void NextLevel()
     {
-        currentLevel = Mathf.Max(currentLevel + 1, 1);
+        // set current level to at least 1 before incrementing
+        currentLevel = Mathf.Max(currentLevel, 1);
+        currentLevel++;
     }
 }
 
