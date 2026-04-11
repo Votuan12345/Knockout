@@ -383,7 +383,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 61.42856, y: -102.85721}
+  m_AnchoredPosition: {x: 61.42856, y: -95}
   m_SizeDelta: {x: 153.7677, y: 233.46606}
   m_Pivot: {x: 0.71590585, y: 0.35223103}
 --- !u!114 &35100119
@@ -2073,7 +2073,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 493.1, y: -299.2}
+  m_AnchoredPosition: {x: 493.1, y: -408.7}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &372839882
@@ -4324,7 +4324,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -275}
+  m_AnchoredPosition: {x: 0, y: -355}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &603919046
@@ -9439,7 +9439,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -61.42856, y: -102.85721}
+  m_AnchoredPosition: {x: -61.42856, y: -95}
   m_SizeDelta: {x: 153.7677, y: 233.46606}
   m_Pivot: {x: 0.71590585, y: 0.35223103}
 --- !u!114 &1689696794
@@ -9876,7 +9876,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -493.1, y: -299.2}
+  m_AnchoredPosition: {x: -493.1, y: -408.7}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1838614963
@@ -12572,7 +12572,7 @@ PrefabInstance:
     - target: {fileID: 1135167950258167624, guid: 7c2d2789af9c92b429f0b2437a853aa5,
         type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1317211317864049648, guid: 7c2d2789af9c92b429f0b2437a853aa5,
         type: 3}
@@ -13654,7 +13654,6 @@ MonoBehaviour:
   reviveUI: {fileID: 6992544077534559157}
   loseUI: {fileID: 431224719}
   winUI: {fileID: 8992136451004417723}
-  pauseUI: {fileID: 0}
   rewardPopupController: {fileID: 128608357}
   coinIcon: {fileID: 21300000, guid: 82e273173a9be56438e4abc243216b0e, type: 3}
   rewardValue: 15

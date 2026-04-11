@@ -21,8 +21,10 @@ namespace Game.Penguin
         private Quaternion _targetRotation;
         private bool _isRotating;
         
-        private bool _isEasyMode;
-        public void SetEasyMode(bool easy) => _isEasyMode = easy;
+        private BotBehavior _behavior = BotBehavior.Random;
+        private Vector3[]   _targetPositions;
+
+        public void SetBehavior(BotBehavior behavior) => _behavior = behavior;
         
         // =============================================
         // Public API
@@ -34,25 +36,49 @@ namespace Game.Penguin
             evaluator = new PenguinAIDirectionEvaluator(platformLayerMask);
         }
         
-        public void SetArenaCenter(Vector3 arenaCenter)
+        public void InitTargets(IReadOnlyList<PenguinController> allPenguins)
         {
-            this.ArenaCenter = arenaCenter;
+            int count = 0;
+            foreach (var p in allPenguins)
+                if (p != this) count++;
+
+            _targetPositions = new Vector3[count];
+        }
+        
+        public void UpdateTargetPositions(IReadOnlyList<PenguinController> allPenguins)
+        {
+            int idx = 0;
+            foreach (var p in allPenguins)
+            {
+                if (p == this || !p.IsAlive) continue;
+                if (idx >= _targetPositions.Length) break;
+                _targetPositions[idx++] = p.transform.position;
+            }
+            
+            for (int i = idx; i < _targetPositions.Length; i++)
+                _targetPositions[i] = Vector3.zero;
         }
         
         public void RandomDirAndForce()
         {
-            if (_isEasyMode)
+            _chosenDirection = _behavior switch
             {
-                force.SetTier(Random.Range(force.CenterTier, force.MaxTier + 1));
-                _chosenDirection = evaluator.GetWorstDirection(
-                    transform.position, ArenaCenter, transform.forward);
-            }
-            else
+                BotBehavior.Hide   => ChooseHideDirection(),
+                BotBehavior.Attack => ChooseAttackDirection(),
+                BotBehavior.Random => ChooseRandomDirection(),
+                _                  => ChooseRandomDirection()
+            };
+
+            // Force theo behavior
+            int tier = _behavior switch
             {
-                int tier = Random.Range(force.MinTier, force.MaxTier + 1);
-                force.SetTier(tier);
-                _chosenDirection = ChooseDirection();
-            }
+                BotBehavior.Attack => Random.Range(force.CenterTier, force.MaxTier + 1), // mạnh
+                BotBehavior.Hide   => Random.Range(force.MinTier, force.CenterTier + 1), // vừa
+                BotBehavior.Random => Random.Range(force.MinTier, force.MaxTier + 1),    // bất kỳ
+                _                  => Random.Range(force.MinTier, force.MaxTier + 1)
+            };
+
+            force.SetTier(tier);
         }
         
         public async UniTask ConfirmAndRotate(CancellationToken token)
@@ -74,15 +100,19 @@ namespace Game.Penguin
                 _isRotating = false;
             }
         }
+        
+        private Vector3 ChooseHideDirection()
+            => evaluator.GetHideDirection(
+                transform.position, ArenaCenter, transform.forward, _targetPositions);
 
-        public Vector3 ChosenDirection => _chosenDirection;
+        private Vector3 ChooseAttackDirection()
+            => evaluator.GetAttackDirection(
+                transform.position, ArenaCenter, transform.forward, _targetPositions);
 
-        public Vector3 ChooseDirection()
-        {
-            Vector3 center = ArenaCenter; // lấy từ ArenaController
-            return evaluator.GetBestDirection(transform.position, center, transform.forward);
-        }
-
+        private Vector3 ChooseRandomDirection()
+            => evaluator.GetRandomSafeDirection(
+                transform.position, ArenaCenter, transform.forward);
+        
         private void FixedUpdate()
         {
             if (!_isRotating) return;
@@ -108,7 +138,6 @@ namespace Game.Penguin
             {
                 if (LastAttacker.CompareTag(GameConst.PlayerTag))
                 {
-                    //GameManager.Instance.RewardHitPenguin(15);
                     GameplayUIManager.Instance.ShowRewardPopup();
                     
                     GameLogger.Log(gameObject.name + " Reward Killed");
@@ -121,8 +150,7 @@ namespace Game.Penguin
         public override void ResetGame()
         {
             base.ResetGame();
-
-            _isEasyMode = false;
+            _behavior = BotBehavior.Random; 
         }
     }
 }

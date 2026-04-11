@@ -19,6 +19,12 @@ public class PenguinPhase : MonoBehaviour
     {
         this.penguinNpcs.AddRange(penguinNpcs);
         this.penguinPlayerController = penguinPlayerController;
+
+        // Initialize the number of targets by the number of penguins in the map
+        var allPenguins = new List<PenguinController>(penguinNpcs) { penguinPlayerController };
+
+        foreach (var npc in penguinNpcs)
+            npc.InitTargets(allPenguins);
     }
     
     public void EnablePenguins()
@@ -73,30 +79,44 @@ public class PenguinPhase : MonoBehaviour
         
         await ExecutePhase(token);
     }
-
+    
     private async UniTask PlanningPhase(int turn, CancellationToken token)
     {
         GameLogger.Log("Planning phase");
         penguinPlayerController.ShowArrow(true);
         penguinPlayerController.ResetHit();
-        
+
+        // Assign behavior mỗi turn
+        int        currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
+        var        levelData    = GameManager.Instance.LevelDatabase.GetLevel(currentLevel);
+        Difficulty difficulty   = levelData?.difficulty ?? Difficulty.Normal;
+
+        // Lọc NPC còn sống
+        var aliveNpcs = new List<PenguinNpcController>();
+        foreach (var p in penguinNpcs)
+            if (p.IsAlive) aliveNpcs.Add(p);
+
+        BotBehaviorAssigner.Assign(aliveNpcs, difficulty);
+
+        // Build danh sách tất cả penguin để update target positions
+        var allPenguins = new List<PenguinController>(penguinNpcs) { penguinPlayerController };
+
         foreach (var p in penguinNpcs)
         {
-            if(!p.IsAlive) continue;
+            if (!p.IsAlive) continue;
+            p.UpdateTargetPositions(allPenguins);
             p.RandomDirAndForce();
             p.ShowArrow(false);
             p.ResetHit();
         }
-        
-        // ── Tutorial ─────────────────────────────────────────────────────
+
+        // Tutorial
         if (turn == 1 && !DataManager.Instance.PlayerData.IsTutorial)
-        {
             await tutorial.RunTutorial(token);
-        }
-        
-        // ── Normal flow ─────────────────────────────────────────────────────
+
         Countdown(countDown, token).Forget();
-        await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.TurnPlanning, countDown, 0f, turn);
+        await GameplayUIManager.Instance.InGameUI.StartCountDown(
+            MatchState.TurnPlanning, countDown, 0f, turn);
     }
 
     private async UniTask ExecutePhase(CancellationToken token)
