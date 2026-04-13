@@ -1,188 +1,258 @@
 [
   {
-    "Level": 1,
-    "Tổng player": 2,
+    "Level": "1",
     "Độ khó": "Tutorial",
+    "Tổng player": "4",
+    "Mix": "1",
+    "Tấn công": "2",
     "Map": "Frozen Island"
   },
   {
-    "Level": 2,
-    "Tổng player": 4,
+    "Level": "2",
     "Độ khó": "Easy",
+    "Tổng player": "6",
+    "Mix": "2",
+    "Tấn công": "3",
     "Map": "Color Land"
   },
   {
-    "Level": 3,
-    "Tổng player": 4,
+    "Level": "3",
     "Độ khó": "Easy",
+    "Tổng player": "6",
+    "Mix": "2",
+    "Tấn công": "3",
     "Map": "Bubble Gum"
   },
   {
-    "Level": 4,
-    "Tổng player": 4,
+    "Level": "4",
     "Độ khó": "Easy",
+    "Tổng player": "6",
+    "Mix": "2",
+    "Tấn công": "3",
     "Map": "Frozen Island"
   },
   {
-    "Level": 5,
-    "Tổng player": 5,
+    "Level": "5",
     "Độ khó": "Normal",
+    "Tổng player": "6",
+    "Mix": "3",
+    "Tấn công": "2",
     "Map": "Frozen Island"
   },
   {
-    "Level": 6,
-    "Tổng player": 5,
+    "Level": "6",
     "Độ khó": "Normal",
-    "Map": "Polar Portals"
-  },
-  {
-    "Level": 7,
-    "Tổng player": 5,
-    "Độ khó": "Easy",
-    "Map": "Bubble Gum"
-  },
-  {
-    "Level": 8,
-    "Tổng player": 5,
-    "Độ khó": "Easy",
+    "Tổng player": "6",
+    "Mix": "3",
+    "Tấn công": "2",
     "Map": "Color Land"
   },
   {
-    "Level": 9,
-    "Tổng player": 5,
-    "Độ khó": "Normal",
-    "Map": "Bubble Gum"
-  },
-  {
-    "Level": 10,
-    "Tổng player": 5,
-    "Độ khó": "Hard",
-    "Map": "Frozen Island"
-  },
-  {
-    "Level": 11,
-    "Tổng player": 6,
-    "Độ khó": "Normal",
-    "Map": "Polar Portals"
-  },
-  {
-    "Level": 12,
-    "Tổng player": 6,
-    "Độ khó": "Normal",
-    "Map": "Lava Arena"
-  },
-  {
-    "Level": 13,
-    "Tổng player": 6,
+    "Level": "7",
     "Độ khó": "Easy",
+    "Tổng player": "6",
+    "Mix": "2",
+    "Tấn công": "3",
     "Map": "Bubble Gum"
   },
   {
-    "Level": 14,
-    "Tổng player": 6,
-    "Độ khó": "Normal",
+    "Level": "8",
+    "Độ khó": "Easy",
+    "Tổng player": "6",
+    "Mix": "2",
+    "Tấn công": "3",
     "Map": "Color Land"
   },
   {
-    "Level": 15,
-    "Tổng player": 6,
-    "Độ khó": "Hard",
-    "Map": "Lava Arena"
-  },
-  {
-    "Level": 16,
-    "Tổng player": 7,
+    "Level": "9",
     "Độ khó": "Normal",
-    "Map": "Frozen Island"
-  },
-  {
-    "Level": 17,
-    "Tổng player": 7,
-    "Độ khó": "Normal",
-    "Map": "Polar Portals"
-  },
-  {
-    "Level": 18,
-    "Tổng player": 7,
-    "Độ khó": "Hard",
-    "Map": "Color Land"
-  },
-  {
-    "Level": 19,
-    "Tổng player": 7,
-    "Độ khó": "Normal",
-    "Map": "Lava Arena"
-  },
-  {
-    "Level": 20,
-    "Tổng player": 7,
-    "Độ khó": "Normal",
+    "Tổng player": "7",
+    "Mix": "3",
+    "Tấn công": "3",
     "Map": "Bubble Gum"
   },
   {
-    "Level": 21,
-    "Tổng player": 8,
-    "Độ khó": "Normal",
-    "Map": "Frozen Island"
-  },
-  {
-    "Level": 22,
-    "Tổng player": 8,
-    "Độ khó": "Normal",
-    "Map": "Frozen Island"
-  },
-  {
-    "Level": 23,
-    "Tổng player": 8,
+    "Level": "10",
     "Độ khó": "Hard",
+    "Tổng player": "7",
+    "Mix": "3",
+    "Tấn công": "2",
+    "Trốn": "1",
+    "Map": "Frozen Island"
+  },
+  {
+    "Level": "11",
+    "Độ khó": "Normal",
+    "Tổng player": "7",
+    "Mix": "4",
+    "Tấn công": "2",
     "Map": "Polar Portals"
   },
   {
-    "Level": 24,
-    "Tổng player": 8,
-    "Độ khó": "Hard",
+    "Level": "12",
+    "Độ khó": "Normal",
+    "Tổng player": "7",
+    "Mix": "5",
+    "Tấn công": "1",
     "Map": "Lava Arena"
   },
   {
-    "Level": 25,
-    "Tổng player": 8,
-    "Độ khó": "Normal",
-    "Map": "Frozen Island"
-  },
-  {
-    "Level": 26,
-    "Tổng player": 8,
-    "Độ khó": "Normal",
-    "Map": "Polar Portals"
-  },
-  {
-    "Level": 27,
-    "Tổng player": 8,
-    "Độ khó": "Hard",
+    "Level": "13",
+    "Độ khó": "Easy",
+    "Tổng player": "7",
+    "Mix": "2",
+    "Tấn công": "4",
     "Map": "Bubble Gum"
   },
   {
-    "Level": 28,
-    "Tổng player": 8,
-    "Độ khó": "Hard",
+    "Level": "14",
+    "Độ khó": "Normal",
+    "Tổng player": "7",
+    "Mix": "5",
+    "Tấn công": "1",
     "Map": "Color Land"
   },
   {
-    "Level": 29,
-    "Tổng player": 8,
+    "Level": "15",
     "Độ khó": "Hard",
+    "Tổng player": "7",
+    "Mix": "3",
+    "Tấn công": "1",
+    "Trốn": "2",
     "Map": "Lava Arena"
   },
   {
-    "Level": 30,
-    "Tổng player": 8,
+    "Level": "16",
+    "Độ khó": "Normal",
+    "Tổng player": "7",
+    "Mix": "4",
+    "Tấn công": "1",
+    "Trốn": "1",
+    "Map": "Frozen Island"
+  },
+  {
+    "Level": "17",
+    "Độ khó": "Normal",
+    "Tổng player": "7",
+    "Mix": "4",
+    "Tấn công": "1",
+    "Trốn": "1",
+    "Map": "Polar Portals"
+  },
+  {
+    "Level": "18",
     "Độ khó": "Hard",
+    "Tổng player": "8",
+    "Mix": "3",
+    "Tấn công": "2",
+    "Trốn": "2",
+    "Map": "Color Land"
+  },
+  {
+    "Level": "19",
+    "Độ khó": "Normal",
+    "Tổng player": "7",
+    "Mix": "3",
+    "Tấn công": "3",
+    "Map": "Lava Arena"
+  },
+  {
+    "Level": "20",
+    "Độ khó": "Normal",
+    "Tổng player": "7",
+    "Mix": "3",
+    "Tấn công": "3",
+    "Map": "Bubble Gum"
+  },
+  {
+    "Level": "21",
+    "Độ khó": "Normal",
+    "Tổng player": "8",
+    "Mix": "4",
+    "Tấn công": "3",
+    "Map": "Frozen Island"
+  },
+  {
+    "Level": "22",
+    "Độ khó": "Normal",
+    "Tổng player": "8",
+    "Mix": "5",
+    "Tấn công": "2",
+    "Map": "Frozen Island"
+  },
+  {
+    "Level": "23",
+    "Độ khó": "Hard",
+    "Tổng player": "8",
+    "Mix": "3",
+    "Tấn công": "2",
+    "Trốn": "2",
+    "Map": "Polar Portals"
+  },
+  {
+    "Level": "24",
+    "Độ khó": "Hard",
+    "Tổng player": "8",
+    "Mix": "3",
+    "Tấn công": "2",
+    "Trốn": "2",
+    "Map": "Lava Arena"
+  },
+  {
+    "Level": "25",
+    "Độ khó": "Normal",
+    "Tổng player": "8",
+    "Mix": "4",
+    "Tấn công": "3",
+    "Map": "Frozen Island"
+  },
+  {
+    "Level": "26",
+    "Độ khó": "Normal",
+    "Tổng player": "8",
+    "Mix": "4",
+    "Tấn công": "3",
+    "Map": "Polar Portals"
+  },
+  {
+    "Level": "27",
+    "Độ khó": "Hard",
+    "Tổng player": "8",
+    "Mix": "4",
+    "Tấn công": "2",
+    "Trốn": "1",
+    "Map": "Bubble Gum"
+  },
+  {
+    "Level": "28",
+    "Độ khó": "Hard",
+    "Tổng player": "8",
+    "Mix": "3",
+    "Tấn công": "2",
+    "Trốn": "2",
+    "Map": "Color Land"
+  },
+  {
+    "Level": "29",
+    "Độ khó": "Hard",
+    "Tổng player": "8",
+    "Mix": "4",
+    "Tấn công": "1",
+    "Trốn": "2",
+    "Map": "Lava Arena"
+  },
+  {
+    "Level": "30",
+    "Độ khó": "Hard",
+    "Tổng player": "8",
+    "Mix": "4",
+    "Tấn công": "1",
+    "Trốn": "2",
     "Map": "Color Land"
   },
   {
     "Level": "Loop lại",
-    "Tổng player": 8,
-    "Độ khó": "Hard",
+    "Tổng player": "8",
     "Map": "Random Map"
   }
 ]

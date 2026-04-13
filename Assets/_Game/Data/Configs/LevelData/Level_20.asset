@@ -17,3 +17,6 @@ MonoBehaviour:
   difficulty: 2
   randomMap: 0
   fixedMapId: 3
+  attackCount: 3
+  randomCount: 3
+  hideCount: 0

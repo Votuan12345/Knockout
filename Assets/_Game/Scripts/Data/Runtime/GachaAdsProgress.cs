@@ -19,6 +19,9 @@ public class GachaAdsProgress
     public int GetAdsWatched(string tierId)
         => GetOrCreate(tierId).AdsWatched;
 
+    public bool GetHasUsedFirstFreeGacha(string tierId)
+        => GetOrCreate(tierId).HasUsedFirstFreeGacha;
+    
     public void AddAds(string tierId, int value, int adsCost)
     {
         var data = GetOrCreate(tierId);
@@ -30,4 +33,7 @@ public class GachaAdsProgress
 
     public void ConsumeRoll(string tierId)
         => GetOrCreate(tierId).SetAdsWatched(0);
+    
+    public void UseFirstFreeGacha(string tierId)
+        => GetOrCreate(tierId).UseFirstFreeGacha();
 }

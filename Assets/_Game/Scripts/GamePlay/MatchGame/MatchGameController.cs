@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System.Threading;
+using Firebase.Analytics;
 using Game.Penguin;
 using Game.Player;
 using Sirenix.OdinInspector;
@@ -53,7 +54,14 @@ public class MatchGameController : MonoBehaviour
     
     public MatchResult Result => _pendingResult;
     public ArenaController Arena => arena;
-    
+
+    private void Start()
+    {
+        // set pos banner
+        if(ManagerAds.ins != null)
+            ManagerAds.ins.SetTopLeftPos();
+    }
+
     public void Initialize(ArenaController arena, IReadOnlyList<PenguinNpcController> penguinNpcs,
         PenguinPlayerController penguinPlayerController)
     {
@@ -157,6 +165,13 @@ public class MatchGameController : MonoBehaviour
 
     public void StartMatch()
     {
+        if (!_isNextLevel)
+        {
+            var currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
+            GameLogger.Log("Start Level " + currentLevel);
+            FirebaseAnalytics.LogEvent("start_level_" + currentLevel);
+        }
+        
         RunMatchLoop(_cts.Token).Forget();
     }
     

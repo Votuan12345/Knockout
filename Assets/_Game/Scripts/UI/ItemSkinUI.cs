@@ -13,6 +13,7 @@ public class ItemSkinUI : MonoBehaviour
     [SerializeField] private Button equipButton;
     [SerializeField] private Button unlockButton;
     [SerializeField] private GameObject lockOb;
+    [SerializeField] private GameObject outlineEquiped;
     
     private SkinDataSO _dataSO;
     private SkinRuntimeData _dataRuntime;
@@ -56,7 +57,8 @@ public class ItemSkinUI : MonoBehaviour
         equippedObject.SetActive(CurrentState == SkinState.Equipped);
         equipButton.gameObject.SetActive(CurrentState == SkinState.Equip);
         unlockButton.gameObject.SetActive(CurrentState == SkinState.Lock);
-
+        outlineEquiped.SetActive(CurrentState == SkinState.Equipped);
+        
         if (_dataSO.CanAdsUnlock)
         {
             unlockButton.gameObject.SetActive(CurrentState == SkinState.Lock);

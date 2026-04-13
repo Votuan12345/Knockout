@@ -297,6 +297,7 @@ namespace Game.Player
         {
             CanAttack = true;
             PlayerFsm.ChangeState(PlayerFsm.HitState);
+            attackController.ShowAttackEffect(false);
             ActionController.EndCurrent();
         }
 

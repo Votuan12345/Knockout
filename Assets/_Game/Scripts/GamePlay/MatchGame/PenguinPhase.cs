@@ -11,18 +11,24 @@ public class PenguinPhase : MonoBehaviour
     [SerializeField] private PenguinPhaseTutorial tutorial;
     
     private readonly List<PenguinNpcController> penguinNpcs = new List<PenguinNpcController>();
+    private readonly List<PenguinController> allPenguins = new List<PenguinController>();
+    private readonly List<PenguinNpcController> aliveNpcs = new List<PenguinNpcController>();
     private PenguinPlayerController penguinPlayerController;
 
     private const int countDown = 7;
+    private Difficulty difficulty;
     
     public void Init(IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController)
     {
         this.penguinNpcs.AddRange(penguinNpcs);
         this.penguinPlayerController = penguinPlayerController;
-
+        this.difficulty = GameManager.Instance.GetCurrentDifficulty();
+        
         // Initialize the number of targets by the number of penguins in the map
-        var allPenguins = new List<PenguinController>(penguinNpcs) { penguinPlayerController };
-
+        allPenguins.Clear();
+        allPenguins.AddRange(penguinNpcs);
+        allPenguins.Add(penguinPlayerController);
+        
         foreach (var npc in penguinNpcs)
             npc.InitTargets(allPenguins);
     }
@@ -85,22 +91,15 @@ public class PenguinPhase : MonoBehaviour
         GameLogger.Log("Planning phase");
         penguinPlayerController.ShowArrow(true);
         penguinPlayerController.ResetHit();
-
-        // Assign behavior mỗi turn
-        int        currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
-        var        levelData    = GameManager.Instance.LevelDatabase.GetLevel(currentLevel);
-        Difficulty difficulty   = levelData?.difficulty ?? Difficulty.Normal;
-
-        // Lọc NPC còn sống
-        var aliveNpcs = new List<PenguinNpcController>();
+        
+        // Filter living NPCs and reassign their behavior each turn
+        aliveNpcs.Clear();
         foreach (var p in penguinNpcs)
             if (p.IsAlive) aliveNpcs.Add(p);
 
-        BotBehaviorAssigner.Assign(aliveNpcs, difficulty);
-
-        // Build danh sách tất cả penguin để update target positions
-        var allPenguins = new List<PenguinController>(penguinNpcs) { penguinPlayerController };
-
+        var levelData = GameManager.Instance.GetCurrentLevelData();
+        BotBehaviorAssigner.Assign(aliveNpcs, levelData);
+        
         foreach (var p in penguinNpcs)
         {
             if (!p.IsAlive) continue;

@@ -183,7 +183,7 @@ namespace Game.Penguin
 
         /// <summary>
         /// Attack: tìm hướng về phía target gần nhất mà phía trước không phải hố.
-        /// Fallback: GetHideDirection → GetBestDirection → Vector3.zero
+        /// Fallback: GetBestDirection → Vector3.zero
         /// </summary>
         public Vector3 GetAttackDirection(Vector3 worldPos, Vector3 centerPos, Vector3 forward,
             Vector3[] targetPositions)
@@ -236,9 +236,9 @@ namespace Game.Penguin
                 }
             }
 
-            // Fallback: không tìm được hướng attack an toàn → Hide
+            // Fallback: không tìm được hướng attack an toàn → GetBestDirection bình thường
             if (bestIdx < 0)
-                return GetHideDirection(worldPos, centerPos, forward, targetPositions);
+                return GetBestDirection(worldPos, centerPos, forward);
 
             return _directions[bestIdx];
         }

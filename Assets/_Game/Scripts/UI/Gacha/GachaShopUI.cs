@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using DG.Tweening;
+using Firebase.Analytics;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -70,6 +71,8 @@ public class GachaShopUI : PopupUI
         SwitchTab(_currentTab);
         gameObject.SetActive(true);
         callback?.Invoke();
+        
+        FirebaseAnalytics.LogEvent("open_gacha_shop");
     }
 
     public override void Hide(Action callback = null)
@@ -133,27 +136,23 @@ public class GachaShopUI : PopupUI
     // Gacha
     // =============================================
 
-    private void OnGachaClicked(GachaTierSO tier, bool isAds)
+    private void OnGachaClicked(GachaTierSO tier, GachaType type)
     {
         if (!_canClick) return;
         _canClick = false;
-        
-        if (isAds)
-        {
-            var result = GachaManager.Instance.GachaByAds(tier);
-            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.LocalScale, tier.LocalPosition, tier.EggMaterials);
-        }
-        else
-        {
-            var result = GachaManager.Instance.GachaByCoin(tier);
 
-            if (result.IsSuccess)
-            {
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.buySFx);
-            }
-            
-            HandleResult(result, tier.EggSprite, tier.EggMesh, tier.LocalScale, tier.LocalPosition, tier.EggMaterials);
-        }
+        var result = type switch
+        {
+            GachaType.Ads  => GachaManager.Instance.GachaByAds(tier),
+            GachaType.Free => GachaManager.Instance.GachaByFree(tier),
+            _              => GachaManager.Instance.GachaByCoin(tier)
+        };
+
+        if (type != GachaType.Ads && result.IsSuccess)
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.buySFx);
+
+        HandleResult(result, tier.EggSprite, tier.EggMesh,
+            tier.LocalScale, tier.LocalPosition, tier.EggMaterials);
     }
 
     private void HandleResult(GachaResult result, Sprite eggSprite, Mesh eggMesh, Vector3 localScale, Vector3 localPosition, Material[] eggMaterials)

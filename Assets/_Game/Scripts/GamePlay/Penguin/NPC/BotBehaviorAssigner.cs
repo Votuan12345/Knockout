@@ -5,49 +5,91 @@ namespace Game.Penguin
 {
     public static class BotBehaviorAssigner
     {
-        // Tỉ lệ số lượng theo difficulty, thứ tự: Hide, Random, Attack
-        private static readonly Dictionary<Difficulty, (float hide, float random, float attack)> _ratios
-            = new()
-            {
-                { Difficulty.Tutorial, (1.00f, 0.00f, 0.00f) },
-                { Difficulty.Easy,     (0.75f, 0.25f, 0.00f) },
-                { Difficulty.Normal,   (0.50f, 0.30f, 0.20f) },
-                { Difficulty.Hard,     (0.10f, 0.40f, 0.50f) },
-            };
-
         /// <summary>
-        /// Assign BotBehavior cho từng NPC theo tỉ lệ difficulty.
-        /// Đảm bảo đúng số lượng từng loại, không random từng bot riêng lẻ.
+        /// Assign theo số lượng cố định từ LevelDataSO.
         /// </summary>
-        public static void Assign(IReadOnlyList<PenguinNpcController> npcs, Difficulty difficulty)
+        public static void Assign(IReadOnlyList<PenguinNpcController> npcs, LevelDataSO levelData)
         {
             if (npcs == null || npcs.Count == 0) return;
 
-            if (!_ratios.TryGetValue(difficulty, out var ratio))
-                ratio = (1f, 0f, 0f);
+            int attackCount;
+            int hideCount;
+            int randomCount;
 
-            int total     = npcs.Count;
-            int hideCount = Mathf.RoundToInt(ratio.hide   * total);
-            int atkCount  = Mathf.RoundToInt(ratio.attack * total);
-            // Random nhận phần còn lại để tổng luôn = total
-            int rndCount  = total - hideCount - atkCount;
+            if (levelData == null || levelData.randomMap)
+            {
+                // Random map → random difficulty + tính số bot
+                ComputeRandomCounts(npcs.Count, out attackCount, out randomCount, out hideCount);
+            }
+            else
+            {
+                attackCount = levelData.attackCount;
+                hideCount   = levelData.hideCount;
+                randomCount = levelData.randomCount;
+            }
 
-            // Clamp tránh âm do rounding
-            hideCount = Mathf.Max(0, hideCount);
-            atkCount  = Mathf.Max(0, atkCount);
-            rndCount  = Mathf.Max(0, rndCount);
+            AssignCounts(npcs, attackCount, randomCount, hideCount);
+        }
 
-            // Shuffle index để assign ngẫu nhiên vị trí, không phải luôn bot đầu = Hide
+        /// <summary>
+        /// Random difficulty (Easy/Normal/Hard) rồi tính số bot.
+        /// </summary>
+        private static void ComputeRandomCounts(int total, out int attackCount,
+                                                 out int randomCount, out int hideCount)
+        {
+            // Random Easy/Normal/Hard
+            var difficulties = new[] { Difficulty.Easy, Difficulty.Normal, Difficulty.Hard };
+            var diff = difficulties[Random.Range(0, difficulties.Length)];
+
+            // Hide cố định theo difficulty
+            hideCount = diff switch
+            {
+                Difficulty.Easy   => 0,
+                Difficulty.Normal => 1,
+                Difficulty.Hard   => 2,
+                _                 => 0
+            };
+
+            hideCount = Mathf.Min(hideCount, total);
+
+            int remaining = total - hideCount;
+
+            // Split attack/random ngẫu nhiên trong phần còn lại
+            attackCount = Random.Range(0, remaining + 1);
+            randomCount = remaining - attackCount;
+        }
+
+        private static void AssignCounts(IReadOnlyList<PenguinNpcController> npcs,
+                                          int attackCount, int randomCount, int hideCount)
+        {
+            int total = npcs.Count;
+
+            // Clamp tổng không vượt quá số NPC
+            int sum = attackCount + randomCount + hideCount;
+            if (sum > total)
+            {
+                // Scale down giữ tỉ lệ
+                float scale = (float)total / sum;
+                attackCount = Mathf.FloorToInt(attackCount * scale);
+                hideCount   = Mathf.FloorToInt(hideCount   * scale);
+                randomCount = total - attackCount - hideCount;
+            }
+            else if (sum < total)
+            {
+                // Phần thiếu → bù vào random
+                randomCount += total - sum;
+            }
+
             var indices = ShuffledIndices(total);
+            int cursor  = 0;
 
-            int cursor = 0;
+            for (int i = 0; i < attackCount && cursor < total; i++, cursor++)
+                npcs[indices[cursor]].SetBehavior(BotBehavior.Attack);
+
             for (int i = 0; i < hideCount && cursor < total; i++, cursor++)
                 npcs[indices[cursor]].SetBehavior(BotBehavior.Hide);
 
-            for (int i = 0; i < atkCount && cursor < total; i++, cursor++)
-                npcs[indices[cursor]].SetBehavior(BotBehavior.Attack);
-
-            for (int i = 0; i < rndCount && cursor < total; i++, cursor++)
+            for (int i = 0; i < randomCount && cursor < total; i++, cursor++)
                 npcs[indices[cursor]].SetBehavior(BotBehavior.Random);
         }
 
@@ -58,8 +100,8 @@ namespace Game.Penguin
 
             for (int i = count - 1; i > 0; i--)
             {
-                int j = UnityEngine.Random.Range(0, i + 1);
-                (indices[i], indices[j]) = (indices[j], indices[i]); 
+                int j = Random.Range(0, i + 1);
+                (indices[i], indices[j]) = (indices[j], indices[i]);
             }
 
             return indices;

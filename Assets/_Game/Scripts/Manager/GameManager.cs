@@ -119,6 +119,21 @@ public class GameManager : Singleton<GameManager>
         return levelData.playerCount;
     }
 
+    public Difficulty GetCurrentDifficulty()
+    {
+        int currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
+        var levelData    = levelDatabase.GetLevel(currentLevel);
+        
+        if (levelData == null) return Difficulty.Normal;
+        return levelData.difficulty;
+    }
+    
+    public LevelDataSO GetCurrentLevelData()
+    {
+        int currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
+        return levelDatabase.GetLevel(currentLevel);
+    }
+
     public void ShowMapSelect(Action onExit = null)
     {
         mapSelectUI.Show(onExit);

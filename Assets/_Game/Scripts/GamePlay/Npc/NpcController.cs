@@ -86,7 +86,7 @@ public class NpcController : MonoBehaviour, ICharacterActor
     public void HitTaken(HitInfo hit)
     {
         CanAttack = true;
-
+        attackController.ShowAttackEffect(false);
         FSM.ChangeState(FSM.HitState);
     }
     

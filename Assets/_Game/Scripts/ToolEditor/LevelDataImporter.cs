@@ -80,11 +80,15 @@ public class LevelDataImporter : EditorWindow
                 AssetDatabase.CreateAsset(so, assetPath);
             }
 
-            so.level       = level;
-            so.playerCount = entry.TotalPlayer;
-            so.difficulty  = ParseDifficulty(entry.Difficulty);
-            so.randomMap   = entry.Map == "Random Map";
-            so.fixedMapId  = so.randomMap ? default : ParseMapId(entry.Map);
+            so.level        = level;
+            so.playerCount  = entry.TotalPlayer;
+            so.difficulty   = ParseDifficulty(entry.Difficulty);
+            so.randomMap    = entry.Map == "Random Map";
+            so.fixedMapId   = so.randomMap ? default : ParseMapId(entry.Map);
+            
+            so.attackCount  = so.randomMap ? 0 : entry.AttackCount;
+            so.randomCount  = so.randomMap ? 0 : entry.RandomCount;
+            so.hideCount    = so.randomMap ? 0 : entry.HideCount;
 
             EditorUtility.SetDirty(so);
             createdSOs.Add(so);
@@ -170,7 +174,10 @@ public class LevelDataImporter : EditorWindow
                 Level_Raw   = ExtractString(obj, "Level"),
                 TotalPlayer = ExtractInt(obj, "Tổng player"),
                 Difficulty  = ExtractString(obj, "Độ khó"),
-                Map         = ExtractString(obj, "Map")
+                Map         = ExtractString(obj, "Map"),
+                AttackCount = ExtractInt(obj, "Tấn công"),
+                RandomCount = ExtractInt(obj, "Mix"),
+                HideCount   = ExtractInt(obj, "Trốn")  
             };
 
             if (string.IsNullOrEmpty(entry.Level_Raw)) continue;
@@ -229,6 +236,9 @@ public class LevelDataImporter : EditorWindow
         public int    TotalPlayer;
         public string Difficulty;
         public string Map;
+        public int    AttackCount; 
+        public int    RandomCount;
+        public int    HideCount;  
     }
 }
 #endif

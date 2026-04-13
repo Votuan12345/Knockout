@@ -152,5 +152,94 @@ namespace Game.Penguin
             base.ResetGame();
             _behavior = BotBehavior.Random; 
         }
+        
+        //========Editor========
+        // Thêm vào PenguinNpcController.cs
+    #if UNITY_EDITOR
+    [Header("Debug")]
+    [SerializeField] private bool showAIGizmos = true;
+
+    private void OnDrawGizmos()
+    {
+        if (!showAIGizmos || evaluator == null) return;
+
+        Vector3 origin = transform.position;
+
+        // ── Vẽ 8 hướng raycast check ────────────────────────────────
+        int   dirCount  = 8;
+        float stepSize  = 1.2f;
+        int   checkSteps = 3;
+        float rayOriginY = 1f;
+        float rayDist    = 3f;
+
+        for (int i = 0; i < dirCount; i++)
+        {
+            float   angle = i * 360f / dirCount * Mathf.Deg2Rad;
+            Vector3 dir   = new Vector3(Mathf.Sin(angle), 0f, Mathf.Cos(angle));
+
+            for (int step = 1; step <= checkSteps; step++)
+            {
+                Vector3 checkPos = origin + dir * (stepSize * step);
+                Vector3 rayOrigin = new Vector3(checkPos.x, checkPos.y + rayOriginY, checkPos.z);
+
+                bool grounded = Physics.Raycast(rayOrigin, Vector3.down, rayDist);
+
+                // Xanh = có ground, Đỏ = hố
+                Gizmos.color = grounded ? new Color(0f, 1f, 0f, 0.4f) : new Color(1f, 0f, 0f, 0.6f);
+                Gizmos.DrawSphere(checkPos, 0.15f);
+
+                // Vẽ tia raycast xuống dưới
+                Gizmos.color = grounded ? new Color(0f, 1f, 0f, 0.2f) : new Color(1f, 0f, 0f, 0.3f);
+                Gizmos.DrawLine(rayOrigin, rayOrigin + Vector3.down * rayDist);
+
+                if (!grounded) break; // dừng như logic thật
+            }
+        }
+
+        // ── Vẽ hướng được chọn ──────────────────────────────────────
+        if (_chosenDirection != Vector3.zero)
+        {
+            // Mũi tên hướng chọn — màu theo behavior
+            Gizmos.color = _behavior switch
+            {
+                BotBehavior.Hide   => Color.cyan,
+                BotBehavior.Attack => Color.red,
+                BotBehavior.Random => Color.yellow,
+                _                  => Color.white
+            };
+
+            Vector3 end = origin + _chosenDirection * 2.5f;
+            Gizmos.DrawLine(origin + Vector3.up * 0.5f, end);
+            Gizmos.DrawSphere(end, 0.2f);
+        }
+
+        // ── Label thông tin ─────────────────────────────────────────
+        UnityEditor.Handles.color = Color.white;
+        UnityEditor.Handles.Label(
+            origin + Vector3.up * 2f,
+            $"{gameObject.name}\n" +
+            $"Behavior: {_behavior}\n" +
+            $"Alive: {IsAlive}\n" +
+            $"Dir: {_chosenDirection:F2}"
+        );
+
+        // ── Vẽ target positions ──────────────────────────────────────
+        if (_targetPositions != null)
+        {
+            Gizmos.color = new Color(1f, 0.5f, 0f, 0.8f); // cam
+            foreach (var tPos in _targetPositions)
+            {
+                if (tPos == Vector3.zero) continue;
+                Gizmos.DrawLine(origin + Vector3.up * 0.5f, tPos + Vector3.up * 0.5f);
+                Gizmos.DrawSphere(tPos + Vector3.up * 0.5f, 0.15f);
+            }
+        }
+
+        // ── Vẽ ArenaCenter ───────────────────────────────────────────
+        Gizmos.color = new Color(1f, 1f, 0f, 0.5f);
+        Gizmos.DrawWireSphere(ArenaCenter, 0.3f);
+        Gizmos.DrawLine(origin, ArenaCenter);
     }
+    #endif
+        }
 }

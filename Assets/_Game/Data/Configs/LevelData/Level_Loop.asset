@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   level: 31
   playerCount: 8
-  difficulty: 3
+  difficulty: 2
   randomMap: 1
   fixedMapId: 0
+  attackCount: 0
+  randomCount: 0
+  hideCount: 0

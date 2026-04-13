@@ -21,6 +21,21 @@ public class GachaManager : Singleton<GachaManager>
     {
         return ProcessRoll(tier);
     }
+    
+    public GachaResult GachaByFree(GachaTierSO tier)
+    {
+        var hasUsedFirstFreeGacha = DataManager.Instance.GachaAdsProgress.GetHasUsedFirstFreeGacha(tier.TierName);
+
+        if (hasUsedFirstFreeGacha)
+        {
+            return GachaResult.Fail(GachaFailReason.NotFreeGachaAvailable);
+        }
+        
+        // Update Data
+        DataManager.Instance.GachaAdsProgress.UseFirstFreeGacha(tier.TierName);
+        
+        return ProcessRoll(tier);
+    }
 
     private GachaResult ProcessRoll(GachaTierSO tier)
     {

@@ -100,7 +100,7 @@ Transform:
   m_GameObject: {fileID: 716554799947435555}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.516}
+  m_LocalPosition: {x: 0, y: 0, z: -0.616}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -120,7 +120,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HorizontalForce: 150
   attackEffect: {fileID: 8739559221699277544}
-  range: 2.2
+  range: 2.3
   angle: 135
   targetLayer:
     serializedVersion: 2

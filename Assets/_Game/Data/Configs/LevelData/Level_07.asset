@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: Level_07
   m_EditorClassIdentifier: 
   level: 7
-  playerCount: 5
+  playerCount: 6
   difficulty: 1
   randomMap: 0
   fixedMapId: 3
+  attackCount: 3
+  randomCount: 2
+  hideCount: 0

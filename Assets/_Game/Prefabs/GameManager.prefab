@@ -52,6 +52,7 @@ MonoBehaviour:
   penguinSkinDatabase: {fileID: 11400000, guid: 00c84c04ed4dadb4088c0f77e55ac7ff,
     type: 2}
   vibrationManager: {fileID: 233010675796201373}
+  mapSelectUI: {fileID: 0}
   _debugMapId: 4
 --- !u!114 &233010675796201373
 MonoBehaviour:

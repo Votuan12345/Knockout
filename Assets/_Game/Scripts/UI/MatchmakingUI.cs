@@ -105,9 +105,6 @@ using UnityEngine;
         await UniTask.Delay(500, cancellationToken: token);
         
         SceneLoader.Instance.LoadScene(SceneId.Gameplay).Forget();
-        
-        // set pos banner
-        ManagerAds.ins.SetTopLeftPos();
     }
 
     private async UniTask PlaySfx(CancellationToken token)

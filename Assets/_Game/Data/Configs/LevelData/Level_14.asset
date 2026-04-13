@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: Level_14
   m_EditorClassIdentifier: 
   level: 14
-  playerCount: 6
+  playerCount: 7
   difficulty: 2
   randomMap: 0
   fixedMapId: 2
+  attackCount: 1
+  randomCount: 5
+  hideCount: 0

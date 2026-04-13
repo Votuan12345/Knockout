@@ -2,6 +2,7 @@
 using System;
 using Cysharp.Text;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,18 +25,20 @@ public class GachaTierUI : MonoBehaviour
     [Header("Buttons")]
     [SerializeField] private Button coinButton;
     [SerializeField] private Button adsButton;
+    [SerializeField] private Button freeButton;
     
     private GachaTierSO _data;
     private readonly List<GachaItemUI> _itemUIs = new();
     private int currentAds = 0;
     private int totalAdsCount = 0;
-    
-    public event Action<GachaTierSO, bool> OnGachaClicked; // bool = isAds
+
+    public event Action<GachaTierSO, GachaType> OnGachaClicked;
 
     private void Awake()
     {
         coinButton.onClick.AddListener(() => OnClickGachaButton());
         adsButton.onClick.AddListener(()  => OnClickAdsButton());
+        freeButton.onClick.AddListener(() => OnClickFreeButton());
     }
 
     public void Setup(GachaTierSO data, int oder)
@@ -50,6 +53,11 @@ public class GachaTierUI : MonoBehaviour
         totalAdsCount = data.AdsCost;
 
         currentAds = DataManager.Instance.GachaAdsProgress.GetAdsWatched(data.TierName);
+        var hasUsedFirstFreeGacha = DataManager.Instance.GachaAdsProgress.GetHasUsedFirstFreeGacha(data.TierName);
+        
+        adsButton.gameObject.SetActive(hasUsedFirstFreeGacha);
+        freeButton.gameObject.SetActive(!hasUsedFirstFreeGacha);
+        
         UpdateCurrentAdsTxt();
         
         RefreshItems(data);
@@ -98,7 +106,7 @@ public class GachaTierUI : MonoBehaviour
                 currentAds = 0;
                 UpdateCurrentAdsTxt();
 
-                OnGachaClicked?.Invoke(_data, true);
+                OnGachaClicked?.Invoke(_data, GachaType.Ads);
             }
             else
             {
@@ -110,7 +118,15 @@ public class GachaTierUI : MonoBehaviour
 
     private void OnClickGachaButton()
     {
-        OnGachaClicked?.Invoke(_data, false);
+        OnGachaClicked?.Invoke(_data, GachaType.Paid);
+    }
+
+    private void OnClickFreeButton()
+    {
+        OnGachaClicked?.Invoke(_data, GachaType.Free);
+        
+        adsButton.gameObject.SetActive(true);
+        freeButton.gameObject.SetActive(false);
     }
     
     private void UpdateCurrentAdsTxt()
