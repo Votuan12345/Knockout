@@ -6,17 +6,15 @@ namespace Game.Penguin
     {
         // Config
         private const int DIR_COUNT = 8;
-        private const float STEP_SIZE = 1.2f;
+        private const float STEP_SIZE = 1.5f;
         private const int CHECK_STEPS = 3;
-        private const float RAY_ORIGIN_Y = 1f;
-        private const float RAY_DISTANCE = 3f;
-        private const float HOLE_PENALTY = 10f;
+        private const float RAY_ORIGIN_Y = 0.3f;
+        private const float RAY_DISTANCE = 1f;
+        private const float HOLE_PENALTY = 12f;
         private const float EDGE_PENALTY = 5f;
         private const float ATTACK_MIN_SCORE = -HOLE_PENALTY * 0.4f; 
         
         private readonly LayerMask _groundLayer;
-
-        // Cache directions (no GC)
         private readonly Vector3[] _directions = new Vector3[DIR_COUNT];
         private readonly float[] _scores = new float[DIR_COUNT];
 
@@ -31,19 +29,7 @@ namespace Game.Penguin
                 _directions[i] = new Vector3(Mathf.Sin(angle), 0f, Mathf.Cos(angle));
             }
         }
-
-        // =============================================
-        // Public API
-        // =============================================
-
-        public Vector3 GetBestDirection(Vector3 worldPos, Vector3 centerPos, Vector3 forward, float randomness = 0.2f)
-        {
-            for (int i = 0; i < DIR_COUNT; i++)
-                _scores[i] = ScoreDirection(_directions[i], worldPos, centerPos, forward);
-
-            return PickTopK(randomness);
-        }
-
+        
         // =============================================
         // Score
         // =============================================
@@ -84,7 +70,7 @@ namespace Game.Penguin
         }
 
         // =============================================
-        // Top-K pick (no alloc)
+        // Top-K pick: chọn ngẫu nhiên trong top K hướng có score cao nhất.
         // =============================================
 
         private Vector3 PickTopK(float randomness, int k = 3)
@@ -93,6 +79,7 @@ namespace Game.Penguin
             int bestA = -1, bestB = -1, bestC = -1;
             float sA = float.MinValue, sB = float.MinValue, sC = float.MinValue;
 
+            // => sA >= sB >= sC
             for (int i = 0; i < DIR_COUNT; i++)
             {
                 float s = _scores[i];
@@ -134,6 +121,18 @@ namespace Game.Penguin
             return bestC >= 0 ? _directions[bestC] : Vector3.zero;
         }
 
+        /// <summary>
+        /// Best: Tìm hướng tốt nhất, nhưng random có tỷ lệ trong 3 hướng tốt nhất
+        /// Fallback: GetBestDirection → Vector3.zero
+        /// </summary>
+        public Vector3 GetBestDirection(Vector3 worldPos, Vector3 centerPos, Vector3 forward, float randomness = 0.2f)
+        {
+            for (int i = 0; i < DIR_COUNT; i++)
+                _scores[i] = ScoreDirection(_directions[i], worldPos, centerPos, forward);
+
+            return PickTopK(randomness);
+        }
+        
         /// <summary>
         /// Hide: tìm hướng an toàn nhất, tránh xa các target.
         /// Fallback: GetBestDirection → Vector3.zero
@@ -244,7 +243,7 @@ namespace Game.Penguin
         }
 
         /// <summary>
-        /// Random: tìm hướng an toàn ngẫu nhiên (không phải hố).
+        /// Random: tìm hướng an toàn ngẫu nhiên nhưng random không quan tâm hướng nào tốt hơn.
         /// Fallback: Vector3.zero
         /// </summary>
         public Vector3 GetRandomSafeDirection(Vector3 worldPos, Vector3 centerPos, Vector3 forward)

@@ -8,8 +8,6 @@ using UnityEngine.Serialization;
 
 public class PenguinPhase : MonoBehaviour
 {
-    [SerializeField] private PenguinPhaseTutorial tutorial;
-    
     private readonly List<PenguinNpcController> penguinNpcs = new List<PenguinNpcController>();
     private readonly List<PenguinController> allPenguins = new List<PenguinController>();
     private readonly List<PenguinNpcController> aliveNpcs = new List<PenguinNpcController>();
@@ -17,11 +15,15 @@ public class PenguinPhase : MonoBehaviour
 
     private const int countDown = 7;
     private Difficulty difficulty;
+    private PenguinNpcController npcTutorial;
+    private PenguinPhaseTutorial tutorial;
     
-    public void Init(IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController)
+    public void Init(IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController, PenguinPhaseTutorial tutorial)
     {
         this.penguinNpcs.AddRange(penguinNpcs);
         this.penguinPlayerController = penguinPlayerController;
+        this.tutorial = tutorial;
+        
         this.difficulty = GameManager.Instance.GetCurrentDifficulty();
         
         // Initialize the number of targets by the number of penguins in the map
@@ -95,14 +97,34 @@ public class PenguinPhase : MonoBehaviour
         // Filter living NPCs and reassign their behavior each turn
         aliveNpcs.Clear();
         foreach (var p in penguinNpcs)
+        {
             if (p.IsAlive) aliveNpcs.Add(p);
+        }
 
         var levelData = GameManager.Instance.GetCurrentLevelData();
         BotBehaviorAssigner.Assign(aliveNpcs, levelData);
-        
-        foreach (var p in penguinNpcs)
+
+        // Tutorial set npc tutorial
+        if (!DataManager.Instance.PlayerData.IsTutorial)
         {
-            if (!p.IsAlive) continue;
+            npcTutorial = null;
+            
+            var penguinNpc = GetNearestNpcToPlayer(aliveNpcs);
+            if (penguinNpc != null)
+            {
+                npcTutorial = penguinNpc;
+                npcTutorial.SetBehavior(BotBehavior.Tutorial);
+                npcTutorial.SetTargerTutorial(penguinPlayerController.transform.position);
+
+                if (turn > 1)
+                {
+                    tutorial.ShowTutorialObject(npcTutorial, true);
+                }
+            }
+        }
+
+        foreach (var p in aliveNpcs)
+        {
             p.UpdateTargetPositions(allPenguins);
             p.RandomDirAndForce();
             p.ShowArrow(false);
@@ -111,7 +133,9 @@ public class PenguinPhase : MonoBehaviour
 
         // Tutorial
         if (turn == 1 && !DataManager.Instance.PlayerData.IsTutorial)
-            await tutorial.RunTutorial(token);
+        {
+            await tutorial.RunTutorial(npcTutorial, token);
+        }
 
         Countdown(countDown, token).Forget();
         await GameplayUIManager.Instance.InGameUI.StartCountDown(
@@ -122,7 +146,7 @@ public class PenguinPhase : MonoBehaviour
     {
         GameLogger.Log("Execute phase");
         
-        await UniTask.Delay(500, cancellationToken: token);
+        await UniTask.Delay(750, cancellationToken: token);
         
         var tasks = new List<UniTask>();
         
@@ -134,7 +158,7 @@ public class PenguinPhase : MonoBehaviour
         
         await UniTask.WhenAll(tasks);
         
-        await UniTask.Delay(250, cancellationToken: token);
+        await UniTask.Delay(550, cancellationToken: token);
         
         foreach (var p in penguinNpcs)
         {
@@ -148,7 +172,12 @@ public class PenguinPhase : MonoBehaviour
         {
             p.ExecuteAction();
             p.ShowArrow(false);
-        }   
+        }
+
+        if (npcTutorial != null && !DataManager.Instance.PlayerData.IsTutorial)
+        {
+            tutorial.ShowTutorialObject(npcTutorial, false);
+        }
         
         penguinPlayerController.ShowArrow(false);
         penguinPlayerController.ExecuteAction();
@@ -171,5 +200,28 @@ public class PenguinPhase : MonoBehaviour
             
             await UniTask.Delay(1000, cancellationToken: token);
         }
+    }
+
+    private PenguinNpcController GetNearestNpcToPlayer(IReadOnlyList<PenguinNpcController> penguinNpcs)
+    {
+        if(penguinNpcs.Count == 0) return null;
+        
+        float minDist = float.MaxValue;
+        int index = 0;
+
+        for(int i = 0; i < penguinNpcs.Count; i++)
+        {
+            if (!penguinNpcs[i].IsAlive) continue;
+
+            float dist = (penguinPlayerController.transform.position - penguinNpcs[i].transform.position).sqrMagnitude;
+
+            if(dist < minDist)
+            {
+                minDist = dist;
+                index = i;
+            }
+        }
+
+        return penguinNpcs[index];
     }
 }

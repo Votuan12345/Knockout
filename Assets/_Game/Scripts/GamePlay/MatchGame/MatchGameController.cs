@@ -18,6 +18,7 @@ public class MatchGameController : MonoBehaviour
     [SerializeField] private ArenaShrinkSystem arenaShrinkSystem;
     [SerializeField] private GameObject playerCharacter;
     [SerializeField] private List<GameObject> npcCharacters;
+    [SerializeField] private PenguinPhaseTutorial penguinPhaseTutorial;
     
     [Header("Revive")] 
     [SerializeField] private int maxReviveCount = 1;
@@ -72,10 +73,14 @@ public class MatchGameController : MonoBehaviour
         
         this.arena = arena;
         this.arena.Init(this, arenaShrinkSystem, penguinNpcs, penguinPlayerController);
-        penguinPhase.Init(penguinNpcs, penguinPlayerController);
+        penguinPhase.Init(penguinNpcs, penguinPlayerController, penguinPhaseTutorial);
         resultChecker.Init(this, penguinNpcs, penguinPlayerController);
+        
+        // Event
         resultChecker.OnResultChanged += OnResultChanged;
-
+        arenaShrinkSystem.OnShrinkStart += OnShrinkStart;
+        arenaShrinkSystem.OnShrinkEnd += OnShrinkEnd;
+        
         foreach (var penguinNpcController in penguinNpcs)
         {
             penguinNpcController.Init();
@@ -119,6 +124,11 @@ public class MatchGameController : MonoBehaviour
                 }
                 else
                 {
+                    if (!DataManager.Instance.PlayerData.IsTutorial)
+                    {
+                        penguinPhaseTutorial.EndTutorial();
+                    }
+                    
                     _pendingResult = result;
                     _turnCts?.Cancel();
                     _cts?.Cancel();
@@ -131,8 +141,14 @@ public class MatchGameController : MonoBehaviour
                 // Update data 
                 if (!_isNextLevel)
                 {
-                    DataManager.Instance.PlayerData.NextLevel();
                     _isNextLevel = true;    
+                    DataManager.Instance.PlayerData.NextLevel();
+                    DataManager.Instance.SyncBoosterOnLevelUp();
+                }
+
+                if (!DataManager.Instance.PlayerData.IsTutorial)
+                {
+                    penguinPhaseTutorial.EndTutorial();
                 }
                 
                 _turnCts?.Cancel();
@@ -218,6 +234,14 @@ public class MatchGameController : MonoBehaviour
                 SnapshotTask(_turnCts.Token).Forget();
                 
                 await penguinPhase.RunTurn(_turn, _turnCts.Token);
+
+                if (!DataManager.Instance.PlayerData.IsTutorial)
+                {
+                    GameplayUIManager.Instance.TutorialUI.ShowBlinkEffect(true);
+                    GameplayUIManager.Instance.TutorialUI.ShowTextObject(true);
+                    await UniTask.Delay(2000, cancellationToken: _turnCts.Token);
+                }
+                
                 await arena.OnTurnEnd(_turn, _turnCts.Token);
 
                 if (AdsCountDownManager.Instance != null && ManagerAds.ins != null && ManagerAds.ins.isShowInterEndTurn)
@@ -377,6 +401,24 @@ public class MatchGameController : MonoBehaviour
     
     #endregion
 
+    #region  Event Callbacks for Arena Shrink System
+
+    private void OnShrinkStart()
+    {
+
+    }
+
+    private void OnShrinkEnd()
+    {
+        if (!DataManager.Instance.PlayerData.IsTutorial)
+        {
+            GameplayUIManager.Instance.TutorialUI.ShowBlinkEffect(false);
+            GameplayUIManager.Instance.TutorialUI.ShowTextObject(false);
+        }
+    }
+
+    #endregion
+    
     private async UniTask HandleGameOver(MatchResult result, CancellationToken token)
     {
         //await penguinPhase.DisablePenguins();
@@ -404,6 +446,8 @@ public class MatchGameController : MonoBehaviour
     private void OnDestroy()
     {
         resultChecker.OnResultChanged -= OnResultChanged;
+        arenaShrinkSystem.OnShrinkStart -= OnShrinkStart;
+        arenaShrinkSystem.OnShrinkEnd -= OnShrinkEnd;
         _cts?.Cancel();
         _cts?.Dispose();
         _turnCts?.Cancel();

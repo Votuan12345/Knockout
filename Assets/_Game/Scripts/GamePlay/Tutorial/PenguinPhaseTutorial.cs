@@ -2,19 +2,24 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Input;
+using Game.Penguin;
 using UnityEngine;
 
 public class PenguinPhaseTutorial : MonoBehaviour
 {
     [SerializeField] private PlayerInputHandler inputHandler;
-    
-    private const float SwipeSqrThreshold = 1.5f;
+    [SerializeField] private Transform arrowTutorial;
+    [SerializeField] private float heightArrow = 3.1f;
+    [SerializeField] private Transform textTutorial;
+    [SerializeField] private float heightText = 2.3f;
 
+    private const float SwipeSqrThreshold = 1.5f;
+    
     /// <summary>
     /// Run the entire 3-step tutorial.
     /// Return when finished, the caller continues with the Planning Phase as normal.
     /// </summary>
-    public async UniTask RunTutorial(CancellationToken token)
+    public async UniTask RunTutorial(PenguinNpcController npc, CancellationToken token)
     {
         var tutorialUI = GameplayUIManager.Instance.TutorialUI;
         var penguinUI  = GameplayUIManager.Instance.InGameUI.PenguinUI;
@@ -66,8 +71,43 @@ public class PenguinPhaseTutorial : MonoBehaviour
         penguinUI.ResetRemoveTapped();
 
         tutorialUI.ShowRemovePower(false);
+        ShowTutorialObject(npc, true);
 
         // ── Tutorial Finish─────────────────────────────────────────
+        //DataManager.Instance.PlayerData.IsTutorial = true;
+    }
+
+    public void ShowTutorialObject(PenguinNpcController npc, bool show)
+    {
+        if (show)
+        {
+            npc?.ShowOutLine(true);
+            Vector3 pos = npc.transform.position;
+            Vector3 rot = npc.transform.eulerAngles;
+
+            arrowTutorial.position = new Vector3(pos.x, pos.y + heightArrow, pos.z);
+            arrowTutorial.rotation = Quaternion.Euler(90f, rot.y, rot.z);
+            arrowTutorial.gameObject.SetActive(true);
+
+            textTutorial.position = new Vector3(pos.x + 0.2f, pos.y + heightText, pos.z);
+            textTutorial.gameObject.SetActive(true);
+        }
+        else
+        {
+            textTutorial.gameObject.SetActive(false);
+            arrowTutorial.gameObject.SetActive(false);
+                
+            npc?.ShowOutLine(false);
+        }
+    }
+    
+
+    public void EndTutorial()
+    {
+        if(DataManager.Instance.PlayerData.IsTutorial) return;
+        
         DataManager.Instance.PlayerData.IsTutorial = true;
+        ShowTutorialObject(null, false);
+        GameplayUIManager.Instance.TutorialUI.HideAll();
     }
 }

@@ -17,6 +17,7 @@ public class PlayerData
     [SerializeField] private string equippedOutfitId;
     [SerializeField] private string equippedPenguinSkinId;
     [SerializeField] private string equippedArrowSkinId;
+    [SerializeField] private BoosterRuntimeData boosterData;
     
     public bool IsSoundOn { get => isSoundOn; set => isSoundOn = value; }
     public bool IsMusicOn { get => isMusicOn; set => isMusicOn = value; }
@@ -24,7 +25,8 @@ public class PlayerData
     public int Money => money;
     public bool IsTutorial { get => isTutorial; set => isTutorial = value; }
     public int CurrentLevel => Mathf.Max(currentLevel, 1);
-
+    public BoosterRuntimeData BoosterData => boosterData;
+    
     public PlayerData()
     {
         money = 0;
@@ -36,6 +38,7 @@ public class PlayerData
         equippedPenguinSkinId = "";
         isTutorial = false;
         currentLevel = 1;
+        boosterData = new BoosterRuntimeData();
     }
     
     public void SetMoney(int value)

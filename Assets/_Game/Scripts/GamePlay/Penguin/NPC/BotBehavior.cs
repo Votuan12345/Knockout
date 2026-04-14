@@ -4,6 +4,7 @@
     {
         Hide,
         Random,
-        Attack
+        Attack,
+        Tutorial
     }
 }

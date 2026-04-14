@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Cysharp.Threading.Tasks;
 using System.Threading;
+using EPOOutline;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
@@ -13,7 +14,10 @@ namespace Game.Penguin
     {
         [Header("NPC Settings")] 
         [SerializeField] private float rotateSpeed = 720f;
-        [FormerlySerializedAs("groundLayerMask")] [SerializeField] private LayerMask platformLayerMask;
+        [SerializeField] private LayerMask platformLayerMask;
+        [SerializeField] private Outlinable outlinable;
+        [SerializeField] private NpcArrowSkinManager arrowSkinManager;
+        [SerializeField] private NpcModelSkinManager modelSkinManager;
         [ShowInInspector, ReadOnly] private Vector3 ArenaCenter;
         
         private PenguinAIDirectionEvaluator evaluator;
@@ -23,9 +27,11 @@ namespace Game.Penguin
         
         private BotBehavior _behavior = BotBehavior.Random;
         private Vector3[]   _targetPositions;
+        private Vector3 targetTutorial;
 
         public void SetBehavior(BotBehavior behavior) => _behavior = behavior;
-        
+        public BotBehavior Behavior => _behavior;
+
         // =============================================
         // Public API
         // =============================================
@@ -34,8 +40,21 @@ namespace Game.Penguin
         {
             base.Init();
             evaluator = new PenguinAIDirectionEvaluator(platformLayerMask);
+            
+            arrowSkinManager.Init(this, outlinable);
+            modelSkinManager.Init(this, outlinable);
         }
-        
+
+        public void SetArenaCenter(Vector3 arenaCenter)
+        {
+            this.ArenaCenter = arenaCenter;
+        }
+
+        public void SetTargerTutorial(Vector3 targetTutorial)
+        {
+            this.targetTutorial = targetTutorial;
+        }
+
         public void InitTargets(IReadOnlyList<PenguinController> allPenguins)
         {
             int count = 0;
@@ -66,16 +85,18 @@ namespace Game.Penguin
                 BotBehavior.Hide   => ChooseHideDirection(),
                 BotBehavior.Attack => ChooseAttackDirection(),
                 BotBehavior.Random => ChooseRandomDirection(),
+                BotBehavior.Tutorial => ChooseTutorialDirection(),
                 _                  => ChooseRandomDirection()
             };
 
             // Force theo behavior
             int tier = _behavior switch
             {
-                BotBehavior.Attack => Random.Range(force.CenterTier, force.MaxTier + 1), // mạnh
-                BotBehavior.Hide   => Random.Range(force.MinTier, force.CenterTier + 1), // vừa
-                BotBehavior.Random => Random.Range(force.MinTier, force.MaxTier + 1),    // bất kỳ
-                _                  => Random.Range(force.MinTier, force.MaxTier + 1)
+                BotBehavior.Attack => Random.Range(force.MinTier + 2, force.MaxTier), // mạnh
+                BotBehavior.Hide   => Random.Range(force.MinTier + 1, force.CenterTier + 1), // vừa
+                BotBehavior.Random => Random.Range(force.MinTier + 1, force.MaxTier),    // bất kỳ
+                BotBehavior.Tutorial => force.MinTier,
+                _                  => Random.Range(force.MinTier + 1, force.MaxTier)
             };
 
             force.SetTier(tier);
@@ -110,9 +131,19 @@ namespace Game.Penguin
                 transform.position, ArenaCenter, transform.forward, _targetPositions);
 
         private Vector3 ChooseRandomDirection()
-            => evaluator.GetRandomSafeDirection(
+            => evaluator.GetBestDirection(
                 transform.position, ArenaCenter, transform.forward);
         
+        private Vector3 ChooseTutorialDirection()
+            => (targetTutorial - transform.position).normalized;
+
+        public void ShowOutLine(bool showOutLine)
+        {
+            if(outlinable == null) return;
+
+            outlinable.enabled = showOutLine;
+        }
+
         private void FixedUpdate()
         {
             if (!_isRotating) return;
@@ -156,21 +187,18 @@ namespace Game.Penguin
         //========Editor========
         // Thêm vào PenguinNpcController.cs
     #if UNITY_EDITOR
-    [Header("Debug")]
-    [SerializeField] private bool showAIGizmos = true;
-
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
-        if (!showAIGizmos || evaluator == null) return;
+        if (evaluator == null) return;
 
         Vector3 origin = transform.position;
 
         // ── Vẽ 8 hướng raycast check ────────────────────────────────
         int   dirCount  = 8;
-        float stepSize  = 1.2f;
+        float stepSize  = 1.5f;
         int   checkSteps = 3;
-        float rayOriginY = 1f;
-        float rayDist    = 3f;
+        float rayOriginY = 0.3f;
+        float rayDist    = 1f;
 
         for (int i = 0; i < dirCount; i++)
         {
@@ -187,11 +215,10 @@ namespace Game.Penguin
                 // Xanh = có ground, Đỏ = hố
                 Gizmos.color = grounded ? new Color(0f, 1f, 0f, 0.4f) : new Color(1f, 0f, 0f, 0.6f);
                 Gizmos.DrawSphere(checkPos, 0.15f);
-
+                
                 // Vẽ tia raycast xuống dưới
                 Gizmos.color = grounded ? new Color(0f, 1f, 0f, 0.2f) : new Color(1f, 0f, 0f, 0.3f);
                 Gizmos.DrawLine(rayOrigin, rayOrigin + Vector3.down * rayDist);
-
                 if (!grounded) break; // dừng như logic thật
             }
         }

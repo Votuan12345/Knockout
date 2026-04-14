@@ -18,6 +18,7 @@ public class DataManager : Singleton<DataManager>
     [SerializeField] private OutfitDatabaseSO outfitDatabaseSO;
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabaseSO;
     [SerializeField] private ArrowSkinDatabaseSO arrowSkinDatabaseSO;
+    [SerializeField] private BoosterDatabaseSO boosterDatabaseSO;
     
     public PlayerData PlayerData { get; private set; }
 
@@ -83,6 +84,11 @@ public class DataManager : Singleton<DataManager>
         );
         
         LoadGachaAdsData();
+        
+        PlayerData.BoosterData.SyncWithLevel(
+            boosterDatabaseSO, 
+            PlayerData.CurrentLevel
+        );
         
         InitDefaultEquippedSkin(SkinType.CharacterSkin, outfitDatabaseSO);
         InitDefaultEquippedSkin(SkinType.ArrowSkin, arrowSkinDatabaseSO);
@@ -171,6 +177,14 @@ public class DataManager : Singleton<DataManager>
         }
 
         return changed;
+    }
+    
+    public void SyncBoosterOnLevelUp()
+    {
+        PlayerData.BoosterData.SyncWithLevel(
+            boosterDatabaseSO, 
+            PlayerData.CurrentLevel
+        );
     }
 
     #endregion

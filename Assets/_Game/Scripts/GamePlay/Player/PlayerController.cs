@@ -257,8 +257,8 @@ namespace Game.Player
         {
             if(!CanAttack) return;
             if (PlayerFsm.CurrentState == PlayerFsm.HitState) return;
+
             if (!input.Attack) return;
-            
             ActionController.TryStart(PlayerActionController.attackAction);
         }
         public void TakeDamage()

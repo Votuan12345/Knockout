@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class TutorialUI : MonoBehaviour
@@ -6,7 +5,9 @@ public class TutorialUI : MonoBehaviour
     [SerializeField] private GameObject swipeTutorialObject;
     [SerializeField] private GameObject addPowerTutorialObject;
     [SerializeField] private GameObject removePowerTutorialObject;
-
+    [SerializeField] private BlinkEffect blinkEffect;
+    [SerializeField] private GameObject textObject;
+    
     public void ShowSwipe(bool show)
     {
         if (swipeTutorialObject != null)
@@ -25,10 +26,29 @@ public class TutorialUI : MonoBehaviour
             removePowerTutorialObject.SetActive(show);
     }
 
+    public void ShowBlinkEffect(bool show)
+    {
+        if (blinkEffect != null)
+        {
+            if (show)
+                blinkEffect.StartBlinking();
+            else
+                blinkEffect.StopBlinking();
+        }
+    }
+
+    public void ShowTextObject(bool show)
+    {
+        if (textObject != null)
+            textObject.SetActive(show);
+    }
+
     public void HideAll()
     {
         ShowSwipe(false);
         ShowAddPower(false);
         ShowRemovePower(false);
+        ShowBlinkEffect(false);
+        ShowTextObject(false);
     }
 }

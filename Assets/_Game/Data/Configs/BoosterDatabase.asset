@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ff2c73e7af640bcae9ad9a7ec3294ff, type: 3}
+  m_Name: BoosterDatabase
+  m_EditorClassIdentifier: 
+  allCards:
+  - {fileID: 11400000, guid: 94ad5dd943ce22443aeacd0182fc35d7, type: 2}
+  - {fileID: 11400000, guid: 3e5f2e604f7d4c547b842fc23e6a9c1f, type: 2}
+  - {fileID: 11400000, guid: 818bc5911f72c47488e4674563190e0b, type: 2}
