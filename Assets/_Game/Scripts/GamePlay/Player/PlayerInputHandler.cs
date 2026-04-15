@@ -15,6 +15,7 @@ namespace Game.Input
         public Vector2 Look;
         public bool Jump;
         public bool Attack;
+        public bool CollectCard;
         
         [Header("Look Sensitivity")]
         public float LookSensitivity = 0.22f;
@@ -115,6 +116,7 @@ namespace Game.Input
             // reset one-shot inputs
             Jump = false;
             Attack = false;
+            CollectCard = false;
         }
 
 #if ENABLE_INPUT_SYSTEM
@@ -141,6 +143,11 @@ namespace Game.Input
         public void OnAttackButtonClick()
         {
             Attack = true;
+        }
+
+        public void OnCollectCardButtonClick()
+        {
+            CollectCard = true;
         }
         
         /* ================= LEAN TOUCH LOOK ================= */

@@ -29,7 +29,7 @@ public class PlayerData
     
     public PlayerData()
     {
-        money = 0;
+        money = 30;
         isMusicOn = true;
         isSoundOn = true;
         isVibrateOn = true;

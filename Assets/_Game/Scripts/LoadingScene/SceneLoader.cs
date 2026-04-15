@@ -8,8 +8,10 @@ public class SceneLoader : Singleton<SceneLoader>
 {
     [SerializeField] private MapLoadingDatabaseSO mapLoadingDatabase;
     private ISplashScreen _splash;
-
+    private bool isLoading = false;
+    
     public event Action OnBeforeLoadScene;
+    private CancellationToken token => this.GetCancellationTokenOnDestroy();
     
     protected override void Awake()
     {
@@ -22,10 +24,15 @@ public class SceneLoader : Singleton<SceneLoader>
         _splash = splash;
     }
 
-    public async UniTaskVoid LoadScene(
-        SceneId sceneId,
-        CancellationToken token = default)
+    public async UniTaskVoid LoadScene(SceneId sceneId)
     {
+        if (isLoading)
+        {
+            Debug.LogWarning($"[SceneLoader] {sceneId} is already loading");
+            return;
+        }
+        isLoading = true;
+        
         OnBeforeLoadScene?.Invoke();
         
         var op = SceneManager.LoadSceneAsync(sceneId.ToString());
@@ -50,6 +57,7 @@ public class SceneLoader : Singleton<SceneLoader>
         await UniTask.WaitUntil(() => op.isDone, cancellationToken: token);
 
         if (_splash != null) _splash.Hide();
+        isLoading = false;
     }
 
     private static async UniTask WaitForSceneLoad(AsyncOperation op, CancellationToken token)

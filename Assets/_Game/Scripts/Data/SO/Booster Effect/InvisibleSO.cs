@@ -5,6 +5,6 @@ public class InvisibleSO : BoosterEffectSO
 {
     public override void Apply(BoosterContext context)
     {
-        throw new System.NotImplementedException();
+        //throw new System.NotImplementedException();
     }
 }

@@ -26,7 +26,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 39658759891296793}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -50,6 +50,7 @@ MonoBehaviour:
     type: 2}
   arrowSkinDatabaseSO: {fileID: 11400000, guid: 1c3a4d46a76495a419c0129c71b8f24f,
     type: 2}
+  boosterDatabaseSO: {fileID: 11400000, guid: 2498e70d3fb31a84b93c132470d23cd1, type: 2}
 --- !u!114 &1182237366392683722
 MonoBehaviour:
   m_ObjectHideFlags: 0

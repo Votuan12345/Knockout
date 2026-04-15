@@ -19,6 +19,7 @@ public class MatchGameController : MonoBehaviour
     [SerializeField] private GameObject playerCharacter;
     [SerializeField] private List<GameObject> npcCharacters;
     [SerializeField] private PenguinPhaseTutorial penguinPhaseTutorial;
+    [SerializeField] private BoosterExecutor boosterExecutor;
     
     [Header("Revive")] 
     [SerializeField] private int maxReviveCount = 1;
@@ -73,7 +74,14 @@ public class MatchGameController : MonoBehaviour
         
         this.arena = arena;
         this.arena.Init(this, arenaShrinkSystem, penguinNpcs, penguinPlayerController);
-        penguinPhase.Init(penguinNpcs, penguinPlayerController, penguinPhaseTutorial);
+        boosterExecutor.Init(new BoosterContext
+        {
+            Player = penguinPlayerController,
+            Npcs = penguinNpcs,
+            Arena = arena,
+            ShrinkSystem = arenaShrinkSystem
+        });
+        penguinPhase.Init(penguinNpcs, penguinPlayerController, penguinPhaseTutorial, boosterExecutor);
         resultChecker.Init(this, penguinNpcs, penguinPlayerController);
         
         // Event
@@ -166,6 +174,7 @@ public class MatchGameController : MonoBehaviour
     public void SetupBeforeStartGame()
     {
         GameplayManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
+        GameplayUIManager.Instance.BoosterSelectionUI.ResetForNewMatch(); 
         
         if(!playerCharacter.activeSelf) playerCharacter.SetActive(true);
 
@@ -243,7 +252,8 @@ public class MatchGameController : MonoBehaviour
                 }
                 
                 await arena.OnTurnEnd(_turn, _turnCts.Token);
-
+                await UniTask.Delay(1000, cancellationToken: _turnCts.Token);
+                
                 if (AdsCountDownManager.Instance != null && ManagerAds.ins != null && ManagerAds.ins.isShowInterEndTurn)
                 {
                     AdsCountDownManager.Instance.ShowInterAds("End Turn");
@@ -305,7 +315,7 @@ public class MatchGameController : MonoBehaviour
     {
         try
         {
-            await UniTask.Delay(3000, cancellationToken: turnToken);
+            await UniTask.Delay(2500, cancellationToken: turnToken);
             arenaShrinkSystem.TakeSnapshot();
             TakePenguinSnapshot();
             _turnTakeSnapshot = _turn;

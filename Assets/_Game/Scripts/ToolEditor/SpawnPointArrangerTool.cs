@@ -180,8 +180,8 @@ public class SpawnPointArrangerTool : OdinEditorWindow
     // Gizmos Preview
     // =============================================
 
-    private void OnEnable()  => SceneView.duringSceneGui += OnSceneGUI;
-    private void OnDisable() => SceneView.duringSceneGui -= OnSceneGUI;
+    private new void OnEnable()  => SceneView.duringSceneGui += OnSceneGUI;
+    private new void OnDisable() => SceneView.duringSceneGui -= OnSceneGUI;
 
     private void OnSceneGUI(SceneView view)
     {

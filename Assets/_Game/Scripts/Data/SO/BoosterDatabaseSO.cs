@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using Sirenix.OdinInspector;
-using UnityEditor;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Game/Booster/Booster Database", fileName = "BoosterDatabase")]
@@ -82,8 +81,8 @@ public class BoosterDatabaseSO : ScriptableObject
             
             card.cardName = cardName.Replace("_", " ");
             
-            string path = AssetDatabase.GetAssetPath(card);
-            AssetDatabase.RenameAsset(path, newName);
+            string path = UnityEditor.AssetDatabase.GetAssetPath(card);
+            UnityEditor.AssetDatabase.RenameAsset(path, newName);
             UnityEditor.EditorUtility.SetDirty(card);
         }
         UnityEditor.AssetDatabase.SaveAssets();

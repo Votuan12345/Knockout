@@ -6,6 +6,6 @@ public class ShrinkSO : BoosterEffectSO
 {
     public override void Apply(BoosterContext context)
     {
-        throw new System.NotImplementedException();
+        //throw new System.NotImplementedException();
     }
 }

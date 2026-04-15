@@ -6,10 +6,6 @@ using UnityEngine;
 
 public class CheckAdsEditor : MonoBehaviour
 {
-    public async UniTaskVoid CheckAds()
-    {
-        
-    }
 }
 
 #endif

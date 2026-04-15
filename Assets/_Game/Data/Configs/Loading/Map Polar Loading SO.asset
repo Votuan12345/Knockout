@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MapId: 4
   DisplayName: Find Player...
-  LoadingBackground: {fileID: 21300000, guid: 16e00151a3d5b144b9133a35f88cbc34, type: 3}
+  LoadingBackground: {fileID: 21300000, guid: b122281fc4d093248a1a9d1bde590e31, type: 3}

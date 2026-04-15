@@ -202,17 +202,24 @@ public class MapSelectUI : MonoBehaviour
         if (token.IsCancellationRequested) return;
         
         // ── Highlight ───────────────────────────────────────────────
+        List<UniTask> tasks = new List<UniTask>();
+        
         for (int i = 0; i < _mapItems.Count; i++)
         {
             bool isSelected = i == selectedGlobalIdx;
             _mapItems[i].SetSelected(isSelected);
 
-            _mapItems[i].transform
+            tasks.Add(_mapItems[i].transform
                 .DOScale(isSelected ? 1.1f : 0.9f, 0.2f)
                 .SetEase(Ease.OutBack)
-                .SetLink(_mapItems[i].gameObject);
+                .SetLink(_mapItems[i].gameObject)
+                .ToUniTask(cancellationToken: token));
         }
-
+        
+        await UniTask.WhenAll(tasks);
+        
+        if (token.IsCancellationRequested) return;
+        
         // ── Delay ──────────────────────────────────────────
         await UniTask.Delay(
             TimeSpan.FromSeconds(delayBeforeLoad),

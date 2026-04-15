@@ -10,6 +10,8 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     [SerializeField] private ReviveUI reviveUI;
     [SerializeField] private LoseUI loseUI;
     [SerializeField] private WinUI winUI;
+    [SerializeField] private BoosterSelectionUI boosterSelectionUI;
+    
     //[SerializeField] private PauseUI pauseUI;
     [SerializeField] private RewardPopupController rewardPopupController;
     [SerializeField] private Sprite coinIcon;
@@ -30,6 +32,7 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     public LoseUI LoseUI => loseUI;
     public RewardPopupController RewardPopupController => rewardPopupController;
     public TutorialUI TutorialUI => tutorialUI;
+    public BoosterSelectionUI BoosterSelectionUI => boosterSelectionUI;
     
     private void Start()
     {
@@ -48,6 +51,8 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
         {
             rewardPopupController.gameObject.SetActive(true);
         }
+        
+        boosterSelectionUI.Init(GameplayManager.Instance.PlayerBoosterInventory);
     }
 
     public void RestartGameUI()

@@ -184,6 +184,7 @@ GameObject:
   - component: {fileID: 3578342238027280922}
   - component: {fileID: 2874749306992001145}
   - component: {fileID: 8053468552653471464}
+  - component: {fileID: 8110525816383767978}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -260,6 +261,7 @@ MonoBehaviour:
   skinManagers:
   - {fileID: 233526544804661770}
   hitReaction: {fileID: 8053468552653471464}
+  boosterInventory: {fileID: 8110525816383767978}
   baseSpeed: 6
   rotationSmoothTime: 0.12
   speedChangeRate: 10
@@ -289,6 +291,18 @@ MonoBehaviour:
   hitGravity: -100
   speedMultiplier: 0.5
   stopThreshold: 0.05
+--- !u!114 &8110525816383767978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8704765760639409365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d086fd83b1eb4f7884721c540387b6fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8832643751743842039
 GameObject:
   m_ObjectHideFlags: 0

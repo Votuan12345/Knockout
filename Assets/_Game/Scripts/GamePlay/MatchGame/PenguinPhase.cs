@@ -12,18 +12,20 @@ public class PenguinPhase : MonoBehaviour
     private readonly List<PenguinController> allPenguins = new List<PenguinController>();
     private readonly List<PenguinNpcController> aliveNpcs = new List<PenguinNpcController>();
     private PenguinPlayerController penguinPlayerController;
-
+    private BoosterExecutor boosterExecutor;
+    
     private const int countDown = 7;
     private Difficulty difficulty;
     private PenguinNpcController npcTutorial;
     private PenguinPhaseTutorial tutorial;
     
-    public void Init(IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController, PenguinPhaseTutorial tutorial)
+    public void Init(IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController, 
+        PenguinPhaseTutorial tutorial, BoosterExecutor boosterExecutor)
     {
         this.penguinNpcs.AddRange(penguinNpcs);
         this.penguinPlayerController = penguinPlayerController;
         this.tutorial = tutorial;
-        
+        this.boosterExecutor = boosterExecutor;
         this.difficulty = GameManager.Instance.GetCurrentDifficulty();
         
         // Initialize the number of targets by the number of penguins in the map
@@ -130,13 +132,15 @@ public class PenguinPhase : MonoBehaviour
             p.ShowArrow(false);
             p.ResetHit();
         }
-
+        
+        GameplayUIManager.Instance.BoosterSelectionUI.Show();
+        
         // Tutorial
         if (turn == 1 && !DataManager.Instance.PlayerData.IsTutorial)
         {
             await tutorial.RunTutorial(npcTutorial, token);
         }
-
+        
         Countdown(countDown, token).Forget();
         await GameplayUIManager.Instance.InGameUI.StartCountDown(
             MatchState.TurnPlanning, countDown, 0f, turn);
@@ -145,8 +149,13 @@ public class PenguinPhase : MonoBehaviour
     private async UniTask ExecutePhase(CancellationToken token)
     {
         GameLogger.Log("Execute phase");
+        GameplayUIManager.Instance.BoosterSelectionUI.Hide();
         
         await UniTask.Delay(750, cancellationToken: token);
+        
+        // Apply Booster
+        boosterExecutor.ApplyBooster();
+        boosterExecutor.TurnCountBoostersApplied();
         
         var tasks = new List<UniTask>();
         
@@ -182,7 +191,7 @@ public class PenguinPhase : MonoBehaviour
         penguinPlayerController.ShowArrow(false);
         penguinPlayerController.ExecuteAction();
         
-        await UniTask.Delay(5000, cancellationToken: token);
+        await UniTask.Delay(4500, cancellationToken: token);
         
         foreach (var p in penguinNpcs)
         {

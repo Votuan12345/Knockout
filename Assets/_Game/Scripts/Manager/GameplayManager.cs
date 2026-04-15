@@ -15,6 +15,8 @@ public class GameplayManager : Singleton<GameplayManager>
     [SerializeField] private MatchGameController matchGameController;
     [SerializeField] private MapManager mapManager;
     [SerializeField] private CinemachineVirtualCamera cameraPenguin;
+    [SerializeField] private PlayerBoosterInventory playerBoosterInventory;
+    [SerializeField] private List<NpcBoosterInventory> npcBoosterInventories;
     
     [Header("VFX Dead")]
     [SerializeField] private List<SplashEffectInfo> splashEffects;
@@ -28,6 +30,7 @@ public class GameplayManager : Singleton<GameplayManager>
     
     public CameraController CameraController => cameraController;
     public CameraSwitcher CameraSwitcher => cameraSwitcher;
+    public PlayerBoosterInventory PlayerBoosterInventory => playerBoosterInventory;
     
     private Vector3 _oldDampingCameraPenguin;
     private Cinemachine3rdPersonFollow _penguinFollow;
@@ -78,6 +81,12 @@ public class GameplayManager : Singleton<GameplayManager>
     public void SetUpRestartGame()
     {
         matchGameController.SetupBeforeStartGame();
+        playerBoosterInventory.ResetInventory();
+
+        foreach (var npc in npcBoosterInventories)
+        {
+            npc.ResetInventory();
+        }
     }
 
     public void RestartGame()
