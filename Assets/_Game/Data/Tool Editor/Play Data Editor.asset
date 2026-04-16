@@ -16,7 +16,7 @@ MonoBehaviour:
     isSoundOn: 1
     isMusicOn: 1
     isVibrateOn: 1
-    money: 145000
+    money: 144170
     isTutorial: 1
     currentLevel: 20
     equippedOutfitId: o1
@@ -27,4 +27,3 @@ MonoBehaviour:
       - BoosterCard_GiantGrowth
       - BoosterCard_Shrink
       - BoosterCard_Invisible
-      - BoosterCard_SuperPower

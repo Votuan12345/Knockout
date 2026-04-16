@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: BoosterCard_GiantGrowth
   cardName: Giant Growth
-  description: 
-  icon: {fileID: 21300000, guid: d82f663e577c3894b85b85633fe60d86, type: 3}
+  description: 'Effect: 1 Turn.
+
+    Active: Increased body size, harder to be pushed,
+    +50% outgoing knockback force.'
+  icon: {fileID: 21300000, guid: 8b4664f1d1914164882951d0baff3fd4, type: 3}
   rarity: 0
   price: 25
   turnCount: 1

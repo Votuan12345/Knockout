@@ -169,12 +169,7 @@ public class Platform : MonoBehaviour
         float             duration,
         CancellationToken token)
     {
-        penguin.Rigidbody.isKinematic = true;
-        penguin.Rigidbody.useGravity  = false;
-        
-        penguin.Rigidbody.position = penguin.transform.position;
-        penguin.Rigidbody.rotation = penguin.transform.rotation;
-        Physics.SyncTransforms();
+        penguin.EnterTweenMode();
         
         await UniTask.Yield(PlayerLoopTiming.FixedUpdate, token);
         
@@ -185,20 +180,12 @@ public class Platform : MonoBehaviour
             .OnKill(() =>
             {
                 if (penguin == null) return;
-                penguin.Rigidbody.position    = penguin.transform.position;
-                penguin.Rigidbody.velocity    = Vector3.zero;
-                penguin.Rigidbody.isKinematic = false;
-                penguin.Rigidbody.useGravity  = true;
-                Physics.SyncTransforms();
+                penguin.ExitTweenMode();
 
             })
             .ToUniTask(cancellationToken: token);
 
-        penguin.Rigidbody.position    = penguin.transform.position;
-        penguin.Rigidbody.velocity    = Vector3.zero;
-        penguin.Rigidbody.isKinematic = false;
-        penguin.Rigidbody.useGravity  = true;
-        Physics.SyncTransforms();
+        penguin.ExitTweenMode();
     }
     
     // =============================================

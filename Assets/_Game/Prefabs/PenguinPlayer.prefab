@@ -465,7 +465,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7800867486828240165
 Transform:
   m_ObjectHideFlags: 0
@@ -549,6 +549,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   force: {fileID: 9050037240972725502}
+  playerArrowManager: {fileID: 7559965025651157468}
+  playerModelPenguinManager: {fileID: 4047764868707869300}
 --- !u!114 &9050037240972725502
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6,5 +6,8 @@ public static class GameConst
     public const string NpcTag = "NPC";
     public const string WallTag = "Wall";
     
-    public static readonly LayerMask PlatformLayerMask = 1 << 12;
+    public const int PlayerLayer = 7;
+    public const int NPCLayer = 8;
+    public const int PlatformLayer = 12;
+    public const int InvisibleLayer = 15;
 }

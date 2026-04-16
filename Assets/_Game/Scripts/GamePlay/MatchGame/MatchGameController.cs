@@ -80,7 +80,8 @@ public class MatchGameController : MonoBehaviour
             Npcs = penguinNpcs,
             Arena = arena,
             ShrinkSystem = arenaShrinkSystem
-        });
+        }, penguinPlayerController);
+        
         penguinPhase.Init(penguinNpcs, penguinPlayerController, penguinPhaseTutorial, boosterExecutor);
         resultChecker.Init(this, penguinNpcs, penguinPlayerController);
         
@@ -174,7 +175,9 @@ public class MatchGameController : MonoBehaviour
     public void SetupBeforeStartGame()
     {
         GameplayManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
-        GameplayUIManager.Instance.BoosterSelectionUI.ResetForNewMatch(); 
+        GameplayUIManager.Instance.BoosterSelectionUI.ResetForNewMatch();
+
+        boosterExecutor.OnReset();
         
         if(!playerCharacter.activeSelf) playerCharacter.SetActive(true);
 
@@ -334,6 +337,9 @@ public class MatchGameController : MonoBehaviour
         await UniTask.Yield(matchToken);
         GameplayManager.Instance.SetDampingPenguinCamera(Vector3.zero);
         
+        // Revive Booster
+        boosterExecutor.OnRevive();
+        
         // Restore map
         arenaShrinkSystem.RestoreSnapshot();
 
@@ -400,6 +406,7 @@ public class MatchGameController : MonoBehaviour
     {
         rb.isKinematic = false;
         rb.useGravity = true;
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
         
         rb.velocity        = Vector3.zero;
         rb.angularVelocity = Vector3.zero;

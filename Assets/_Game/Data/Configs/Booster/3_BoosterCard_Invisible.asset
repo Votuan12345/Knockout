@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: BoosterCard_Invisible
   cardName: Invisible
-  description: 
-  icon: {fileID: 21300000, guid: 9e247f6af609da9439ff08b733da9840, type: 3}
+  description: 'Effect: 1 Turn.
+
+    Active: Become invisible; cannot be pushed or
+    push others, can only move normally. '
+  icon: {fileID: 21300000, guid: ccad4d538cc82174da7229a4cc132168, type: 3}
   rarity: 0
   price: 15
   turnCount: 1

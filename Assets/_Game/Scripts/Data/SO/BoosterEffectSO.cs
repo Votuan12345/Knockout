@@ -1,4 +1,5 @@
-﻿using Game.Penguin;
+﻿using Cysharp.Threading.Tasks;
+using Game.Penguin;
 using UnityEngine;
 
 public class BoosterContext
@@ -12,4 +13,8 @@ public class BoosterContext
 public abstract class BoosterEffectSO : ScriptableObject
 {
     public abstract void Apply(BoosterContext context);
+    
+    public virtual void OnTurnActive(BoosterContext context) { }
+    
+    public virtual void OnRemove(BoosterContext context, bool animated) { }
 }

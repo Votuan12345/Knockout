@@ -114,6 +114,14 @@ public class PlayerBoosterInventory : MonoBehaviour, IBoosterCollector
         return result;
     }
 
+    public bool AddCard(BoosterCardSO card)
+    {
+        if (card == null || IsFull) return false;
+        _cards.Add(card);
+        OnCardAdded?.Invoke(card);
+        return true;
+    }
+    
     public void RemoveCard(BoosterCardSO card)
     {
         if (card == null) return;

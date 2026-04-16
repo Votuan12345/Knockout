@@ -10,7 +10,7 @@ namespace Game.Camera
         [SerializeField] private Transform playerCharacter;
         [SerializeField] private Transform playerPenguin;
         [SerializeField] private Transform playerPenguinRoot;
-        [SerializeField] private Rigidbody _penguinRigidbody;
+        //[SerializeField] private Rigidbody _penguinRigidbody;
         
         [SerializeField] private PlayerInputHandler input;
 
@@ -64,8 +64,8 @@ namespace Game.Camera
                 playerPenguinRoot.eulerAngles = rot;
                 
                 // fix bug rb snap
-                if (_penguinRigidbody != null)
-                    _penguinRigidbody.rotation = playerPenguinRoot.rotation;
+                // if (_penguinRigidbody != null)
+                //     _penguinRigidbody.rotation = playerPenguinRoot.rotation;
                 
                 cinemachineTarget.rotation = Quaternion.Euler(
                     _pitch + CameraAngleOverride,

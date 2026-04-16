@@ -60,7 +60,7 @@ public class BoosterSelectionUI : MonoBehaviour
     }
 
     // =============================================
-    // Show / Hide (gọi từ PenguinPhase)
+    // Show / Hide 
     // =============================================
     
     public void Show()
@@ -73,6 +73,14 @@ public class BoosterSelectionUI : MonoBehaviour
         RefreshDisplay(animate: false);
         panelRoot.SetActive(true);
         UpdateRerollButtonState();
+    }
+    
+    public void Hide()
+    {
+        panelRoot.SetActive(false);
+        StopRerollAnimation();
+        if(!rerollAdsButton.interactable) rerollAdsButton.interactable = true;
+        if(!rerollButton.interactable) rerollButton.interactable = true;
     }
 
     // =============================================
@@ -236,14 +244,6 @@ public class BoosterSelectionUI : MonoBehaviour
     {
         if(rerollButton.gameObject.activeSelf) rerollButton.interactable = interactable;
         if(rerollAdsButton.gameObject.activeSelf) rerollAdsButton.interactable = interactable;
-    }
-    
-    public void Hide()
-    {
-        panelRoot.SetActive(false);
-        StopRerollAnimation();
-        if(!rerollAdsButton.interactable) rerollAdsButton.interactable = true;
-        if(!rerollButton.interactable) rerollButton.interactable = true;
     }
     
     private void StopRerollAnimation()

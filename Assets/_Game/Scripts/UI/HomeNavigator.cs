@@ -9,6 +9,7 @@ public class HomeNavigator : MonoBehaviour
     //[SerializeField] private MapSelectUI mapSelectUI;
     [SerializeField] private GachaShopUI gachaShopUI;
     [SerializeField] private CameraRender cameraRender;
+    [SerializeField] private BoosterPanel boosterPanel;
     
     private PopupUI _currentPanel;
 
@@ -20,13 +21,14 @@ public class HomeNavigator : MonoBehaviour
         //matchmakingUI.Init(this);
         //mapSelectUI.Init(this);
         gachaShopUI.Init(this, cameraRender);
-        
+        boosterPanel.Init(this);
         _currentPanel = homeMenuPanel;
     }
 
     public void GoToMenu() => SwitchTo(homeMenuPanel, NavigationMode.HideMenu);
     public void GoToSkin() => SwitchTo(skinPanel, NavigationMode.HideMenu);
     public void GoToSettings() => SwitchTo(settingsUI, NavigationMode.KeepMenu);
+    public void GoToBooster() => SwitchTo(boosterPanel, NavigationMode.HideMenu);
     //public void GoToMatchmaking() => SwitchTo(matchmakingUI, NavigationMode.KeepMenu);
     public void GoToMapSelect()
     {

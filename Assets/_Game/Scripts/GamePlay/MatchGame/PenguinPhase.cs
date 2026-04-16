@@ -64,26 +64,31 @@ public class PenguinPhase : MonoBehaviour
     
     public async UniTask RunTurn(int turn, CancellationToken token)
     {
-        penguinPlayerController.Rigidbody.isKinematic = true;
+        // penguinPlayerController.Rigidbody.isKinematic = true;
+        // penguinPlayerController.Rigidbody.interpolation = RigidbodyInterpolation.None;
+        //
+        // await UniTask.Yield(PlayerLoopTiming.FixedUpdate, token);
+        //
+        // penguinPlayerController.Rigidbody.position = penguinPlayerController.transform.position;        
+        // penguinPlayerController.Rigidbody.rotation = penguinPlayerController.transform.rotation;  
+        // Physics.SyncTransforms();         
         
-        await UniTask.Yield(PlayerLoopTiming.FixedUpdate, token);
-        
-        penguinPlayerController.Rigidbody.position = penguinPlayerController.transform.position;        
-        penguinPlayerController.Rigidbody.rotation = penguinPlayerController.transform.rotation;  
-    
-        Physics.SyncTransforms();           
-        
+        penguinPlayerController.EnterTweenMode();
         GameplayManager.Instance.CameraController.PenguinRotation = true;
+        
         await PlanningPhase(turn, token);
     
         GameplayManager.Instance.CameraController.PenguinRotation = false;
         GameplayManager.Instance.CameraController.SyncYawWithPenguin();
         
-        penguinPlayerController.Rigidbody.position = penguinPlayerController.transform.position;
-        penguinPlayerController.Rigidbody.rotation = penguinPlayerController.transform.rotation;
-        Physics.SyncTransforms();
+        // penguinPlayerController.Rigidbody.position = penguinPlayerController.transform.position;
+        // penguinPlayerController.Rigidbody.rotation = penguinPlayerController.transform.rotation;
+        // Physics.SyncTransforms();
+        //
+        // penguinPlayerController.Rigidbody.isKinematic = false;  
+        // penguinPlayerController.Rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
         
-        penguinPlayerController.Rigidbody.isKinematic = false;  
+        penguinPlayerController.ExitTweenMode();
         
         GameplayUIManager.Instance.InGameUI.ShowPlanUI(false);
         
@@ -151,11 +156,14 @@ public class PenguinPhase : MonoBehaviour
         GameLogger.Log("Execute phase");
         GameplayUIManager.Instance.BoosterSelectionUI.Hide();
         
-        await UniTask.Delay(750, cancellationToken: token);
+        await UniTask.Delay(550, cancellationToken: token);
         
         // Apply Booster
-        boosterExecutor.ApplyBooster();
-        boosterExecutor.TurnCountBoostersApplied();
+        bool checkBooster = boosterExecutor.ApplyBooster();
+        if (checkBooster)
+        {
+            await UniTask.Delay(750, cancellationToken: token);
+        }
         
         var tasks = new List<UniTask>();
         
@@ -199,6 +207,13 @@ public class PenguinPhase : MonoBehaviour
         }   
         
         penguinPlayerController.StopVelocity();
+        boosterExecutor.OnTurnEnd();
+        
+        if (checkBooster)
+        {
+            await UniTask.Delay(750, cancellationToken: token);
+        }
+        
     }
 
     private async UniTask Countdown(int seconds, CancellationToken token)

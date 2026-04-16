@@ -185,9 +185,11 @@ public class ArenaTile : MonoBehaviour
         float duration,
         CancellationToken token)
     {
-        penguin.Rigidbody.isKinematic = true;
-        penguin.Rigidbody.useGravity  = false;
-
+        // penguin.Rigidbody.isKinematic = true;
+        // penguin.Rigidbody.useGravity  = false;
+        
+        penguin.EnterTweenMode();
+        
         penguin.transform
             .DOMove(targetPos, duration)
             .SetEase(Ease.InCubic)
@@ -195,13 +197,15 @@ public class ArenaTile : MonoBehaviour
             .OnKill(() =>
             {
                 if (penguin == null) return;
-                penguin.Rigidbody.isKinematic = false;
-                penguin.Rigidbody.useGravity  = true;
+                // penguin.Rigidbody.isKinematic = false;
+                // penguin.Rigidbody.useGravity  = true;
+                penguin.ExitTweenMode();
             })
             .OnComplete(() =>
             {
-                penguin.Rigidbody.isKinematic = false;
-                penguin.Rigidbody.useGravity  = true;
+                // penguin.Rigidbody.isKinematic = false;
+                // penguin.Rigidbody.useGravity  = true;
+                penguin.ExitTweenMode();
             });
 
         // ✅ Handle token cancel → kill tween

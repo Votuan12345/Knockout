@@ -13,17 +13,19 @@ public class PlayerSkinManager : MonoBehaviour
     private readonly Dictionary<string, SkinStruct> skinMap = new Dictionary<string, SkinStruct>();
     private SkinStruct currentPlayerSkin;
     private bool isInitialized = false;
-
-    private void OnEnable()
-    {
-        Init();
-    }
-
+    private List<Renderer> renderers = new List<Renderer>();
+    
+    public SkinStruct CurrentPlayerSkin => currentPlayerSkin;
+    public IReadOnlyList<Renderer> Renderers => renderers;
+    
     public void Init()
     {
         if (isInitialized) return;
         isInitialized = true;
-
+        
+        renderers.Clear();
+        if(ren != null) renderers.Add(ren);
+        
         foreach (var a in _skinStructs)
         {
             if (skinMap.ContainsKey(a.so.Id)) continue;
@@ -56,7 +58,13 @@ public class PlayerSkinManager : MonoBehaviour
 
         if (ren != null && skin.materials != null && skin.materials.Length > 0) ren.sharedMaterials = skin.materials;
         currentPlayerSkin = skin;
-        if (currentPlayerSkin.skinOb != null) currentPlayerSkin.skinOb.SetActive(true);
+        if (currentPlayerSkin.skinOb != null)
+        {
+            currentPlayerSkin.skinOb.SetActive(true);
+            var render = currentPlayerSkin.skinOb.GetComponent<Renderer>();
+            
+            if(render != null) renderers.Add(render);
+        }
     }
 
 #if UNITY_EDITOR

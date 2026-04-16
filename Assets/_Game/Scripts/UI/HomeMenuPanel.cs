@@ -13,6 +13,7 @@ public class HomeMenuPanel : PopupUI
     [SerializeField] private Button shopSkinButton;
     [SerializeField] private Button skinPenguinButton;
     [SerializeField] private Button removeAdsButton;
+    [SerializeField] private Button bookButton;
     [SerializeField] private TextMeshProUGUI coinTxt;
     
     private HomeNavigator homeNavigator;
@@ -30,7 +31,8 @@ public class HomeMenuPanel : PopupUI
         shopSkinButton.onClick.AddListener(OnClickSkinShop);
         skinPenguinButton.onClick.AddListener(OnClickSkinPenguin);
         removeAdsButton.onClick.AddListener(OnClickRemoveAds);
-
+        bookButton.onClick.AddListener(OnClickBook);
+        
         SetCoinTxt();
     }
 
@@ -61,6 +63,12 @@ public class HomeMenuPanel : PopupUI
     {
         ButtonSfx();
         homeNavigator.GoToSkin();
+    }
+
+    private void OnClickBook()
+    {
+        ButtonSfx();
+        homeNavigator.GoToBooster();
     }
 
     public override void Show(Action callback = null)
