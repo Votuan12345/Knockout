@@ -14,6 +14,7 @@ public class PenguinPhaseTutorial : MonoBehaviour
     [SerializeField] private float heightText = 2.3f;
 
     private const float SwipeSqrThreshold = 1.5f;
+    private bool boosterConfirmed = false;
     
     /// <summary>
     /// Run the entire 3-step tutorial.
@@ -23,7 +24,8 @@ public class PenguinPhaseTutorial : MonoBehaviour
     {
         var tutorialUI = GameplayUIManager.Instance.TutorialUI;
         var penguinUI  = GameplayUIManager.Instance.InGameUI.PenguinUI;
-
+        var boosterSelectionUI = GameplayUIManager.Instance.PowerUpSelectionUI;
+        
         // ── Step 1: Swipe camera ────────────────────────────────────────
         GameplayUIManager.Instance.InGameUI.ShowPlanUI(false);
         tutorialUI.ShowSwipe(true);
@@ -38,14 +40,29 @@ public class PenguinPhaseTutorial : MonoBehaviour
         );
 
         tutorialUI.ShowSwipe(false);
-
+        
+        // == Step 2: Click Booster Card
+        await UniTask.Delay(500, cancellationToken: token);
+            
+        boosterSelectionUI.Show();
+        tutorialUI.ShowBoosterObject(true);
+        boosterSelectionUI.OnBoosterConfirmed += HandleBoosterConfirmed;
+            
+        await UniTask.WaitUntil(
+            () => boosterConfirmed,
+            cancellationToken: token
+        );
+            
+        tutorialUI.ShowBoosterObject(false);
+        boosterSelectionUI.OnBoosterConfirmed -= HandleBoosterConfirmed;
+        
         // ── Transition: Briefly play PlanUI (0.5s) then pause ──────────
         GameplayUIManager.Instance.InGameUI.ShowPlanUI(true);
         penguinUI.SetRemoveInteractable(false);
         penguinUI.SetAddInteractable(false);
         await UniTask.Delay(1000, cancellationToken: token);
-
-        // ── Step 2: Tap Add Power ───────────────────────────────────────
+        
+        // ── Step 3: Tap Add Power ───────────────────────────────────────
 
         tutorialUI.ShowAddPower(true);
         penguinUI.SetAddInteractable(true);
@@ -59,7 +76,7 @@ public class PenguinPhaseTutorial : MonoBehaviour
 
         tutorialUI.ShowAddPower(false);
 
-        // ── Step 3: Tap Remove Power ────────────────────────────────────
+        // ── Step 4: Tap Remove Power ────────────────────────────────────
         penguinUI.SetRemoveInteractable(true);
         tutorialUI.ShowRemovePower(true);
 
@@ -72,9 +89,6 @@ public class PenguinPhaseTutorial : MonoBehaviour
 
         tutorialUI.ShowRemovePower(false);
         ShowTutorialObject(npc, true);
-
-        // ── Tutorial Finish─────────────────────────────────────────
-        //DataManager.Instance.PlayerData.IsTutorial = true;
     }
 
     public void ShowTutorialObject(PenguinNpcController npc, bool show)
@@ -109,5 +123,10 @@ public class PenguinPhaseTutorial : MonoBehaviour
         DataManager.Instance.PlayerData.IsTutorial = true;
         ShowTutorialObject(null, false);
         GameplayUIManager.Instance.TutorialUI.HideAll();
+    }
+
+    private void HandleBoosterConfirmed(BoosterCardSO boosterCard)
+    {
+        boosterConfirmed = true;
     }
 }

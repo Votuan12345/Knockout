@@ -5,9 +5,7 @@ using UnityEngine;
 public class GiantGrowthEffectSO : BoosterEffectSO
 {
     [Header("Config")]
-    [SerializeField] private float scaleMultiplier      = 1.5f;  // to hơn 50%
-    [SerializeField] private float outgoingMultiplier   = 1.5f;  // đẩy ra mạnh hơn 50%
-    [SerializeField] private float incomingMultiplier   = 0.6f;  // khó bị đẩy hơn
+    [SerializeField] private float scaleMultiplier      = 1.5f; 
     
     private Tween _scaleTween;
     
@@ -19,8 +17,7 @@ public class GiantGrowthEffectSO : BoosterEffectSO
         _scaleTween = player.transform.DOScale(player.ScaleOrigin * scaleMultiplier, 0.5f)
             .SetEase(Ease.OutBack);
         
-        player.SetOutgoingForceMultiplier(outgoingMultiplier);
-        player.SetIncomingForceMultiplier(incomingMultiplier);
+        player.SetSizeMultiplier(scaleMultiplier);
 
         GameLogger.Log("[GiantGrowth] Applied");
     }
@@ -40,8 +37,7 @@ public class GiantGrowthEffectSO : BoosterEffectSO
         else player.transform.localScale = player.ScaleOrigin;
         
         // Reset modifier
-        player.SetOutgoingForceMultiplier(1f);
-        player.SetIncomingForceMultiplier(1f);
+        player.ResetSize();
 
         GameLogger.Log("[GiantGrowth] Removed");
     }

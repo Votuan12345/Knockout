@@ -6,8 +6,7 @@ using UnityEngine;
 public class ShrinkSO : BoosterEffectSO
 {
     [Header("Config")]
-    [SerializeField] private float scaleMultiplier    = 0.5f;  // nhỏ hơn 50%
-    [SerializeField] private float incomingMultiplier = 2f;    // bị đẩy x2
+    [SerializeField] private float scaleMultiplier    = 0.5f;
     
     private Tween _scaleTween;
     public override void Apply(BoosterContext context)
@@ -18,7 +17,7 @@ public class ShrinkSO : BoosterEffectSO
         _scaleTween = player.transform.DOScale(player.ScaleOrigin * scaleMultiplier, 0.5f)
             .SetEase(Ease.InSine);
         
-        player.SetIncomingForceMultiplier(incomingMultiplier);
+        player.SetSizeMultiplier(scaleMultiplier);
 
         GameLogger.Log("[Shrink] Applied");
     }
@@ -38,7 +37,7 @@ public class ShrinkSO : BoosterEffectSO
             player.transform.localScale = player.ScaleOrigin;
         }
         
-        player.SetIncomingForceMultiplier(1f);
+        player.ResetSize();
 
         GameLogger.Log("[Shrink] Removed");
     }

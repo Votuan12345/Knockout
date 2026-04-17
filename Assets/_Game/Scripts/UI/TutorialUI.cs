@@ -5,6 +5,7 @@ public class TutorialUI : MonoBehaviour
     [SerializeField] private GameObject swipeTutorialObject;
     [SerializeField] private GameObject addPowerTutorialObject;
     [SerializeField] private GameObject removePowerTutorialObject;
+    [SerializeField] private GameObject clickBoosterTutorialObject;
     [SerializeField] private BlinkEffect blinkEffect;
     [SerializeField] private GameObject textObject;
     
@@ -43,6 +44,14 @@ public class TutorialUI : MonoBehaviour
             textObject.SetActive(show);
     }
 
+    public void ShowBoosterObject(bool show)
+    {
+        if (clickBoosterTutorialObject != null)
+        {
+            clickBoosterTutorialObject.SetActive(show);
+        }
+    }
+
     public void HideAll()
     {
         ShowSwipe(false);
@@ -50,5 +59,6 @@ public class TutorialUI : MonoBehaviour
         ShowRemovePower(false);
         ShowBlinkEffect(false);
         ShowTextObject(false);
+        ShowBoosterObject(false);
     }
 }

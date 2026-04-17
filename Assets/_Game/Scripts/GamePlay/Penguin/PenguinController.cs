@@ -14,22 +14,16 @@ namespace Game.Penguin
         [SerializeField] protected PenguinForceComponent force;
         
         #region Effect Modifier
-        protected float alphaInvimcible = 0.4f;
+        protected float alphaInvimcible = 0.7f;
         
-        public float IncomingForceMultiplier { get; private set; } = 1f;
-        public float OutgoingForceMultiplier { get; private set; } = 1f;
         public bool IsInvincible { get; private set; } = false;
         public bool IsPhantom { get; private set; } = false;
-
-        public void SetIncomingForceMultiplier(float value) => IncomingForceMultiplier = value;
-        public void SetOutgoingForceMultiplier(float value) => OutgoingForceMultiplier = value;
+        
         public void SetInvincible(bool value) => IsInvincible = value;
         public void SetPhantom(bool value) => IsPhantom = value;
         
         public void ResetEffectModifiers()
         {
-            IncomingForceMultiplier = 1f;
-            OutgoingForceMultiplier = 1f;
             IsInvincible = false;
             IsPhantom = false;
         }
@@ -92,8 +86,9 @@ namespace Game.Penguin
                 return;
 
             direction.Normalize();
-
-            float impulse = force.CurrentForce;
+            
+            float currentMass = _rb.mass;
+            float impulse = force.CurrentForce * (currentMass / MassOrigin);
 
             _rb.AddForce(direction * impulse, ForceMode.Impulse);
         }
@@ -105,7 +100,17 @@ namespace Game.Penguin
 
             force.Arrow.gameObject.SetActive(show);
         }
-
+        
+        public void SetSizeMultiplier(float sizeMultiplier)
+        {
+            _rb.mass = MassOrigin * sizeMultiplier;
+        }
+        
+        public void ResetSize()
+        {
+            _rb.mass = MassOrigin;
+        }
+    
         #region Hit
 
         public void RegisterHit(PenguinController attacker)
@@ -347,7 +352,9 @@ namespace Game.Penguin
                     mat.SetFloat(Surface, 1f); // Transparent
                     mat.SetFloat(ZWrite, 0f);
                     mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
-
+                    mat.SetInt(SrcBlend, (int)UnityEngine.Rendering.BlendMode.DstColor);
+                    mat.SetInt(DstBlend, (int)UnityEngine.Rendering.BlendMode.Zero);
+                    
                     mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
                     mat.DisableKeyword("_ALPHATEST_ON");
                     mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
@@ -356,8 +363,11 @@ namespace Game.Penguin
                 {
                     mat.SetFloat("_Mode", 2f); // Fade mode
 
-                    mat.SetInt(SrcBlend, (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
-                    mat.SetInt(DstBlend, (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                    mat.SetInt(SrcBlend, (int)UnityEngine.Rendering.BlendMode.DstColor);
+                    mat.SetInt(DstBlend, (int)UnityEngine.Rendering.BlendMode.Zero);
+                    
+                    //mat.SetInt(SrcBlend, (int)UnityEngine.Rendering.BlendMode.One);
+                    //mat.SetInt(DstBlend, (int)UnityEngine.Rendering.BlendMode.One);
                     mat.SetInt(ZWrite, 0);
 
                     mat.DisableKeyword("_ALPHATEST_ON");

@@ -32,11 +32,13 @@ public class MapManager : MonoBehaviour
         currentMap.transform.localPosition = Vector3.zero;
         currentMap.transform.localRotation = Quaternion.identity;
         
-        int playerCount = GameManager.Instance.GetPlayerCountByCurrentLevel();
+        //int playerCount = GameManager.Instance.GetPlayerCountByCurrentLevel();
 
         // npcCount = playerCount - 1 (trừ player penguin)
-        int npcCount = Mathf.Clamp(playerCount - 1, 0, penguinNpcs.Count);
-
+        // int npcCount = Mathf.Clamp(playerCount - 1, 0, penguinNpcs.Count);
+        //
+        
+        var playerCount = penguinNpcs.Count + 1; // +1 for player penguin
         if (playerCount > currentMap.spawnPoints.Count)
             GameLogger.LogWarning($"PlayerCount ({playerCount}) > spawn points ({currentMap.spawnPoints.Count})");
 
@@ -46,22 +48,14 @@ public class MapManager : MonoBehaviour
         {
             var p = penguinNpcs[i];
 
-            if (i < npcCount && i < spawnPoints.Count)
-            {
-                p.transform.position = spawnPoints[i].position;
-                p.transform.rotation = spawnPoints[i].rotation;
-                p.gameObject.SetActive(false);
-                currentPenguinNpcs.Add(p);
-            }
-            else
-            {
-                // hide npc penguin thừa
-                p.gameObject.SetActive(false);
-            }
+            p.transform.position = spawnPoints[i].position;
+            p.transform.rotation = spawnPoints[i].rotation;
+            p.gameObject.SetActive(false);
+            currentPenguinNpcs.Add(p);
         }
         
         // spawn Player
-        int playerSpawnIdx = Mathf.Min(npcCount, spawnPoints.Count - 1);
+        int playerSpawnIdx = spawnPoints.Count - 1;
         penguinPlayer.transform.position = spawnPoints[playerSpawnIdx].position;
         penguinPlayer.transform.rotation = spawnPoints[playerSpawnIdx].rotation;
         penguinPlayer.gameObject.SetActive(false);

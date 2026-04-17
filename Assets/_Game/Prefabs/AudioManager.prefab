@@ -72,6 +72,8 @@ MonoBehaviour:
   sfx_Water: {fileID: 8300000, guid: 09d7a787e0010d64c930204c3537554a, type: 3}
   sfx_bodyCollide: {fileID: 8300000, guid: 51da49f8c1f58b0459876a4b3711c154, type: 3}
   sfx_counDown: {fileID: 8300000, guid: 97929549e65c5654896e069e38e9a6cd, type: 3}
+  sfx_up: {fileID: 8300000, guid: 4b9ba15ce32861d43b5f02364542c03b, type: 3}
+  sfxCollectCard: {fileID: 8300000, guid: c8eefec5bcfb7584888b7e00a054167c, type: 3}
 --- !u!82 &6142630820733300972
 AudioSource:
   m_ObjectHideFlags: 0

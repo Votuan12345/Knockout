@@ -6,9 +6,12 @@ using UnityEngine;
 public class BoosterRuntimeData
 {
     [SerializeField] private List<string> unlockedIds = new();
+    [SerializeField] private int totalWins = 0;
 
     private HashSet<string> _unlockSet;
-    
+
+    public int TotalWins => totalWins;
+
     public void Init()
     {
         _unlockSet = new HashSet<string>(unlockedIds);
@@ -17,26 +20,48 @@ public class BoosterRuntimeData
     public bool IsUnlocked(string id)
     {
         if (_unlockSet == null) Init();
-        return _unlockSet != null && _unlockSet.Contains(id);
-    }
-
-    public void Unlock(string id)
-    {
-        if (_unlockSet == null) Init();
-        if (_unlockSet != null && _unlockSet.Add(id))
-            unlockedIds.Add(id);
+        return _unlockSet.Contains(id);
     }
 
     public IReadOnlyList<string> UnlockedIds => unlockedIds;
     
-    public bool SyncWithLevel(BoosterDatabaseSO database, int currentLevel)
+    public bool SyncDefault(BoosterDatabaseSO database)
+    {
+        return SyncWithWins(database, totalWins);
+    }
+    
+    public List<BoosterCardSO> OnWin(BoosterDatabaseSO database)
+    {
+        if (_unlockSet == null) Init();
+
+        totalWins++;
+
+        var newlyUnlocked = new List<BoosterCardSO>();
+
+        foreach (var card in database.GetUnlockedCards(totalWins))
+        {
+            if (_unlockSet.Add(card.id))
+            {
+                unlockedIds.Add(card.id);
+                newlyUnlocked.Add(card);
+            }
+        }
+
+        return newlyUnlocked;
+    }
+
+    // =============================================
+    // Internal
+    // =============================================
+
+    private bool SyncWithWins(BoosterDatabaseSO database, int wins)
     {
         if (_unlockSet == null) Init();
 
         bool changed = false;
-        foreach (var card in database.GetUnlockedCards(currentLevel))
+        foreach (var card in database.GetUnlockedCards(wins))
         {
-            if (_unlockSet != null && _unlockSet.Add(card.id))
+            if (_unlockSet.Add(card.id))
             {
                 unlockedIds.Add(card.id);
                 changed = true;

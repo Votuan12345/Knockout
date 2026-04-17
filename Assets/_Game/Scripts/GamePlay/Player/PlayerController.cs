@@ -23,7 +23,6 @@ namespace Game.Player
         [SerializeField] private PlayerAttackController attackController;
         [SerializeField] private List<PlayerSkinManager> skinManagers;
         [SerializeField] private PlayerHitReaction hitReaction;
-        [SerializeField] private PlayerBoosterInventory boosterInventory;
         
         [Header("Movement")]
         public float baseSpeed = 6f;
@@ -97,8 +96,6 @@ namespace Game.Player
                     skinManager.Init();
                 }
             }
-            
-            boosterInventory.OnActivePickupChanged += ShowPickUI;
 
             IsPlayer = true;
             CanAttack = true;
@@ -109,7 +106,6 @@ namespace Game.Player
         private void Update()
         {
             Attack();
-            CollectCard();
             
             PlayerFsm.OnUpdate();
             ActionController.Tick();
@@ -324,22 +320,6 @@ namespace Game.Player
         }
 
         #endregion
-
-        #region CollectCard
-
-        private void CollectCard()
-        {
-            if (input.CollectCard && boosterInventory.CanCollect)
-                boosterInventory.Collect();
-        }
-        #endregion
-
-        #region Event
-        private void ShowPickUI(bool show)
-        {
-            GameplayUIManager.Instance.InGameUI.ShowPickUpUI(show);
-        }
-        #endregion
         
         private void OnDisable()
         {
@@ -357,7 +337,6 @@ namespace Game.Player
             }
 
             PlayerFsm.ChangeState(PlayerFsm.IdleState);
-            ShowPickUI(false);
         }
         
 #if UNITY_EDITOR

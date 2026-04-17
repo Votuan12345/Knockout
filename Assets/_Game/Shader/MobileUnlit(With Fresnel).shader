@@ -1,228 +1,143 @@
-Shader "Custom/MobileUnlitWithFresnel" {
-    Properties {
+Shader "Custom/URP_Unlit_Fresnel_Clean"
+{
+    Properties
+    {
         _MainTex ("Base (RGB)", 2D) = "white" {}
-        _Shininess ("Shininess", Range (0, 3)) = 0
-        _MyColor ("Shine Color", Color) = (0.21176,0.898,1,0.6156)
+        _Shininess ("Shininess", Range (0.1, 8)) = 2
+        _MyColor ("Fresnel Color", Color) = (0.2,0.9,1,1)
         _AddTex ("Decal (RGB)", 2D) = "black" {}
         _AddTexLevel ("Decal Level", Range(0, 1)) = 0
     }
-    SubShader {
-        Tags { "RenderType"="Opaque" }
-        LOD 100
 
-        // Non-lightmapped (vertex) pass - unlit with Fresnel
-        Pass {
-            Tags { "LightMode" = "Vertex" }
-            Lighting Off
-
-            CGPROGRAM
-            #pragma vertex vertNoLM
-            #pragma fragment fragNoLM
-            #pragma target 2.0
-            #include "UnityCG.cginc"
-            #pragma multi_compile_fog
-            #define USING_FOG (defined(FOG_LINEAR) || defined(FOG_EXP) || defined(FOG_EXP2))
-
-            // uniforms
-            float4 _MainTex_ST;
-            sampler2D _MainTex;
-            float4 _AddTex_ST;
-            sampler2D _AddTex;
-            float _Shininess;
-            fixed4 _MyColor;
-            float _AddTexLevel;
-
-            // vertex shader input data
-            struct appdata {
-                float3 pos : POSITION;
-                float3 normal : NORMAL;
-                float3 uv0 : TEXCOORD0;
-                UNITY_VERTEX_INPUT_INSTANCE_ID
-            };
-
-            // vertex-to-fragment interpolators
-            struct v2fNoLM {
-                float2 uvMain : TEXCOORD0;
-        #if USING_FOG
-                fixed fog : TEXCOORD1;
-                float2 uvAdd : TEXCOORD2;
-                float3 worldNormal : TEXCOORD3;
-                float3 worldPos : TEXCOORD4;
-        #else
-                float2 uvAdd : TEXCOORD1;
-                float3 worldNormal : TEXCOORD2;
-                float3 worldPos : TEXCOORD3;
-        #endif
-                float4 pos : SV_POSITION;
-                UNITY_VERTEX_OUTPUT_STEREO
-            };
-
-            v2fNoLM vertNoLM(appdata IN) {
-                v2fNoLM o;
-                UNITY_SETUP_INSTANCE_ID(IN);
-                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-
-                // main texture UV
-                o.uvMain = IN.uv0.xy * _MainTex_ST.xy + _MainTex_ST.zw;
-                // decal UV (separate tiling & offset)
-                o.uvAdd = IN.uv0.xy * _AddTex_ST.xy + _AddTex_ST.zw;
-
-                // world pos & normal
-                float4 worldPos4 = mul(unity_ObjectToWorld, float4(IN.pos, 1.0));
-                o.worldPos = worldPos4.xyz;
-                o.worldNormal = UnityObjectToWorldNormal(IN.normal);
-
-        #if USING_FOG
-                // fog (radial)
-                float3 eyePos = UnityObjectToViewPos(float4(IN.pos, 1));
-                float fogCoord = length(eyePos.xyz);
-                UNITY_CALC_FOG_FACTOR_RAW(fogCoord);
-                o.fog = saturate(unityFogFactor);
-        #endif
-
-                o.pos = UnityObjectToClipPos(IN.pos);
-                return o;
-            }
-
-            fixed4 fragNoLM(v2fNoLM IN) : SV_Target {
-                // base color (main texture unchanged)
-                fixed4 tex = tex2D(_MainTex, IN.uvMain);
-                fixed3 col = tex.rgb;
-
-                // fresnel: compute view direction and dot with normal in world space
-                float3 viewDir = normalize(_WorldSpaceCameraPos - IN.worldPos);
-                float3 N = normalize(IN.worldNormal);
-                float factor = dot(normalize(viewDir), N);
-                float fresnelAmount = _Shininess - factor * _Shininess;
-
-                // add fresnel color (emission-like)
-                col += _MyColor.rgb * fresnelAmount;
-
-                // sample decal texture using its own tiling/offset; treat alpha as mask, apply level
-                fixed4 decal = tex2D(_AddTex, IN.uvAdd);
-                col += decal.rgb * decal.a * _AddTexLevel;
-
-        #if USING_FOG
-                col = lerp(unity_FogColor.rgb, col, IN.fog);
-        #endif
-
-                return fixed4(col, tex.a);
-            }
-
-            ENDCG
+    SubShader
+    {
+        Tags
+        {
+            "RenderPipeline"="UniversalPipeline"
+            "RenderType"="Opaque"
+            "Queue"="Geometry"
         }
 
-        // Lightmapped pass - keep mobile lightmapping and add Fresnel
-        Pass {
-            Tags{ "LIGHTMODE" = "VertexLM" "RenderType" = "Opaque" }
+        Pass
+        {
+            Name "ForwardUnlit"
+            Tags { "LightMode"="UniversalForward" }
 
-            CGPROGRAM
+            HLSLPROGRAM
+
             #pragma vertex vert
             #pragma fragment frag
-            #pragma target 2.0
-            #include "UnityCG.cginc"
-            #pragma multi_compile_fog
-            #define USING_FOG (defined(FOG_LINEAR) || defined(FOG_EXP) || defined(FOG_EXP2))
 
-            // uniforms
+            // ===== KEYWORDS =====
+            #pragma multi_compile_fog
+            #pragma multi_compile _ LIGHTMAP_ON
+            #pragma multi_compile_instancing
+
+            // ===== INCLUDES =====
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            // ===== TEXTURES =====
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
+
+            TEXTURE2D(_AddTex);
+            SAMPLER(sampler_AddTex);
+
             float4 _MainTex_ST;
-            sampler2D _MainTex;
             float4 _AddTex_ST;
-            sampler2D _AddTex;
+
             float _Shininess;
-            fixed4 _MyColor;
+            float4 _MyColor;
             float _AddTexLevel;
 
-            // vertex shader input data
-            struct appdata {
-                float3 pos : POSITION;
-                float3 normal : NORMAL;
-                float3 uv1 : TEXCOORD1; // lightmap uv in original mobile shader
-                float3 uv0 : TEXCOORD0; // main tex uv in original mobile shader
+            // ===== STRUCTS =====
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS   : NORMAL;
+                float2 uv         : TEXCOORD0;
+                float2 uvLM       : TEXCOORD1;
+
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
-            // vertex-to-fragment interpolators
-            struct v2f {
-                float2 uv0 : TEXCOORD0; // lightmap coord
-                float2 uv1 : TEXCOORD1; // main tex coord
-        #if USING_FOG
-                fixed fog : TEXCOORD2;
-                float2 uvAdd : TEXCOORD3;
-                float3 worldNormal : TEXCOORD4;
-                float3 worldPos : TEXCOORD5;
-        #else
-                float2 uvAdd : TEXCOORD2;
-                float3 worldNormal : TEXCOORD3;
-                float3 worldPos : TEXCOORD4;
-        #endif
-                float4 pos : SV_POSITION;
+            struct Varyings
+            {
+                float4 positionHCS : SV_POSITION;
+                float2 uv          : TEXCOORD0;
+                float2 uvAdd       : TEXCOORD1;
+                float2 uvLM        : TEXCOORD2;
+                float3 worldPos    : TEXCOORD3;
+                float3 normalWS    : TEXCOORD4;
+                float  fogFactor   : TEXCOORD5;
+
+                UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            v2f vert(appdata IN) {
-                v2f o;
+            // ===== VERTEX =====
+            Varyings vert (Attributes IN)
+            {
+                Varyings OUT;
+
                 UNITY_SETUP_INSTANCE_ID(IN);
-                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(OUT);
 
-                // compute texture coordinates (follow original)
-                o.uv0 = IN.uv1.xy * unity_LightmapST.xy + unity_LightmapST.zw;
-                o.uv1 = IN.uv0.xy * _MainTex_ST.xy + _MainTex_ST.zw;
-                // decal uses its own tiling & offset, applied to the same base UV set (IN.uv0)
-                o.uvAdd = IN.uv0.xy * _AddTex_ST.xy + _AddTex_ST.zw;
+                OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
 
-                // world pos & normal
-                float4 worldPos4 = mul(unity_ObjectToWorld, float4(IN.pos, 1.0));
-                o.worldPos = worldPos4.xyz;
-                o.worldNormal = UnityObjectToWorldNormal(IN.normal);
+                OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
+                OUT.uvAdd = TRANSFORM_TEX(IN.uv, _AddTex);
 
-        #if USING_FOG
-                // fog (radial)
-                float3 eyePos = UnityObjectToViewPos(float4(IN.pos, 1));
-                float fogCoord = length(eyePos.xyz);
-                UNITY_CALC_FOG_FACTOR_RAW(fogCoord);
-                o.fog = saturate(unityFogFactor);
-        #endif
+                #ifdef LIGHTMAP_ON
+                    OUT.uvLM = IN.uvLM * unity_LightmapST.xy + unity_LightmapST.zw;
+                #else
+                    OUT.uvLM = 0;
+                #endif
 
-                o.pos = UnityObjectToClipPos(IN.pos);
-                return o;
+                OUT.worldPos = TransformObjectToWorld(IN.positionOS.xyz);
+                OUT.normalWS = TransformObjectToWorldNormal(IN.normalOS);
+
+                OUT.fogFactor = ComputeFogFactor(OUT.positionHCS.z);
+
+                return OUT;
             }
 
-            // fragment shader
-            fixed4 frag(v2f IN) : SV_Target {
-                fixed4 col;
+            // ===== FRAGMENT =====
+            half4 frag (Varyings IN) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(IN);
 
-                // Fetch lightmap
-                half4 bakedColorTex = UNITY_SAMPLE_TEX2D(unity_Lightmap, IN.uv0.xy);
-                col.rgb = DecodeLightmap(bakedColorTex);
+                // ===== Base =====
+                half4 baseTex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
+                half3 col = baseTex.rgb;
 
-                // Fetch color texture (main) - keep display unchanged
-                fixed4 tex = tex2D(_MainTex, IN.uv1.xy);
-                col.rgb = tex.rgb * col.rgb;
-                col.a = 1;
+                // ===== Lightmap =====
+                #ifdef LIGHTMAP_ON
+                    half3 baked = SampleLightmap(IN.uvLM, IN.normalWS);
+                    col *= baked;
+                #endif
 
-                // fresnel: compute view direction and dot with normal in world space
+                // ===== Fresnel (fixed version đẹp hơn) =====
                 float3 viewDir = normalize(_WorldSpaceCameraPos - IN.worldPos);
-                float3 N = normalize(IN.worldNormal);
-                float factor = dot(normalize(viewDir), N);
-                float fresnelAmount = _Shininess - factor * _Shininess;
+                float3 N = normalize(IN.normalWS);
 
-                // add fresnel (emission-like) on top of lit result
-                col.rgb += _MyColor.rgb * fresnelAmount;
+                float fresnel = pow(1.0 - saturate(dot(viewDir, N)), _Shininess);
+                col += _MyColor.rgb * fresnel;
 
-                // sample decal texture and add it on top using decal alpha and level, using decal tiling/offset
-                fixed4 decal = tex2D(_AddTex, IN.uvAdd);
-                col.rgb += decal.rgb * decal.a * _AddTexLevel;
+                // ===== Decal =====
+                half4 decal = SAMPLE_TEXTURE2D(_AddTex, sampler_AddTex, IN.uvAdd);
+                col += decal.rgb * decal.a * _AddTexLevel;
 
-        #if USING_FOG
-                col.rgb = lerp(unity_FogColor.rgb, col.rgb, IN.fog);
-        #endif
+                // ===== Fog =====
+                col = MixFog(col, IN.fogFactor);
 
-                return col;
+                return half4(col, baseTex.a);
             }
 
-            ENDCG
+            ENDHLSL
         }
     }
-    FallBack "Diffuse"
+
+    FallBack Off
 }

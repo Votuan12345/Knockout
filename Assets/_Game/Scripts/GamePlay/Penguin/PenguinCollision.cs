@@ -39,7 +39,7 @@ namespace Game.Penguin
                 
                 GameplayManager.Instance.ShowHitEffect(hitPoint, 0.1f).Forget();
                 
-                ApplyCollisionForce(_self, other, contact);
+                //ApplyCollisionForce(_self, other, contact);
             }
             
             if (_self.CompareTag(GameConst.PlayerTag))
@@ -54,28 +54,28 @@ namespace Game.Penguin
             }
         }
         
-        private void ApplyCollisionForce(PenguinController a, PenguinController b, ContactPoint contact)
-        {
-            var rbA = a.Rigidbody;
-            var rbB = b.Rigidbody;
-
-            Vector3 normal = contact.normal;
-
-            // relative velocity
-            Vector3 relativeVel = rbA.velocity - rbB.velocity;
-
-            float velAlongNormal = Vector3.Dot(relativeVel, normal);
-            
-            // multiplier
-            float aFactor = b.OutgoingForceMultiplier * a.IncomingForceMultiplier;
-            float bFactor = a.OutgoingForceMultiplier * b.IncomingForceMultiplier;
-            
-            Vector3 impulseA = -velAlongNormal * normal * (aFactor - 1f);
-            Vector3 impulseB =  velAlongNormal * normal * (bFactor - 1f);
-            
-            GameLogger.Log($"Collision Force: {impulseA} {a.name} vs {impulseB} {b.name}");
-            rbA.velocity += impulseA;
-            rbB.velocity += impulseB;
-        }
+        // private void ApplyCollisionForce(PenguinController a, PenguinController b, ContactPoint contact)
+        // {
+        //     var rbA = a.Rigidbody;
+        //     var rbB = b.Rigidbody;
+        //
+        //     Vector3 normal = contact.normal;
+        //
+        //     // relative velocity
+        //     Vector3 relativeVel = rbA.velocity - rbB.velocity;
+        //
+        //     float velAlongNormal = Vector3.Dot(relativeVel, normal);
+        //     
+        //     // multiplier
+        //     // float aFactor = b.OutgoingForceMultiplier * a.IncomingForceMultiplier;
+        //     // float bFactor = a.OutgoingForceMultiplier * b.IncomingForceMultiplier;
+        //     
+        //     Vector3 impulseA = -velAlongNormal * normal * (aFactor - 1f);
+        //     Vector3 impulseB =  velAlongNormal * normal * (bFactor - 1f);
+        //     
+        //     GameLogger.Log($"Collision Force: {impulseA} {a.name} vs {impulseB} {b.name}");
+        //     rbA.velocity += impulseA;
+        //     rbB.velocity += impulseB;
+        // }
     }
 }

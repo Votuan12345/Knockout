@@ -13,7 +13,6 @@ public class InGameUI : PopupUI
     [SerializeField] private PlayerInputHandler inputHandler;
     [SerializeField] private Button jumpButton;
     [SerializeField] private Button attackButton;
-    [SerializeField] private Button pickupButton;
     [SerializeField] private TextMeshProUGUI countDownText;
     [SerializeField] private TextMeshProUGUI turnTxt;
     [SerializeField] private List<GameObject> characterPhaseListObjects = new List<GameObject>();
@@ -37,7 +36,6 @@ public class InGameUI : PopupUI
     {
         jumpButton.onClick.AddListener(inputHandler.OnJumpButtonClick);
         attackButton.onClick.AddListener(inputHandler.OnAttackButtonClick);
-        pickupButton.onClick.AddListener(inputHandler.OnCollectCardButtonClick);
         
         //pauseButton.onClick.AddListener(() => GameplayUIManager.Instance.PauseUI.Show());
 
@@ -118,11 +116,6 @@ public class InGameUI : PopupUI
         }
         
         isCountingDown = false;
-    }
-
-    public void ShowPickUpUI(bool isShow)
-    {
-        pickupButton.gameObject.SetActive(isShow);
     }
     
     public void RestartUI()

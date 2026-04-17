@@ -13,7 +13,6 @@ public class WinUI : PopupUI
 {
     [SerializeField] private Button homeButton;
     [SerializeField] private Button restartButton;
-    [SerializeField] private Button nextLevelButton;
     [SerializeField] private Button claimButton;
     [SerializeField] private Button claimx2Button;
     [SerializeField] private int rewardCount = 100;
@@ -34,7 +33,6 @@ public class WinUI : PopupUI
         restartButton.onClick.AddListener(OnClickRestartButton);
         claimButton.onClick.AddListener(OnClickClaimButton);
         claimx2Button.onClick.AddListener(OnClickClaimx2Button);
-        nextLevelButton.onClick.AddListener(OnClickNextLevelButton);
         rewardCountText.SetText(ZString.Concat("+", rewardCount));
         
         canvasGroupButton.blocksRaycasts = false;
@@ -55,14 +53,6 @@ public class WinUI : PopupUI
         Time.timeScale = 1;
         Hide();
         GameplayUIManager.Instance.RestartGameUI();
-    }
-    
-    private void OnClickNextLevelButton()
-    {
-        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
-        Time.timeScale = 1;
-        Hide();
-        GameManager.Instance.ShowMapSelect();
     }
 
     private void OnClickClaimButton()

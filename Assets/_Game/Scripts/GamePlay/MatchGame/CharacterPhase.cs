@@ -4,15 +4,15 @@ using UnityEngine;
 
 public class CharacterPhase : MonoBehaviour
 {
-    [SerializeField] private BoosterSpawner boosterSpawner;
+    [SerializeField] private IceSpawner iceSpawner;
     
     public async UniTask Run(CancellationToken token)
     {
-        boosterSpawner.StartSpawning();
+        iceSpawner.StartSpawning();
         
         await GameplayUIManager.Instance.InGameUI.StartCountDown(MatchState.CharacterCountdown, 12f, 0f);
         
-        boosterSpawner.StopAll();
+        iceSpawner.StopAll();
         
         GameplayUIManager.Instance.InGameUI.ShowCharacterPhaseUI(false);
     }

@@ -10,7 +10,8 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     [SerializeField] private ReviveUI reviveUI;
     [SerializeField] private LoseUI loseUI;
     [SerializeField] private WinUI winUI;
-    [SerializeField] private BoosterSelectionUI boosterSelectionUI;
+    [SerializeField] private PowerUpSelectionUI powerUpSelectionUI;
+    [SerializeField] private NotificationController notificationController;
     
     //[SerializeField] private PauseUI pauseUI;
     [SerializeField] private RewardPopupController rewardPopupController;
@@ -32,7 +33,7 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     public LoseUI LoseUI => loseUI;
     public RewardPopupController RewardPopupController => rewardPopupController;
     public TutorialUI TutorialUI => tutorialUI;
-    public BoosterSelectionUI BoosterSelectionUI => boosterSelectionUI;
+    public PowerUpSelectionUI PowerUpSelectionUI => powerUpSelectionUI;
     
     private void Start()
     {
@@ -51,8 +52,8 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
         {
             rewardPopupController.gameObject.SetActive(true);
         }
-        
-        boosterSelectionUI.Init(GameplayManager.Instance.PlayerBoosterInventory);
+
+        powerUpSelectionUI.Init(GameManager.Instance.GetUnlockedCards());
     }
 
     public void RestartGameUI()
@@ -85,4 +86,7 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
                 
         isDisableUI = !isDisableUI;
     }
+    
+    public void ShowNotification(string message, NotificationType type = NotificationType.Normal)
+        => notificationController.Show(message, type);
 }

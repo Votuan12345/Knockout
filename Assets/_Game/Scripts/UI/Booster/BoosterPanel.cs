@@ -40,7 +40,6 @@ public class BoosterPanel : PopupUI
 
         var allCards    = database.GetAll();
         var boosterData = DataManager.Instance.PlayerData.BoosterData;
-        int currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
 
         while (_items.Count < allCards.Count)
             SpawnItem();

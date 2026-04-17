@@ -21,13 +21,13 @@ public class BoosterExecutor : MonoBehaviour
     {
         _context = context;
         this._penguinPlayerController = penguinPlayerController;
-        GameplayUIManager.Instance.BoosterSelectionUI.OnBoosterConfirmed += SetCurrentBooster;
+        GameplayUIManager.Instance.PowerUpSelectionUI.OnBoosterConfirmed += SetCurrentPowerUp;
     }
 
     private void OnDestroy()
     {
         if (GameplayUIManager.Instance == null) return;
-        GameplayUIManager.Instance.BoosterSelectionUI.OnBoosterConfirmed -= SetCurrentBooster;
+        GameplayUIManager.Instance.PowerUpSelectionUI.OnBoosterConfirmed -= SetCurrentPowerUp;
     }
 
     // =============================================
@@ -37,8 +37,8 @@ public class BoosterExecutor : MonoBehaviour
     public bool ApplyBooster()
     {
         if (_isApplied || _boosterCard == null || _boosterCard?.effect == null) return false;
-
-        var player = GameplayManager.Instance.PlayerBoosterInventory;
+        
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_up);
         
         _boosterCard.effect.Apply(_context);
         boosterVFXGameObject.transform.position = _penguinPlayerController.transform.position + Vector3.up * 0.03f;
@@ -46,7 +46,6 @@ public class BoosterExecutor : MonoBehaviour
         
         _isApplied = true;
         
-        player.RemoveCard(_boosterCard);
         GameLogger.Log($"[BoosterExecutor] Applied: {_boosterCard.cardName}, turns: {_boosterCard.turnCount}");
         
         return true;
@@ -65,7 +64,6 @@ public class BoosterExecutor : MonoBehaviour
         }
 
         RemoveCurrentEffect(true);
-        GameplayUIManager.Instance.BoosterSelectionUI.ResetHasUsedBoosterThisMatch();
         return false;
     }
     
@@ -73,11 +71,9 @@ public class BoosterExecutor : MonoBehaviour
     {
         if (!_isApplied) return;
         GameLogger.Log($"[BoosterExecutor] Revive — removing effect: {_boosterCard?.cardName}");
-        GameplayUIManager.Instance.BoosterSelectionUI.ResetHasUsedBoosterThisMatch();
         if (_boosterCard != null)
         {
             DataManager.Instance.PlayerData.AddMoney(_boosterCard.price);
-            GameplayManager.Instance.PlayerBoosterInventory.AddCard(_boosterCard);
         }
 
         RemoveCurrentEffect(false);
@@ -92,7 +88,7 @@ public class BoosterExecutor : MonoBehaviour
     // Internal
     // =============================================
 
-    private void SetCurrentBooster(BoosterCardSO card)
+    private void SetCurrentPowerUp(BoosterCardSO card)
     {
         _isApplied   = false;
         

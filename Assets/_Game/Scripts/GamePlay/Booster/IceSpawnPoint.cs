@@ -2,20 +2,19 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-public class BoosterSpawnPoint : MonoBehaviour
+public class IceSpawnPoint : MonoBehaviour
 {
     private const int RespawnDelayMs = 3000;
-    
-    private BoosterSpawner _spawner;
+
+    private IceSpawner _spawner;
     private bool _isOccupied;
     private bool _isStopped;
-    
     private CancellationTokenSource _respawnCts;
 
     public bool IsOccupied => _isOccupied;
     public bool IsStopped  => _isStopped;
 
-    public void Init(BoosterSpawner spawner)
+    public void Init(IceSpawner spawner)
     {
         _spawner    = spawner;
         _isOccupied = false;
@@ -27,8 +26,7 @@ public class BoosterSpawnPoint : MonoBehaviour
     public void OnPickedUp()
     {
         _isOccupied = false;
-        if (!_isStopped)
-            StartRespawn();
+        if (!_isStopped) StartRespawn();
     }
 
     public void StopRespawn()
@@ -47,7 +45,8 @@ public class BoosterSpawnPoint : MonoBehaviour
     private void StartRespawn()
     {
         CancelRespawn();
-        _respawnCts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+        _respawnCts = CancellationTokenSource
+            .CreateLinkedTokenSource(destroyCancellationToken);
         RespawnAfterDelay(_respawnCts.Token).Forget();
     }
 
@@ -74,7 +73,7 @@ public class BoosterSpawnPoint : MonoBehaviour
 #if UNITY_EDITOR
     private void OnDrawGizmos()
     {
-        Gizmos.color = _isOccupied ? Color.red : Color.blue;
+        Gizmos.color = _isOccupied ? Color.red : Color.cyan;
         Gizmos.DrawWireSphere(transform.position, 0.5f);
     }
 #endif

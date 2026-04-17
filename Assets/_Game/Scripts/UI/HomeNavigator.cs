@@ -5,8 +5,8 @@ public class HomeNavigator : MonoBehaviour
     [SerializeField] private HomeMenuPanel homeMenuPanel;
     [SerializeField] private SkinPanel skinPanel;
     [SerializeField] private SettingsUI settingsUI;
-    //[SerializeField] private MatchmakingUI matchmakingUI;
-    //[SerializeField] private MapSelectUI mapSelectUI;
+    [SerializeField] private MatchmakingUI matchmakingUI;
+    [SerializeField] private MapSelectUI mapSelectUI;
     [SerializeField] private GachaShopUI gachaShopUI;
     [SerializeField] private CameraRender cameraRender;
     [SerializeField] private BoosterPanel boosterPanel;
@@ -18,8 +18,8 @@ public class HomeNavigator : MonoBehaviour
         homeMenuPanel.Init(this);
         skinPanel.Init(this, cameraRender);
         settingsUI.Init(this);
-        //matchmakingUI.Init(this);
-        //mapSelectUI.Init(this);
+        matchmakingUI.Init(this);
+        mapSelectUI.Init(this);
         gachaShopUI.Init(this, cameraRender);
         boosterPanel.Init(this);
         _currentPanel = homeMenuPanel;
@@ -29,19 +29,8 @@ public class HomeNavigator : MonoBehaviour
     public void GoToSkin() => SwitchTo(skinPanel, NavigationMode.HideMenu);
     public void GoToSettings() => SwitchTo(settingsUI, NavigationMode.KeepMenu);
     public void GoToBooster() => SwitchTo(boosterPanel, NavigationMode.HideMenu);
-    //public void GoToMatchmaking() => SwitchTo(matchmakingUI, NavigationMode.KeepMenu);
-    public void GoToMapSelect()
-    {
-        if (_currentPanel != homeMenuPanel)
-        {
-            _currentPanel?.Hide();
-        }
-        
-        GameManager.Instance.ShowMapSelect(onExit: () =>
-        {
-            _currentPanel = homeMenuPanel;
-        });
-    }
+    public void GoToMatchmaking() => SwitchTo(matchmakingUI, NavigationMode.KeepMenu);
+    public void GoToMapSelect() => SwitchTo(mapSelectUI, NavigationMode.KeepMenu);
     
     public void GoToGachaUI() => SwitchTo(gachaShopUI, NavigationMode.HideMenu);
     

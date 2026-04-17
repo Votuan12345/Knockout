@@ -9,6 +9,7 @@ TagManager:
   - Penguin
   - FxTemporaire
   - Wall
+  - Missile
   layers:
   - Default
   - TransparentFX
@@ -25,7 +26,7 @@ TagManager:
   - Platform
   - Jelly
   - Arrow
-  - 
+  - Invisible
   - 
   - 
   - 

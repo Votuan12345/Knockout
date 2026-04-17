@@ -6,7 +6,7 @@ using UnityEngine;
 public class BoosterDatabaseSO : ScriptableObject
 {
     private const int DefaultUnlockCount = 3;
-    private const int LevelsPerUnlock    = 5;
+    private const int WinsPerUnlock = 3;
 
     [SerializeField] private List<BoosterCardSO> allCards = new();
 
@@ -24,9 +24,9 @@ public class BoosterDatabaseSO : ScriptableObject
             if (card == null) continue;
             
             if (i < DefaultUnlockCount)
-                card.unlockAtLevel = 1;
+                card.unlockAfterWins = 0;
             else
-                card.unlockAtLevel = ((i - DefaultUnlockCount) + 1) * LevelsPerUnlock + 1;
+                card.unlockAfterWins = ((i - DefaultUnlockCount) + 1) * WinsPerUnlock;
 
             if (_cardMap.ContainsKey(card.id))
             {
@@ -47,16 +47,15 @@ public class BoosterDatabaseSO : ScriptableObject
 
     public IReadOnlyList<BoosterCardSO> GetAll() => allCards;
     
-    public List<BoosterCardSO> GetUnlockedCards(int currentLevel)
+    public List<BoosterCardSO> GetUnlockedCards(int totalWins)
     {
         if (_cardMap == null) Build();
 
         var result = new List<BoosterCardSO>();
         foreach (var card in allCards)
-        {
-            if (card != null && card.unlockAtLevel <= currentLevel)
+            if (card != null && card.unlockAfterWins <= totalWins)
                 result.Add(card);
-        }
+
         return result;
     }
 
@@ -71,16 +70,16 @@ public class BoosterDatabaseSO : ScriptableObject
         {
             var card = allCards[i];
             if (card == null) continue;
-            
-            string cardName = card.effect.name.EndsWith("Effect") 
-                ? card.effect.name.Substring(0, card.effect.name.Length - "Effect".Length) : card.effect.name;
-            
-            string newName = $"{i+1}_BoosterCard_{cardName.Replace("_", "")}";
-            card.name = newName;
-            card.id = $"BoosterCard_{cardName.Replace("_", "")}";
-            
+
+            string cardName = card.effect != null && card.effect.name.EndsWith("Effect")
+                ? card.effect.name[..^"Effect".Length]
+                : (card.effect != null ? card.effect.name : $"Card{i + 1}");
+
+            string newName = $"{i + 1}_BoosterCard_{cardName.Replace("_", "")}";
+            card.name   = newName;
+            card.id     = $"BoosterCard_{cardName.Replace("_", "")}";
             card.cardName = cardName.Replace("_", " ");
-            
+
             string path = UnityEditor.AssetDatabase.GetAssetPath(card);
             UnityEditor.AssetDatabase.RenameAsset(path, newName);
             UnityEditor.EditorUtility.SetDirty(card);

@@ -8,12 +8,11 @@ using System.Diagnostics;
 public class GameManager : Singleton<GameManager>
 {
     [SerializeField] private bool enableLog = true;
-    [SerializeField] private LevelDatabaseSO levelDatabase;
     [SerializeField] private OutfitDatabaseSO outfitDatabase;
     [SerializeField] private ArrowSkinDatabaseSO arrowSkinDatabase;
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabase;
     [SerializeField] private VibrationManager vibrationManager;
-    [SerializeField] private MapSelectUI mapSelectUI;
+    [SerializeField] private BoosterDatabaseSO boosterDatabase;
     
 #if UNITY_EDITOR
     [SerializeField] private MapId _debugMapId = MapId.IceArena;
@@ -24,8 +23,6 @@ public class GameManager : Singleton<GameManager>
     public MapId CurrentMapId { get; private set; } = MapId.IceArena;
     public PlayerData PlayerData { get; private set; }
     public VibrationManager VibrationManager => vibrationManager;
-    public LevelDatabaseSO LevelDatabase => levelDatabase;
-    public MapSelectUI MapSelectUI => mapSelectUI;
     
     protected override void Awake()
     {
@@ -108,34 +105,9 @@ public class GameManager : Singleton<GameManager>
         PlayerData.AddMoney(value);
         OnCoinChanged?.Invoke(value);
     }
-
-    public int GetPlayerCountByCurrentLevel()
-    {
-        int currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
-        var levelData    = levelDatabase.GetLevel(currentLevel);
-
-        if (levelData == null) return 8;
-        
-        return levelData.playerCount;
-    }
-
-    public Difficulty GetCurrentDifficulty()
-    {
-        int currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
-        var levelData    = levelDatabase.GetLevel(currentLevel);
-        
-        if (levelData == null) return Difficulty.Normal;
-        return levelData.difficulty;
-    }
     
-    public LevelDataSO GetCurrentLevelData()
+    public IReadOnlyList<BoosterCardSO> GetUnlockedCards()
     {
-        int currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
-        return levelDatabase.GetLevel(currentLevel);
-    }
-
-    public void ShowMapSelect(Action onExit = null)
-    {
-        mapSelectUI.Show(onExit);
+        return boosterDatabase.GetUnlockedCards(PlayerData.BoosterData.TotalWins);
     }
 }

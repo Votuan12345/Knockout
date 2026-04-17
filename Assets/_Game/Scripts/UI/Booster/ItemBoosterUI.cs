@@ -41,7 +41,7 @@ public class ItemBoosterUI : MonoBehaviour
         if (lockedGroup   != null) lockedGroup.SetActive(locked);
 
         if (locked && unlockLevelText != null)
-            unlockLevelText.text = ZString.Concat("Unlock\nlevel ", card.unlockAtLevel);
+            unlockLevelText.text = ZString.Concat("Unlock\nWin ", card.unlockAfterWins, " times");
     }
     
 }

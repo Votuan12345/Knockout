@@ -40,15 +40,13 @@ public class MatchGameController : MonoBehaviour
     private int _turnTakeSnapshot = 0;
     
     // npc character Active
-    private readonly List<GameObject> _activeNpcCharacters = new List<GameObject>();
+    //private readonly List<GameObject> _activeNpcCharacters = new List<GameObject>();
     
     // Penguin snapshots
     private IReadOnlyList<PenguinNpcController> _npcs;
     private PenguinPlayerController             _penguinPlayer;
     private PenguinSnapshot[]                   _npcSnapshots;
     private PenguinSnapshot                     _playerSnapshot;
-    
-    private bool _isNextLevel;
     
     public event Action OnTakeSnapshot;
     public event Action OnRevive; // Revive
@@ -67,7 +65,6 @@ public class MatchGameController : MonoBehaviour
     public void Initialize(ArenaController arena, IReadOnlyList<PenguinNpcController> penguinNpcs,
         PenguinPlayerController penguinPlayerController)
     {
-        _isNextLevel = false;
         this._npcs = penguinNpcs;
         this._penguinPlayer = penguinPlayerController;
         _npcSnapshots  = new PenguinSnapshot[penguinNpcs.Count];
@@ -98,21 +95,6 @@ public class MatchGameController : MonoBehaviour
         penguinPlayerController.Init();
 
         playerStartPosition = playerCharacter.transform.position;
-
-        int npcCount = GameManager.Instance.GetPlayerCountByCurrentLevel() - 1;
-        npcCount = Mathf.Clamp(npcCount, 0, npcCharacters.Count);
-        
-        for (int i = 0; i < npcCharacters.Count; i++)
-        {
-            if(i < npcCount)
-            {
-                _activeNpcCharacters.Add(npcCharacters[i]);
-            }
-            else
-            {
-                npcCharacters[i].SetActive(false);
-            }
-        }
     }
 
     private void OnResultChanged(MatchResult result)
@@ -147,13 +129,7 @@ public class MatchGameController : MonoBehaviour
             case MatchResult.PlayerWin:
                 _pendingResult = result;
                 
-                // Update data 
-                if (!_isNextLevel)
-                {
-                    _isNextLevel = true;    
-                    DataManager.Instance.PlayerData.NextLevel();
-                    DataManager.Instance.SyncBoosterOnLevelUp();
-                }
+                DataManager.Instance.OnBoosterWin();
 
                 if (!DataManager.Instance.PlayerData.IsTutorial)
                 {
@@ -175,13 +151,13 @@ public class MatchGameController : MonoBehaviour
     public void SetupBeforeStartGame()
     {
         GameplayManager.Instance.CameraSwitcher.SwitchToCameraCharacter();
-        GameplayUIManager.Instance.BoosterSelectionUI.ResetForNewMatch();
+        GameplayUIManager.Instance.PowerUpSelectionUI.ResetForNewMatch();
 
         boosterExecutor.OnReset();
         
         if(!playerCharacter.activeSelf) playerCharacter.SetActive(true);
 
-        foreach (var npc in _activeNpcCharacters)
+        foreach (var npc in npcCharacters)
         {
             if(!npc.activeSelf) npc.SetActive(true);
         }
@@ -193,13 +169,6 @@ public class MatchGameController : MonoBehaviour
 
     public void StartMatch()
     {
-        if (!_isNextLevel)
-        {
-            var currentLevel = DataManager.Instance.PlayerData.CurrentLevel;
-            GameLogger.Log("Start Level " + currentLevel);
-            FirebaseAnalytics.LogEvent("start_level_" + currentLevel);
-        }
-        
         RunMatchLoop(_cts.Token).Forget();
     }
     
@@ -226,7 +195,7 @@ public class MatchGameController : MonoBehaviour
             playerCharacter.transform.position = playerStartPosition;
         }
         
-        foreach (var npc in _activeNpcCharacters)
+        foreach (var npc in npcCharacters)
         {
             if(npc.activeSelf) npc.SetActive(false);
         }
@@ -304,6 +273,11 @@ public class MatchGameController : MonoBehaviour
         }
         else
         {
+            if (!DataManager.Instance.PlayerData.IsTutorial)
+            {
+                penguinPhaseTutorial.EndTutorial();
+            }
+            
             _pendingResult = MatchResult.PlayerLose;
             _turnCts?.Cancel();
             _cts?.Cancel();

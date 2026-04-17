@@ -20,7 +20,6 @@ public class BoosterCardSO : ScriptableObject
     public Sprite icon;
 
     [Header("Config")]
-    public BoosterRarity rarity;
     public int price;
     public int turnCount = 1;
     
@@ -28,5 +27,5 @@ public class BoosterCardSO : ScriptableObject
     public BoosterEffectSO effect;
 
     [Header("Unlock")]
-    [ReadOnly] public int unlockAtLevel; 
+    [ReadOnly] public int unlockAfterWins; 
 }

@@ -3,90 +3,73 @@ using UnityEngine;
 
 public class RerollSystem
 {
-    private bool _usedFreeReroll;
-    private int  _bonusRerolls; 
-    
-    private readonly HashSet<BoosterCardSO> _shownCards = new();
-
-    public bool CanReroll => !_usedFreeReroll || _bonusRerolls > 0;
+    private readonly HashSet<BoosterCardSO> _shownThisTurn = new();
 
     // =============================================
     // Public API
     // =============================================
-    
-    public void ResetForNewTurn()
-    {
-        _usedFreeReroll = false;
-    }
-    
+
     public void ResetForNewMatch()
     {
-        _usedFreeReroll = false;
-        _bonusRerolls   = 0;
-        _shownCards.Clear();
-    }
-
-    public void AddBonusReroll()
-    {
-        _bonusRerolls++;
-    }
-    
-    public bool TryReroll()
-    {
-        if (_usedFreeReroll)
-        {
-            if (_bonusRerolls <= 0) return false;
-            _bonusRerolls--;
-        }
-        else
-        {
-            _usedFreeReroll = true;
-        }
-        return true;
+        _shownThisTurn.Clear();
     }
     
     public List<BoosterCardSO> GetDisplayCards(
-        IReadOnlyList<BoosterCardSO> inventory,
+        IReadOnlyList<BoosterCardSO> availableCards,
         int displayCount = 3)
     {
-        if (inventory.Count <= displayCount)
+        if (availableCards.Count == 0) return new List<BoosterCardSO>();
+        
+        if (availableCards.Count <= displayCount)
         {
-            var all = new List<BoosterCardSO>(inventory);
+            var all = new List<BoosterCardSO>(availableCards);
             MarkShown(all);
             return all;
         }
-        
-        var freshCards = new List<BoosterCardSO>();
-        var oldCards   = new List<BoosterCardSO>();
 
-        foreach (var card in inventory)
+        var fresh = new List<BoosterCardSO>();
+        var seen  = new List<BoosterCardSO>();
+
+        foreach (var card in availableCards)
         {
-            if (_shownCards.Contains(card)) oldCards.Add(card);
-            else freshCards.Add(card);
+            if (_shownThisTurn.Contains(card)) seen.Add(card);
+            else fresh.Add(card);
         }
 
-        Shuffle(freshCards);
-        Shuffle(oldCards);
+        Shuffle(fresh);
+        Shuffle(seen);
 
         var result = new List<BoosterCardSO>();
         
-        if (freshCards.Count > 0)
-        {
-            result.Add(freshCards[0]);
-            freshCards.RemoveAt(0);
-        }
-        
-        var remaining = new List<BoosterCardSO>(freshCards);
-        remaining.AddRange(oldCards);
-
-        foreach (var card in remaining)
+        foreach (var c in fresh)
         {
             if (result.Count >= displayCount) break;
-            result.Add(card);
+            result.Add(c);
+        }
+        
+        foreach (var c in seen)
+        {
+            if (result.Count >= displayCount) break;
+            result.Add(c);
         }
 
         MarkShown(result);
         return result;
+    }
+    
+    public BoosterCardSO GetReplacementCard(
+        IReadOnlyList<BoosterCardSO> availableCards,
+        List<BoosterCardSO> currentDisplay)
+    {
+        foreach (var card in availableCards)
+        {
+            if (!currentDisplay.Contains(card))
+            {
+                MarkShown(new List<BoosterCardSO> { card });
+                return card;
+            }
+        }
+        return null;
     }
 
     // =============================================
@@ -95,7 +78,7 @@ public class RerollSystem
 
     private void MarkShown(IEnumerable<BoosterCardSO> cards)
     {
-        foreach (var c in cards) _shownCards.Add(c);
+        foreach (var c in cards) _shownThisTurn.Add(c);
     }
 
     private static void Shuffle<T>(List<T> list)

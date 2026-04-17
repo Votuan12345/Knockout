@@ -85,10 +85,7 @@ public class DataManager : Singleton<DataManager>
         
         LoadGachaAdsData();
         
-        PlayerData.BoosterData.SyncWithLevel(
-            boosterDatabaseSO, 
-            PlayerData.CurrentLevel
-        );
+        PlayerData.BoosterData.SyncDefault(boosterDatabaseSO);
         
         InitDefaultEquippedSkin(SkinType.CharacterSkin, outfitDatabaseSO);
         InitDefaultEquippedSkin(SkinType.ArrowSkin, arrowSkinDatabaseSO);
@@ -179,12 +176,10 @@ public class DataManager : Singleton<DataManager>
         return changed;
     }
     
-    public void SyncBoosterOnLevelUp()
+    public List<BoosterCardSO> OnBoosterWin()
     {
-        PlayerData.BoosterData.SyncWithLevel(
-            boosterDatabaseSO, 
-            PlayerData.CurrentLevel
-        );
+        var newCards = PlayerData.BoosterData.OnWin(boosterDatabaseSO);
+        return newCards;
     }
 
     #endregion

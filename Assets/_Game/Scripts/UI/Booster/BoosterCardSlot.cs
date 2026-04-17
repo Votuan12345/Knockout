@@ -13,18 +13,28 @@ public class BoosterCardSlot : MonoBehaviour
     [SerializeField] private TextMeshProUGUI priceTxt;
     [SerializeField] private GameObject      selectedIndicator;
     [SerializeField] private GameObject mask;
+    [SerializeField] private GameObject rewardAdsObject;
+    [SerializeField] private GameObject buyObject;
     
     private BoosterCardSO _card;
     private bool          _isSelected;
 
     public BoosterCardSO Card      => _card;
     public bool          IsSelected => _isSelected;
-
+    
+    public RectTransform RectTransform {get; private set;}
+    
     public event Action<BoosterCardSlot> OnSlotClicked;
 
     private void Awake()
     {
+        RectTransform = GetComponent<RectTransform>();
         button.onClick.AddListener(HandleClick);
+    }
+
+    private void Start()
+    {
+        GameManager.Instance.OnCoinChanged += HandleOnCoinChanged;
     }
 
     // =============================================
@@ -43,6 +53,27 @@ public class BoosterCardSlot : MonoBehaviour
         SetSelected(false);
         SetInteractable(true);
         gameObject.SetActive(true);
+
+        UpdateUI();
+    }
+
+    private void HandleOnCoinChanged(int coin)
+    {
+        UpdateUI();
+    }
+    
+    private void UpdateUI()
+    {
+        if(DataManager.Instance.PlayerData.Money >= Card.price)
+        {
+            if (rewardAdsObject != null) rewardAdsObject.SetActive(false);
+            if (buyObject != null) buyObject.SetActive(true);
+        }
+        else
+        {
+            if (rewardAdsObject != null) rewardAdsObject.SetActive(true);
+            if (buyObject != null) buyObject.SetActive(false);
+        }
     }
 
     public void SetSelected(bool selected)
