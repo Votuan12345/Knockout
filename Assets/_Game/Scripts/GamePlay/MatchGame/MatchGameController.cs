@@ -84,8 +84,8 @@ public class MatchGameController : MonoBehaviour
         
         // Event
         resultChecker.OnResultChanged += OnResultChanged;
-        arenaShrinkSystem.OnShrinkStart += OnShrinkStart;
-        arenaShrinkSystem.OnShrinkEnd += OnShrinkEnd;
+        arena.OnArenaStart += OnArenaStart;
+        arena.OnArenaEnd += OnArenaEnd;
         
         foreach (var penguinNpcController in penguinNpcs)
         {
@@ -394,12 +394,12 @@ public class MatchGameController : MonoBehaviour
 
     #region  Event Callbacks for Arena Shrink System
 
-    private void OnShrinkStart()
+    private void OnArenaStart()
     {
 
     }
 
-    private void OnShrinkEnd()
+    private void OnArenaEnd()
     {
         if (!DataManager.Instance.PlayerData.IsTutorial)
         {
@@ -437,8 +437,8 @@ public class MatchGameController : MonoBehaviour
     private void OnDestroy()
     {
         resultChecker.OnResultChanged -= OnResultChanged;
-        arenaShrinkSystem.OnShrinkStart -= OnShrinkStart;
-        arenaShrinkSystem.OnShrinkEnd -= OnShrinkEnd;
+        arena.OnArenaStart -= OnArenaStart;
+        arena.OnArenaEnd -= OnArenaEnd;
         _cts?.Cancel();
         _cts?.Dispose();
         _turnCts?.Cancel();

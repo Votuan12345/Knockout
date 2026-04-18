@@ -19,9 +19,10 @@ public class WinUI : PopupUI
     [SerializeField] private GameObject rewardCountObject;
     [SerializeField] private TextMeshProUGUI rewardCountText;
     [SerializeField] private CanvasGroup canvasGroupButton;
-    
+    [SerializeField] private NewCardUnlockUI newCardUnlockUI;
+
     private CancellationTokenSource cts;
-    
+
     private void Awake()
     {
         cts = new CancellationTokenSource();
@@ -34,7 +35,7 @@ public class WinUI : PopupUI
         claimButton.onClick.AddListener(OnClickClaimButton);
         claimx2Button.onClick.AddListener(OnClickClaimx2Button);
         rewardCountText.SetText(ZString.Concat("+", rewardCount));
-        
+
         canvasGroupButton.blocksRaycasts = false;
         canvasGroupButton.alpha = 0;
     }
@@ -75,29 +76,29 @@ public class WinUI : PopupUI
         claimButton.gameObject.SetActive(false);
         claimx2Button.gameObject.SetActive(false);
         rewardCountObject.SetActive(false);
-        
+
         canvasGroupButton.DOFade(1, 0.3f)
             .SetEase(Ease.OutSine)
             .SetUpdate(true)
             .SetLink(gameObject)
             .OnComplete(() => canvasGroupButton.blocksRaycasts = true);
-        
+
         GameManager.Instance.ClaimCoin(value);
         //GameplayUIManager.Instance.RewardUI.StartRewardEffect(value);
     }
-    
+
     public override void Show(Action callback = null)
     {
         Time.timeScale = 0;
-        
+
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxVictory);
         rewardCountObject.SetActive(true);
-        
+
         claimButton.gameObject.SetActive(false);
         claimx2Button.gameObject.SetActive(true);
         canvasGroupButton.alpha = 0;
         canvasGroupButton.blocksRaycasts = false;
-        
+
         base.Show(callback);
     }
 
@@ -111,7 +112,7 @@ public class WinUI : PopupUI
     {
         try
         {
-            await UniTask.Delay(2000,  ignoreTimeScale: true, cancellationToken: cts.Token);
+            await UniTask.Delay(2000, ignoreTimeScale: true, cancellationToken: cts.Token);
 
             claimButton.transform.DOKill();
             claimButton.transform.localScale = Vector3.one * 0.1f;
@@ -122,7 +123,44 @@ public class WinUI : PopupUI
                 .SetLink(claimButton.gameObject)
                 .ToUniTask(cancellationToken: cts.Token);
         }
-        catch(OperationCanceledException){}
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private async UniTaskVoid ShowSequence()
+    {
+        try
+        {
+            var database = GameManager.Instance.BoosterDatabase;
+            var nextCard = database.GetNextLockedCard(
+                DataManager.Instance.PlayerData.BoosterData);
+
+            if (nextCard != null)
+            {
+                int totalWins = DataManager.Instance.PlayerData.BoosterData.TotalWins;
+                int winsPerUnlock = database.GetWinsPerUnlock();
+
+                await newCardUnlockUI.ShowNextCardProgress(
+                    nextCard, totalWins, winsPerUnlock, cts.Token);
+            }
+
+            await UniTask.Delay(500, ignoreTimeScale: true, cancellationToken: cts.Token);
+
+            claimButton.transform.DOKill();
+            claimButton.transform.localScale = Vector3.one * 0.1f;
+            claimButton.gameObject.SetActive(true);
+
+            await claimButton.transform
+                .DOScale(Vector3.one, 0.2f)
+                .SetEase(Ease.OutSine)
+                .SetUpdate(true)
+                .SetLink(claimButton.gameObject)
+                .ToUniTask(cancellationToken: cts.Token);
+        }
+        catch (OperationCanceledException)
+        {
+        }
     }
 
     protected override void OnDestroy()

@@ -19,8 +19,7 @@ MonoBehaviour:
     Active: Become invisible; cannot be pushed or
     push others, can only move normally. '
   icon: {fileID: 21300000, guid: ccad4d538cc82174da7229a4cc132168, type: 3}
-  rarity: 0
   price: 15
   turnCount: 1
   effect: {fileID: 11400000, guid: da1fe0a4a0550194796546ae0ee5a8ee, type: 2}
-  unlockAtLevel: 1
+  unlockAfterWins: 0

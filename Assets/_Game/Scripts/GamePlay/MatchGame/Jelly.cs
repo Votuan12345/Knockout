@@ -6,29 +6,35 @@ using UnityEngine;
 
 public class Jelly : MonoBehaviour
 {
-    private const float mutiForce = 2.0f;
-    private const float maxForce = 20f;
+    protected const float mutiForce = 2.0f;
+    protected const float maxForce = 20f;
     
-    private Tween bounceTween;
-    private Vector3 _originalScale;
+    protected Tween bounceTween;
+    protected Vector3 _originalScale;
+    protected bool isAnimate;
     
     public Vector3 OriginalScale => _originalScale;
     
-    private void Awake()
+    protected virtual void Awake()
     {
         _originalScale = transform.localScale;
     }
 
-    private void OnCollisionEnter(Collision collision)
+    protected virtual void Start()
+    {
+        isAnimate = true;
+    }
+
+    protected virtual void OnCollisionEnter(Collision collision)
     {
         if (!collision.gameObject.TryGetComponent<PenguinController>(out var penguin)) return;
         if (!penguin.IsAlive) return;
         
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_bodyCollide);
-        Bounce(penguin, collision);
+        Bounce(penguin, collision, isAnimate);
     }
 
-    private void Bounce(PenguinController penguin, Collision collision)
+    protected virtual void Bounce(PenguinController penguin, Collision collision, bool animate = true)
     {
         var rb = penguin.Rigidbody;
 
@@ -48,11 +54,11 @@ public class Jelly : MonoBehaviour
         
         rb.AddForce(force * bounceDir, ForceMode.Impulse);
 
-        BounceAnimation();
+        if(animate) BounceAnimation();
     }
 
     [Button("Test Animation")]
-    private void BounceAnimation()
+    protected virtual void BounceAnimation()
     {
         bounceTween?.Kill();
         
@@ -63,7 +69,7 @@ public class Jelly : MonoBehaviour
             .SetLink(gameObject);
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         bounceTween?.Kill();
     }

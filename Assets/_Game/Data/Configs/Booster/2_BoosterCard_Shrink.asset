@@ -19,8 +19,7 @@ MonoBehaviour:
     Passive: Reduced hitbox size. +100% incoming
     knockback force.'
   icon: {fileID: 21300000, guid: 6b99a862b03dca64fae34023749e1aea, type: 3}
-  rarity: 0
   price: 10
   turnCount: 1
   effect: {fileID: 11400000, guid: 7a1b4cc295550e8499c38ba5f7ac4913, type: 2}
-  unlockAtLevel: 1
+  unlockAfterWins: 0

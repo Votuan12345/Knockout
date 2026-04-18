@@ -59,6 +59,20 @@ public class BoosterDatabaseSO : ScriptableObject
         return result;
     }
 
+    // Card next unlock
+    public BoosterCardSO GetNextLockedCard(BoosterRuntimeData runtimeData)
+    {
+        foreach (var card in allCards)
+        {
+            if (card != null && !runtimeData.IsUnlocked(card.id))
+                return card;
+        }
+        return null; 
+    }
+    
+    // Moc unlock
+    public int GetWinsPerUnlock() => WinsPerUnlock;
+    
     public int TotalCount => allCards.Count;
 
 #if UNITY_EDITOR

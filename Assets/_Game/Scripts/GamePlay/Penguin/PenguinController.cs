@@ -4,6 +4,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Game.Penguin
 {
@@ -12,20 +13,20 @@ namespace Game.Penguin
     {
         [Header("References")] 
         [SerializeField] protected PenguinForceComponent force;
+        [SerializeField] protected IceCube iceCube;
         
         #region Effect Modifier
         protected float alphaInvimcible = 0.7f;
         
         public bool IsInvincible { get; private set; } = false;
-        public bool IsPhantom { get; private set; } = false;
+        public bool IsFreeze { get; private set; } = false;
         
         public void SetInvincible(bool value) => IsInvincible = value;
-        public void SetPhantom(bool value) => IsPhantom = value;
         
         public void ResetEffectModifiers()
         {
             IsInvincible = false;
-            IsPhantom = false;
+            IsFreeze = false;
         }
 
         public PenguinForceComponent ForceComponent => force;
@@ -55,9 +56,9 @@ namespace Game.Penguin
             if (_rb == null)
             {
                 _rb = GetComponent<Rigidbody>();
+                MassOrigin = _rb.mass;
             }
-
-            MassOrigin = _rb.mass;
+            
             ScaleOrigin = transform.localScale;
         }
 
@@ -71,11 +72,14 @@ namespace Game.Penguin
                 _rb = GetComponent<Rigidbody>();
                 MassOrigin = _rb.mass;
             }
+            
+            var coll = GetComponent<Collider>();
+            if(iceCube != null && coll != null) iceCube.IgnoreCollider(coll);
         }
 
         public virtual void ExecuteAction()
         {
-            if (!IsAlive)
+            if (!IsAlive || IsFreeze)
                 return;
 
             Vector3 direction = transform.forward;
@@ -89,7 +93,7 @@ namespace Game.Penguin
             
             float currentMass = _rb.mass;
             float impulse = force.CurrentForce * (currentMass / MassOrigin);
-
+            
             _rb.AddForce(direction * impulse, ForceMode.Impulse);
         }
 
@@ -398,6 +402,19 @@ namespace Game.Penguin
             }
 
             return fadeMats;
+        }
+
+        #endregion
+
+        #region Freeze
+
+        public void SetFreeze(bool freeze)
+        {
+            if(iceCube != null) iceCube.gameObject.SetActive(freeze);
+            IsFreeze = freeze;
+            
+            if(IsFreeze) EnterTweenMode();
+            else ExitTweenMode();
         }
 
         #endregion

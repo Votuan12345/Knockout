@@ -1,5 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Threading;
+using Coffee.UIEffects;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,7 +19,12 @@ public class BoosterCardSlot : MonoBehaviour
     [SerializeField] private GameObject      selectedIndicator;
     [SerializeField] private GameObject mask;
     [SerializeField] private GameObject rewardAdsObject;
+    [SerializeField] private Sprite selectedSprite;
+    [SerializeField] private Sprite buttonSprite;
+    [SerializeField] private Image buttonImage;
+    [SerializeField] private GameObject selectedObject;
     [SerializeField] private GameObject buyObject;
+    [SerializeField] private List<UIEffect> fadeEffects = new List<UIEffect>();
     
     private BoosterCardSO _card;
     private bool          _isSelected;
@@ -22,10 +32,12 @@ public class BoosterCardSlot : MonoBehaviour
     public BoosterCardSO Card      => _card;
     public bool          IsSelected => _isSelected;
     
+    private Sequence fadeSequence;
+    
     public RectTransform RectTransform {get; private set;}
     
     public event Action<BoosterCardSlot> OnSlotClicked;
-
+    
     private void Awake()
     {
         RectTransform = GetComponent<RectTransform>();
@@ -53,8 +65,19 @@ public class BoosterCardSlot : MonoBehaviour
         SetSelected(false);
         SetInteractable(true);
         gameObject.SetActive(true);
-
+        
         UpdateUI();
+        SetDim(false);
+        
+        foreach (var effect in fadeEffects)
+        {
+            if (effect != null)
+            {
+                var e = effect;
+
+                e.transitionRate = 0f;
+            }
+        }
     }
 
     private void HandleOnCoinChanged(int coin)
@@ -64,15 +87,26 @@ public class BoosterCardSlot : MonoBehaviour
     
     private void UpdateUI()
     {
-        if(DataManager.Instance.PlayerData.Money >= Card.price)
+        if (_isSelected)
         {
             if (rewardAdsObject != null) rewardAdsObject.SetActive(false);
-            if (buyObject != null) buyObject.SetActive(true);
+            if (buyObject != null) buyObject.SetActive(false);
+            if(selectedObject != null) selectedObject.SetActive(true);
         }
         else
         {
-            if (rewardAdsObject != null) rewardAdsObject.SetActive(true);
-            if (buyObject != null) buyObject.SetActive(false);
+            if(DataManager.Instance.PlayerData.Money >= Card.price)
+            {
+                if (rewardAdsObject != null) rewardAdsObject.SetActive(false);
+                if (buyObject != null) buyObject.SetActive(true);
+                if(selectedObject != null) selectedObject.SetActive(false);
+            }
+            else
+            {
+                if (rewardAdsObject != null) rewardAdsObject.SetActive(true);
+                if (buyObject != null) buyObject.SetActive(false);
+                if(selectedObject != null) selectedObject.SetActive(false);
+            }
         }
     }
 
@@ -82,7 +116,11 @@ public class BoosterCardSlot : MonoBehaviour
         if (selectedIndicator != null)
             selectedIndicator.SetActive(selected);
         
+        buttonImage.sprite = selected ? selectedSprite : buttonSprite;
+        UpdateUI();
+        
         GameLogger.Log($"[BoosterCardSlot] SetSelected: {Card.cardName} | Selected: {selected}");
+        
          if(transform.localScale != Vector3.one && !selected)
          {
              transform.DOKill();
@@ -97,6 +135,44 @@ public class BoosterCardSlot : MonoBehaviour
                  .SetEase(Ease.OutSine)
                  .SetLink(gameObject);
          }
+        
+    }
+    
+    public async UniTask ShowFadeEffect(CancellationToken token)
+    {
+        fadeSequence?.Kill();
+
+        button.interactable = false;
+        
+        fadeSequence = DOTween.Sequence()
+            .SetLink(gameObject, LinkBehaviour.KillOnDestroy);
+
+        foreach (var effect in fadeEffects)
+        {
+            if (effect != null && effect.gameObject.activeSelf)
+            {
+                var e = effect;
+
+                e.transitionRate = 0f;
+
+                fadeSequence.Join(
+                    DOTween.To(() => e.transitionRate, x => e.transitionRate = x, 1f, 0.4f)
+                        .SetEase(Ease.OutSine)
+                );
+            }
+        }
+
+        if (fadeSequence.Duration() <= 0f)
+            return;
+
+        try
+        {
+            await fadeSequence.Play().ToUniTask(cancellationToken: token);
+        }
+        catch (OperationCanceledException)
+        {
+
+        }
     }
     
     public void SetDim(bool dim)
@@ -130,4 +206,13 @@ public class BoosterCardSlot : MonoBehaviour
     {
         OnSlotClicked?.Invoke(this);
     }
+    
+    #if UNITY_EDITOR
+    [Button("Find UI Effects")]
+    private void FindUIEffects()
+    {
+        fadeEffects.Clear();
+        fadeEffects.AddRange(GetComponentsInChildren<UIEffect>(true));
+    }
+    #endif
 }

@@ -24,7 +24,7 @@ public class PolarPortalsArena : ArenaController
         portalManager.Init();
     }
 
-    public override async UniTask OnTurnEnd(int turn, CancellationToken token)
+    protected override async UniTask HandleTurnEnd(int turn, CancellationToken token)
     {
         int cycle = turn % 3;
 
@@ -36,8 +36,6 @@ public class PolarPortalsArena : ArenaController
         {
             await _shrink.ShrinkNext(_penguins, token);
         }
-        
-        GameLogger.Log("EndTurn");
     }
 
     // =============================================

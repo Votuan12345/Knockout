@@ -24,6 +24,14 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _Flow1:
+        m_Texture: {fileID: 2800000, guid: 6c6d90e128ec09e40b9f2d730f62f7f5, type: 3}
+        m_Scale: {x: 0.01, y: 5}
+        m_Offset: {x: 0, y: 0}
+    - _Flow2:
+        m_Texture: {fileID: 2800000, guid: fa8769827c8716f4a8158cf6fc4d98ca, type: 3}
+        m_Scale: {x: 0.01, y: 7}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 6fc15e6e8bc680c48b728be84df40abb, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -42,6 +50,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Depth: 1
+    - _Distortion: 0.3
     - _Emission: 3
     - _QueueControl: 0
     - _QueueOffset: 0

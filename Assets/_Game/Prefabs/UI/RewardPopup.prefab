@@ -267,8 +267,7 @@ MonoBehaviour:
   rect: {fileID: 1414448470747170559}
   moveY: 100
   duration: 1
-  popScale: 1.2
-  delay: 0.25
+  delay: 0.5
 --- !u!225 &4737968697396566286
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -279,5 +278,5 @@ CanvasGroup:
   m_Enabled: 1
   m_Alpha: 1
   m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0

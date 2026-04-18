@@ -104,12 +104,6 @@ public class PlayerData
     {
         money = Mathf.Clamp(money - value, 0, int.MaxValue);
     }
-
-    // public void NextLevel()
-    // {
-    //     // set current level to at least 1 before incrementing
-    //     currentLevel = Mathf.Max(currentLevel, 1);
-    //     currentLevel++;
-    // }
+    
 }
 

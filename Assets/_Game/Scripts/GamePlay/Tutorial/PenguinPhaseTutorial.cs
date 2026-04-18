@@ -46,7 +46,7 @@ public class PenguinPhaseTutorial : MonoBehaviour
             
         boosterSelectionUI.Show();
         tutorialUI.ShowBoosterObject(true);
-        boosterSelectionUI.OnBoosterConfirmed += HandleBoosterConfirmed;
+        boosterSelectionUI.OnClickCard += HandleClickCard;
             
         await UniTask.WaitUntil(
             () => boosterConfirmed,
@@ -54,7 +54,7 @@ public class PenguinPhaseTutorial : MonoBehaviour
         );
             
         tutorialUI.ShowBoosterObject(false);
-        boosterSelectionUI.OnBoosterConfirmed -= HandleBoosterConfirmed;
+        boosterSelectionUI.OnClickCard -= HandleClickCard;
         
         // ── Transition: Briefly play PlanUI (0.5s) then pause ──────────
         GameplayUIManager.Instance.InGameUI.ShowPlanUI(true);
@@ -125,7 +125,7 @@ public class PenguinPhaseTutorial : MonoBehaviour
         GameplayUIManager.Instance.TutorialUI.HideAll();
     }
 
-    private void HandleBoosterConfirmed(BoosterCardSO boosterCard)
+    private void HandleClickCard(BoosterCardSO boosterCard)
     {
         boosterConfirmed = true;
     }

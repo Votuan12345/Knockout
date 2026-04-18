@@ -2,7 +2,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Game/Booster/Effect/Shrink", fileName = "ShrinkEffect")]
+[CreateAssetMenu(menuName = "Game/Booster/Effects/Shrink", fileName = "ShrinkEffect")]
 public class ShrinkSO : BoosterEffectSO
 {
     [Header("Config")]
@@ -20,6 +20,11 @@ public class ShrinkSO : BoosterEffectSO
         player.SetSizeMultiplier(scaleMultiplier);
 
         GameLogger.Log("[Shrink] Applied");
+    }
+
+    public override void OnTurnActive(BoosterContext context)
+    {
+        
     }
 
     public override void OnRemove(BoosterContext context, bool animated)

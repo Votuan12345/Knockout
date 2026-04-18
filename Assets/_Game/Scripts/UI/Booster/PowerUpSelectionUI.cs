@@ -9,128 +9,256 @@ using UnityEngine.UI;
 public class PowerUpSelectionUI : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private GameObject        panelRoot;
-    [SerializeField] private RectTransform     cardsContainer;
-    [SerializeField] private List<BoosterCardSlot> slots;       
+    [SerializeField] private GameObject            panelRoot;
+    [SerializeField] private RectTransform         cardsContainer;
+    [SerializeField] private List<BoosterCardSlot> slots;
+    [SerializeField] private Button                rerollButton;
+    [SerializeField] private Button                rerollAdsButton;
+    [SerializeField] private GameObject            rerollUsedIndicator;
 
-    [Header("Slide Animation")]
+    [Header("Panel Slide")]
     [SerializeField] private float slideOffscreenX = -650f;
     [SerializeField] private float slideInDuration  = 0.35f;
     [SerializeField] private float slideOutDuration = 0.3f;
 
-    [Header("Card Use Animation")]
-    [SerializeField] private float cardScaleDuration  = 0.25f;
-    [SerializeField] private float cardFadeDuration   = 0.3f;
-
     // Runtime
-    private IReadOnlyList<BoosterCardSO> _availableCards; 
-    private readonly RerollSystem        _reroll = new();
+    private IReadOnlyList<BoosterCardSO> _allUnlocked;
+    private readonly RerollSystem        _reroll       = new();
     private List<BoosterCardSO>          _currentDisplay = new();
+    
+    private BoosterCardSlot _selectedSlot;
 
     private CancellationTokenSource _animCts;
 
-    public event Action<BoosterCardSO> OnBoosterConfirmed;
+    public event Action<BoosterCardSO> OnClickCard;
 
     // =============================================
     // Init
     // =============================================
 
-    public void Init(IReadOnlyList<BoosterCardSO> availableCards)
+    public void Init(IReadOnlyList<BoosterCardSO> allUnlocked)
     {
-        _availableCards = availableCards;
+        _allUnlocked = allUnlocked;
+
+        rerollButton.onClick.AddListener(OnRerollClicked);
+        if (rerollAdsButton != null)
+            rerollAdsButton.onClick.AddListener(OnRerollAdsClicked);
 
         foreach (var slot in slots)
             slot.OnSlotClicked += OnSlotClicked;
 
         panelRoot.SetActive(false);
-        cardsContainer.anchoredPosition = new Vector2(slideOffscreenX, cardsContainer.anchoredPosition.y);
+        ResetContainerPosition();
     }
 
     public void ResetForNewMatch()
     {
         _reroll.ResetForNewMatch();
+        _selectedSlot = null;
         StopAnim();
         panelRoot.SetActive(false);
-        cardsContainer.anchoredPosition = new Vector2(slideOffscreenX, cardsContainer.anchoredPosition.y);
+        ResetContainerPosition();
     }
 
     // =============================================
-    // Show / Hide
+    // Show — gọi từ PlanningPhase
     // =============================================
-    
+
     public void Show()
     {
-        if (_availableCards == null || _availableCards.Count == 0) return;
+        if (_allUnlocked == null || _allUnlocked.Count == 0) return;
 
+        _reroll.ResetForNewTurn();
+        _selectedSlot = null;
+        
         RefreshAllSlots();
+        UpdateRerollState();
+        SetRerollInteractable(true);
+        SetSlotsInteractable(true);
+        
         panelRoot.SetActive(true);
-        SlideIn().Forget();
+        SlideIn(destroyCancellationToken).Forget();
     }
     
-    public async UniTask HideAsync(CancellationToken token)
+    public async UniTask ApplyAndHideAsync(CancellationToken token)
     {
+        SetSlotsInteractable(false);
+        SetRerollInteractable(false);
+        
+        if (_selectedSlot != null)
+        {
+            var card = _selectedSlot.Card;
+            _reroll.MarkUsed(card);
+            
+            await _selectedSlot.ShowFadeEffect(token);
+            await UniTask.Delay(250, cancellationToken: token);
+            
+            _selectedSlot = null;
+        }
+        
         await SlideOut(token);
         panelRoot.SetActive(false);
+        ResetContainerPosition();
+        
+        SetSlotsInteractable(true);
+        SetRerollInteractable(true);
     }
 
     public void HideImmediate()
     {
         StopAnim();
+        _selectedSlot = null;
         panelRoot.SetActive(false);
-        cardsContainer.anchoredPosition = new Vector2(slideOffscreenX, cardsContainer.anchoredPosition.y);
+        ResetContainerPosition();
     }
-
-    // =============================================
-    // Slot Click
-    // =============================================
+    
 
     private void OnSlotClicked(BoosterCardSlot clickedSlot)
     {
-        var card = clickedSlot.Card;
-        if (card == null) return;
-        
-        bool hasEnoughMoney = DataManager.Instance.PlayerData.Money >= card.price;
+        if (_selectedSlot == clickedSlot)
+        {
+            _selectedSlot = null;
+            RefreshSlotVisuals();
+            OnClickCard?.Invoke(null);
+            return;
+        }
+
+        bool hasEnoughMoney =
+            DataManager.Instance.PlayerData.Money >= clickedSlot.Card.price;
 
         if (!hasEnoughMoney)
         {
             if (ManagerAds.ins == null)
-                HandleCardUsed(clickedSlot);
+                SelectSlot(clickedSlot);
             else
-                ManagerAds.ins.ShowRewarded(_ => HandleCardUsed(clickedSlot), "REWARD_BOOSTER");
+                ManagerAds.ins.ShowRewarded((x) =>
+                {
+                    SelectSlot(clickedSlot);
+                    OnClickCard?.Invoke(clickedSlot.Card);
+                }, "REWARD_BOOSTER");
             return;
         }
 
-        HandleCardUsed(clickedSlot);
+        SelectSlot(clickedSlot);
+        OnClickCard?.Invoke(clickedSlot.Card);
     }
 
-    // Edit: cơ chế sai
-    private void HandleCardUsed(BoosterCardSlot slot)
+    private void SelectSlot(BoosterCardSlot slot)
     {
-        var card = slot.Card;
-        GameManager.Instance.SpendMoney(card.price);
+        _selectedSlot = slot;
         AudioManager.Instance.PlaySFX(AudioManager.Instance.buySFx);
-        
-        OnBoosterConfirmed?.Invoke(card);
-        
-        _currentDisplay.Remove(card);
-        
-        PlayCardUsedAndReplace(slot).Forget();
+        RefreshSlotVisuals();
+    }
+    
+
+    private void OnRerollClicked()
+    {
+        if (!_reroll.CanReroll) return;
+        if (!_reroll.TryReroll()) return;
+
+        DoReroll(destroyCancellationToken).Forget();
     }
 
-    // =============================================
-    // Animation
-    // =============================================
-
-    private async UniTask SlideIn()
+    private void OnRerollAdsClicked()
     {
-        StopAnim();
-        _animCts = new CancellationTokenSource();
+        if (ManagerAds.ins == null)
+        {
+            _reroll.AddBonusReroll();
+            OnRerollClicked();
+        }
+        else
+        {
+            ManagerAds.ins.ShowRewarded(_ =>
+            {
+                _reroll.AddBonusReroll();
+                OnRerollClicked();
+            }, "REWARD_REROLL");
+        }
+    }
 
-        cardsContainer.anchoredPosition = new Vector2(slideOffscreenX, cardsContainer.anchoredPosition.y);
+    private async UniTaskVoid DoReroll(CancellationToken token)
+    {
+        SetSlotsInteractable(false);
+        SetRerollInteractable(false);
+        
+        await cardsContainer
+            .DOAnchorPosX(slideOffscreenX, slideOutDuration)
+            .SetEase(Ease.InQuart)
+            .WithCancellation(token);
+        
+        _selectedSlot = null;
+        RefreshAllSlots();
+        UpdateRerollState();
+        
+        cardsContainer.anchoredPosition =
+            new Vector2(-slideOffscreenX, cardsContainer.anchoredPosition.y);
+        
         await cardsContainer
             .DOAnchorPosX(0f, slideInDuration)
             .SetEase(Ease.OutQuart)
-            .WithCancellation(_animCts.Token);
+            .WithCancellation(token);
+
+        SetSlotsInteractable(true);
+        SetRerollInteractable(true);
+    }
+
+    // =============================================
+    // Display
+    // =============================================
+
+    private void RefreshAllSlots()
+    {
+        _currentDisplay = _reroll.GetDisplayCards(_allUnlocked);
+
+        for (int i = 0; i < slots.Count; i++)
+        {
+            if (i < _currentDisplay.Count)
+                slots[i].Setup(_currentDisplay[i]);
+            else
+                slots[i].Hide();
+        }
+    }
+
+    private void RefreshSlotVisuals()
+    {
+        foreach (var slot in slots)
+        {
+            if (!slot.gameObject.activeSelf) continue;
+            
+            bool isSelected  = slot == _selectedSlot;
+            bool shouldDim   = _selectedSlot != null && !isSelected;
+            
+            slot.SetSelected(isSelected);
+            slot.SetDim(shouldDim);
+        }
+    }
+
+    private void UpdateRerollState()
+    {
+        bool canFree = _reroll.CanReroll;
+        rerollButton.gameObject.SetActive(canFree);
+        if (rerollUsedIndicator != null)
+            rerollUsedIndicator.SetActive(!canFree);
+        if (rerollAdsButton != null)
+            rerollAdsButton.gameObject.SetActive(!canFree);
+    }
+
+    // =============================================
+    // Animation helpers
+    // =============================================
+
+    private async UniTaskVoid SlideIn(CancellationToken token)
+    {
+        StopAnim();
+        _animCts = new CancellationTokenSource();
+        var linked = CancellationTokenSource
+            .CreateLinkedTokenSource(token, _animCts.Token);
+
+        ResetContainerPosition();
+        await cardsContainer
+            .DOAnchorPosX(0f, slideInDuration)
+            .SetEase(Ease.OutQuart)
+            .WithCancellation(linked.Token);
     }
 
     private async UniTask SlideOut(CancellationToken token)
@@ -144,63 +272,6 @@ public class PowerUpSelectionUI : MonoBehaviour
             .DOAnchorPosX(slideOffscreenX, slideOutDuration)
             .SetEase(Ease.InQuart)
             .WithCancellation(linked.Token);
-
-        cardsContainer.anchoredPosition = new Vector2(slideOffscreenX, cardsContainer.anchoredPosition.y);
-    }
-
-    /// <summary>
-    /// Thẻ được dùng: scale lên + fade out → slot hiện thẻ mới slide vào.
-    /// </summary>
-    private async UniTaskVoid PlayCardUsedAndReplace(BoosterCardSlot slot)
-    {
-        // Disable click trong lúc animate
-        SetSlotsInteractable(false);
-
-        var slotRect = slot.RectTransform;
-
-        // Scale lên + phát sáng (glow qua slot selectedIndicator)
-        slot.SetSelected(true);
-        await slotRect
-            .DOScale(1.25f, cardScaleDuration)
-            .SetEase(Ease.OutBack)
-            .ToUniTask(cancellationToken: destroyCancellationToken);
-
-        // Fade out
-        var cg = slot.GetComponent<CanvasGroup>();
-        if (cg == null) cg = slot.gameObject.AddComponent<CanvasGroup>();
-
-        await cg
-            .DOFade(0f, cardFadeDuration)
-            .SetEase(Ease.InQuad)
-            .ToUniTask(cancellationToken: destroyCancellationToken);
-
-        // Reset slot visual
-        slotRect.localScale = Vector3.one;
-        cg.alpha = 1f;
-        slot.SetSelected(false);
-
-        // Tìm thẻ thay thế
-        var replacement = _reroll.GetReplacementCard(_availableCards, _currentDisplay);
-
-        if (replacement != null)
-        {
-            _currentDisplay.Add(replacement);
-            slot.Setup(replacement);
-
-            // Slide thẻ mới vào từ dưới
-            slotRect.anchoredPosition += Vector2.down * 80f;
-            await slotRect
-                .DOAnchorPosY(slotRect.anchoredPosition.y + 80f, 0.25f)
-                .SetEase(Ease.OutCubic)
-                .ToUniTask(cancellationToken: destroyCancellationToken);
-        }
-        else
-        {
-            // Không còn thẻ thay thế → ẩn slot
-            slot.Hide();
-        }
-
-        SetSlotsInteractable(true);
     }
 
     private void StopAnim()
@@ -211,31 +282,25 @@ public class PowerUpSelectionUI : MonoBehaviour
         _animCts = null;
     }
 
-    // =============================================
-    // Display Logic
-    // =============================================
-
-    private void RefreshAllSlots()
+    private void ResetContainerPosition()
     {
-        _currentDisplay = _reroll.GetDisplayCards(_availableCards);
-
-        for (int i = 0; i < slots.Count; i++)
-        {
-            if (i < _currentDisplay.Count)
-                slots[i].Setup(_currentDisplay[i]);
-            else
-                slots[i].Hide();
-        }
+        cardsContainer.anchoredPosition =
+            new Vector2(slideOffscreenX, cardsContainer.anchoredPosition.y);
     }
 
-    private void SetSlotsInteractable(bool interactable)
+    private void SetSlotsInteractable(bool v)
     {
-        foreach (var slot in slots)
-            slot.SetInteractable(interactable);
+        foreach (var slot in slots) slot.SetInteractable(v);
     }
 
-    private void OnDestroy()
+    private void SetRerollInteractable(bool v)
     {
-        StopAnim();
+        if (rerollButton.gameObject.activeSelf)   rerollButton.interactable   = v;
+        if (rerollAdsButton != null &&
+            rerollAdsButton.gameObject.activeSelf) rerollAdsButton.interactable = v;
     }
+
+    private void OnDestroy() => StopAnim();
+
+    private void OnDiable() => StopAnim();
 }

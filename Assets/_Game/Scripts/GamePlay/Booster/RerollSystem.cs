@@ -4,33 +4,76 @@ using UnityEngine;
 public class RerollSystem
 {
     private readonly HashSet<BoosterCardSO> _shownThisTurn = new();
+    private readonly HashSet<BoosterCardSO> _usedThisTurn  = new();
+
+    private bool _usedFreeReroll;
+    private int  _bonusRerolls;
+
+    public bool CanReroll => !_usedFreeReroll || _bonusRerolls > 0;
 
     // =============================================
-    // Public API
+    // Reset
     // =============================================
+
+    public void ResetForNewTurn()
+    {
+        _usedFreeReroll = false;
+        _shownThisTurn.Clear();
+        _usedThisTurn.Clear();
+    }
 
     public void ResetForNewMatch()
     {
+        _usedFreeReroll = false;
+        _bonusRerolls   = 0;
         _shownThisTurn.Clear();
+        _usedThisTurn.Clear();
     }
+
+    // =============================================
+    // Reroll
+    // =============================================
+
+    public bool TryReroll()
+    {
+        if (_usedFreeReroll)
+        {
+            if (_bonusRerolls <= 0) return false;
+            _bonusRerolls--;
+        }
+        else
+        {
+            _usedFreeReroll = true;
+        }
+        
+        _shownThisTurn.Clear();
+        return true;
+    }
+
+    public void AddBonusReroll() => _bonusRerolls++;
+
+    // =============================================
+    // Get Cards
+    // =============================================
     
     public List<BoosterCardSO> GetDisplayCards(
-        IReadOnlyList<BoosterCardSO> availableCards,
+        IReadOnlyList<BoosterCardSO> allUnlocked,
         int displayCount = 3)
     {
-        if (availableCards.Count == 0) return new List<BoosterCardSO>();
+        var validPool = BuildValidPool(allUnlocked);
+
+        if (validPool.Count == 0) return new List<BoosterCardSO>();
         
-        if (availableCards.Count <= displayCount)
+        if (validPool.Count <= displayCount)
         {
-            var all = new List<BoosterCardSO>(availableCards);
-            MarkShown(all);
-            return all;
+            MarkShown(validPool);
+            return new List<BoosterCardSO>(validPool);
         }
 
-        var fresh = new List<BoosterCardSO>();
-        var seen  = new List<BoosterCardSO>();
+        var fresh = new List<BoosterCardSO>(); 
+        var seen  = new List<BoosterCardSO>(); 
 
-        foreach (var card in availableCards)
+        foreach (var card in validPool)
         {
             if (_shownThisTurn.Contains(card)) seen.Add(card);
             else fresh.Add(card);
@@ -41,40 +84,44 @@ public class RerollSystem
 
         var result = new List<BoosterCardSO>();
         
-        foreach (var c in fresh)
+        if (fresh.Count > 0)
         {
-            if (result.Count >= displayCount) break;
-            result.Add(c);
+            result.Add(fresh[0]);
+            fresh.RemoveAt(0);
         }
         
-        foreach (var c in seen)
+        var remaining = new List<BoosterCardSO>(fresh);
+        remaining.AddRange(seen);
+
+        foreach (var card in remaining)
         {
             if (result.Count >= displayCount) break;
-            result.Add(c);
+            result.Add(card);
         }
 
         MarkShown(result);
         return result;
     }
     
-    public BoosterCardSO GetReplacementCard(
-        IReadOnlyList<BoosterCardSO> availableCards,
-        List<BoosterCardSO> currentDisplay)
+    public void MarkUsed(BoosterCardSO card)
     {
-        foreach (var card in availableCards)
-        {
-            if (!currentDisplay.Contains(card))
-            {
-                MarkShown(new List<BoosterCardSO> { card });
-                return card;
-            }
-        }
-        return null;
+        if (card != null) _usedThisTurn.Add(card);
     }
 
     // =============================================
     // Internal
     // =============================================
+
+    private List<BoosterCardSO> BuildValidPool(IReadOnlyList<BoosterCardSO> allUnlocked)
+    {
+        var pool = new List<BoosterCardSO>();
+        foreach (var card in allUnlocked)
+        {
+            if (!_usedThisTurn.Contains(card))
+                pool.Add(card);
+        }
+        return pool;
+    }
 
     private void MarkShown(IEnumerable<BoosterCardSO> cards)
     {

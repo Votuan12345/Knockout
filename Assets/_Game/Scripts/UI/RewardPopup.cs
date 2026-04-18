@@ -15,7 +15,7 @@ public class RewardPopup : MonoBehaviour
     [Header("Anim Settings")]
     [SerializeField] private float moveY = 100f;
     [SerializeField] private float duration = 1f;
-    [SerializeField] private float delay = 0.25f;
+    [SerializeField] private float delay = 0.5f;
     
     private Sequence _seq;
 

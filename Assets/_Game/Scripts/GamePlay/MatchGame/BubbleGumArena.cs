@@ -28,7 +28,7 @@ public class BubbleGumArena : ArenaController
         jellySpawner.Init(matchGameController, _penguins);
     }
 
-    public override async UniTask OnTurnEnd(int turn, CancellationToken token)
+    protected override async UniTask HandleTurnEnd(int turn, CancellationToken token)
     {
         await jellySpawner.HideAll(token);
 

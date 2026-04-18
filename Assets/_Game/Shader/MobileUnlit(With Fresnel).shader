@@ -1,143 +1,128 @@
-Shader "Custom/URP_Unlit_Fresnel_Clean"
-{
-    Properties
-    {
+Shader "Custom/URP_MobileUnlitWithFresnel" {
+    Properties {
         _MainTex ("Base (RGB)", 2D) = "white" {}
-        _Shininess ("Shininess", Range (0.1, 8)) = 2
-        _MyColor ("Fresnel Color", Color) = (0.2,0.9,1,1)
+        _Shininess ("Shininess", Range (0, 3)) = 0
+        _MyColor ("Shine Color", Color) = (0.21176,0.898,1,0.6156)
         _AddTex ("Decal (RGB)", 2D) = "black" {}
         _AddTexLevel ("Decal Level", Range(0, 1)) = 0
     }
 
-    SubShader
-    {
-        Tags
-        {
+    SubShader {
+        Tags { 
+            "RenderType"="Opaque" 
             "RenderPipeline"="UniversalPipeline"
-            "RenderType"="Opaque"
             "Queue"="Geometry"
         }
+        LOD 100
 
-        Pass
-        {
-            Name "ForwardUnlit"
-            Tags { "LightMode"="UniversalForward" }
+        Pass {
+            Name "ForwardLit"
+            Tags { "LightMode" = "UniversalForward" }
 
             HLSLPROGRAM
-
             #pragma vertex vert
             #pragma fragment frag
-
-            // ===== KEYWORDS =====
+            
+            // Hỗ trợ Fog và Lightmap trong URP
             #pragma multi_compile_fog
+            #pragma multi_compile _ SCREEN_SPACE_OCCLUSION
             #pragma multi_compile _ LIGHTMAP_ON
             #pragma multi_compile_instancing
 
-            // ===== INCLUDES =====
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
-            // ===== TEXTURES =====
-            TEXTURE2D(_MainTex);
-            SAMPLER(sampler_MainTex);
-
-            TEXTURE2D(_AddTex);
-            SAMPLER(sampler_AddTex);
-
-            float4 _MainTex_ST;
-            float4 _AddTex_ST;
-
-            float _Shininess;
-            float4 _MyColor;
-            float _AddTexLevel;
-
-            // ===== STRUCTS =====
-            struct Attributes
-            {
-                float4 positionOS : POSITION;
-                float3 normalOS   : NORMAL;
-                float2 uv         : TEXCOORD0;
-                float2 uvLM       : TEXCOORD1;
-
+            struct Attributes {
+                float4 positionOS   : POSITION;
+                float3 normalOS     : NORMAL;
+                float2 uv           : TEXCOORD0;
+                float2 staticLightmapUV : TEXCOORD1;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
-            struct Varyings
-            {
-                float4 positionHCS : SV_POSITION;
-                float2 uv          : TEXCOORD0;
-                float2 uvAdd       : TEXCOORD1;
-                float2 uvLM        : TEXCOORD2;
-                float3 worldPos    : TEXCOORD3;
-                float3 normalWS    : TEXCOORD4;
-                float  fogFactor   : TEXCOORD5;
-
+            struct Varyings {
+                float4 positionCS   : SV_POSITION;
+                float2 uvMain       : TEXCOORD0;
+                float2 uvAdd        : TEXCOORD1;
+                float3 worldNormal  : TEXCOORD3;
+                float3 worldPos     : TEXCOORD4;
+                float2 lightmapUV   : TEXCOORD5;
+                half fogFactor      : TEXCOORD6;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            // ===== VERTEX =====
-            Varyings vert (Attributes IN)
-            {
-                Varyings OUT;
+            CBUFFER_START(UnityPerMaterial)
+                float4 _MainTex_ST;
+                float4 _AddTex_ST;
+                half4 _MyColor;
+                half _Shininess;
+                half _AddTexLevel;
+            CBUFFER_END
 
-                UNITY_SETUP_INSTANCE_ID(IN);
-                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(OUT);
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
+            TEXTURE2D(_AddTex);
+            SAMPLER(sampler_AddTex);
 
-                OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
+            Varyings vert(Attributes input) {
+                Varyings output = (Varyings)0;
 
-                OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
-                OUT.uvAdd = TRANSFORM_TEX(IN.uv, _AddTex);
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
 
+                VertexPositionInputs vertexInput = GetVertexPositionInputs(input.positionOS.xyz);
+                VertexNormalInputs normalInput = GetVertexNormalInputs(input.normalOS);
+
+                output.positionCS = vertexInput.positionCS;
+                output.worldPos = vertexInput.positionWS;
+                output.worldNormal = normalInput.normalWS;
+
+                output.uvMain = input.uv * _MainTex_ST.xy + _MainTex_ST.zw;
+                output.uvAdd = input.uv * _AddTex_ST.xy + _AddTex_ST.zw;
+                
+                // Xử lý Lightmap UV
                 #ifdef LIGHTMAP_ON
-                    OUT.uvLM = IN.uvLM * unity_LightmapST.xy + unity_LightmapST.zw;
-                #else
-                    OUT.uvLM = 0;
+                    output.lightmapUV = input.staticLightmapUV * unity_LightmapST.xy + unity_LightmapST.zw;
                 #endif
 
-                OUT.worldPos = TransformObjectToWorld(IN.positionOS.xyz);
-                OUT.normalWS = TransformObjectToWorldNormal(IN.normalOS);
+                output.fogFactor = ComputeFogFactor(vertexInput.positionCS.z);
 
-                OUT.fogFactor = ComputeFogFactor(OUT.positionHCS.z);
-
-                return OUT;
+                return output;
             }
 
-            // ===== FRAGMENT =====
-            half4 frag (Varyings IN) : SV_Target
-            {
-                UNITY_SETUP_INSTANCE_ID(IN);
+            half4 frag(Varyings input) : SV_Target {
+                UNITY_SETUP_INSTANCE_ID(input);
 
-                // ===== Base =====
-                half4 baseTex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
-                half3 col = baseTex.rgb;
+                // 1. Sample Main Texture
+                half4 texColor = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uvMain);
+                half3 finalColor = texColor.rgb;
 
-                // ===== Lightmap =====
+                // 2. Xử lý Lightmap (Thay thế cho Pass VertexLM cũ)
                 #ifdef LIGHTMAP_ON
-                    half3 baked = SampleLightmap(IN.uvLM, IN.normalWS);
-                    col *= baked;
+                    half3 bakedIllumination = SampleLightmap(input.lightmapUV, input.worldNormal);
+                    finalColor *= bakedIllumination;
                 #endif
 
-                // ===== Fresnel (fixed version đẹp hơn) =====
-                float3 viewDir = normalize(_WorldSpaceCameraPos - IN.worldPos);
-                float3 N = normalize(IN.normalWS);
+                // 3. Fresnel (Shine effect)
+                float3 viewDir = normalize(GetWorldSpaceViewDir(input.worldPos));
+                float3 N = normalize(input.worldNormal);
+                half fresnelFactor = saturate(dot(viewDir, N));
+                half fresnelAmount = _Shininess * (1.0 - fresnelFactor);
+                finalColor += _MyColor.rgb * fresnelAmount;
 
-                float fresnel = pow(1.0 - saturate(dot(viewDir, N)), _Shininess);
-                col += _MyColor.rgb * fresnel;
+                // 4. Decal Texture
+                half4 decal = SAMPLE_TEXTURE2D(_AddTex, sampler_AddTex, input.uvAdd);
+                finalColor += decal.rgb * decal.a * _AddTexLevel;
 
-                // ===== Decal =====
-                half4 decal = SAMPLE_TEXTURE2D(_AddTex, sampler_AddTex, IN.uvAdd);
-                col += decal.rgb * decal.a * _AddTexLevel;
+                // 5. Fog
+                finalColor = MixFog(finalColor, input.fogFactor);
 
-                // ===== Fog =====
-                col = MixFog(col, IN.fogFactor);
-
-                return half4(col, baseTex.a);
+                return half4(finalColor, texColor.a);
             }
-
             ENDHLSL
         }
     }
-
-    FallBack Off
+    FallBack "Hidden/Universal Render Pipeline/FallbackError"
 }

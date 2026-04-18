@@ -22,7 +22,7 @@ public class IceArena : ArenaController
         _shrink.Init(platformGroup, _strategy);
     }
 
-    public override async UniTask OnTurnEnd(int turn, CancellationToken token)
+    protected override async UniTask HandleTurnEnd(int turn, CancellationToken token)
     {
         await _shrink.ShrinkNext(_penguins, token);
     }

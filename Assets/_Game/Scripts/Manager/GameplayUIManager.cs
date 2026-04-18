@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Cysharp.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,6 +23,7 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     [SerializeField] private Button disableUI;
     [SerializeField] private List<GameObject> marketingObjects;
     [SerializeField] private TutorialUI tutorialUI;
+    [SerializeField] private RewardPopupController collectedCoinUI;
     
     private bool isDisableUI;
     
@@ -74,7 +76,13 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     public void ShowRewardPopup()
     {
         GameManager.Instance.RewardHitPenguin(rewardValue);
-        rewardPopupController.Show(rewardValue, coinIcon);
+        rewardPopupController.Show(ZString.Concat("Knockout! +", rewardValue), coinIcon);
+    }
+
+    public void ShowCollectedCoin(int amount)
+    {
+        GameManager.Instance.ClaimCoin(amount);
+        collectedCoinUI.Show(ZString.Concat("+", amount), coinIcon);
     }
 
     private void OnClickDisableUI()

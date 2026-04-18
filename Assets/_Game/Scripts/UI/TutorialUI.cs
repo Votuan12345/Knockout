@@ -29,6 +29,7 @@ public class TutorialUI : MonoBehaviour
 
     public void ShowBlinkEffect(bool show)
     {
+        Debug.Log("Blink " + show);
         if (blinkEffect != null)
         {
             if (show)

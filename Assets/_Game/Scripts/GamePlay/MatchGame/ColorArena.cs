@@ -16,7 +16,7 @@ public class ColorArena : ArenaController
         _shrink.Init(platformGroup, _strategy);
     }
 
-    public override async UniTask OnTurnEnd(int turn, CancellationToken token)
+    protected override async UniTask HandleTurnEnd(int turn, CancellationToken token)
     {
         if (turn % 2 == 1)
             _shrink.WarningNextGroup();

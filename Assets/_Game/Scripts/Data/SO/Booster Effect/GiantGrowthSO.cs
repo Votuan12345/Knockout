@@ -22,6 +22,11 @@ public class GiantGrowthEffectSO : BoosterEffectSO
         GameLogger.Log("[GiantGrowth] Applied");
     }
 
+    public override void OnTurnActive(BoosterContext context)
+    {
+        
+    }
+
     public override void OnRemove(BoosterContext context, bool animated)
     {
         var player = context.Player;

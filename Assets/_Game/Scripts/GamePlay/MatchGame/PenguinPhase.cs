@@ -155,7 +155,7 @@ public class PenguinPhase : MonoBehaviour
     private async UniTask ExecutePhase(CancellationToken token)
     {
         GameLogger.Log("Execute phase");
-        await GameplayUIManager.Instance.PowerUpSelectionUI.HideAsync(token);
+        await GameplayUIManager.Instance.PowerUpSelectionUI.ApplyAndHideAsync(token);
         
         await UniTask.Delay(550, cancellationToken: token);
         

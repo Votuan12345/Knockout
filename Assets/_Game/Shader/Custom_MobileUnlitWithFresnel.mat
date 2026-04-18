@@ -24,7 +24,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _AddTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 1c33ffbf740c47b4295605cfbf07ce54, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -33,8 +33,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AddTexLevel: 0
-    - _Shininess: 0.1
+    - _AddTexLevel: 0.5
+    - _Shininess: 0.25
     m_Colors:
     - _MyColor: {r: 0.3803922, g: 0.9424572, b: 1, a: 0.6156}
   m_BuildTextureStacks: []

@@ -484,6 +484,7 @@ Transform:
   - {fileID: 1570169653565554472}
   - {fileID: 8796133431501617951}
   - {fileID: 957722449886135187}
+  - {fileID: 1859189026419905092}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 180, y: 2.3901858, z: 180}
 --- !u!54 &7258932811339391721
@@ -549,6 +550,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   force: {fileID: 9050037240972725502}
+  iceCube: {fileID: 3107303557732550151}
   playerArrowManager: {fileID: 7559965025651157468}
   playerModelPenguinManager: {fileID: 4047764868707869300}
 --- !u!114 &9050037240972725502
@@ -1170,3 +1172,94 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 5674798388839292617}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6579006027284336196
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7800867486828240165}
+    m_Modifications:
+    - target: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7627543799523642542, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_Name
+      value: Cube_Ice
+      objectReference: {fileID: 0}
+    - target: {fileID: 7627543799523642542, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cec0375c70679f6438ea23a608cb3975, type: 3}
+--- !u!4 &1859189026419905092 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4791963655883185152, guid: cec0375c70679f6438ea23a608cb3975,
+    type: 3}
+  m_PrefabInstance: {fileID: 6579006027284336196}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3107303557732550151 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8093547975975569475, guid: cec0375c70679f6438ea23a608cb3975,
+    type: 3}
+  m_PrefabInstance: {fileID: 6579006027284336196}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd107e48c06241244a527dad61b2dff7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

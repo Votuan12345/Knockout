@@ -14,7 +14,6 @@ public class InvisibleEffectSO : BoosterEffectSO
         var player = context.Player;
         
         // Set flag
-        player.SetPhantom(true);
         player.SetInvincible(true);
         player.gameObject.layer = GameConst.InvisibleLayer;
         player.ApplyFade();
@@ -22,11 +21,15 @@ public class InvisibleEffectSO : BoosterEffectSO
         GameLogger.Log("[Invisible] Applied");
     }
 
+    public override void OnTurnActive(BoosterContext context)
+    {
+        
+    }
+
     public override void OnRemove(BoosterContext context, bool animated)
     {
         var player = context.Player;
-
-        player.SetPhantom(false);
+        
         player.SetInvincible(false);
 
         if(player.gameObject.layer != GameConst.PlayerLayer)

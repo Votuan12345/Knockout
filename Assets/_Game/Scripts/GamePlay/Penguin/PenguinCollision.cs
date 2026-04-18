@@ -25,7 +25,7 @@ namespace Game.Penguin
             if (!collision.gameObject.TryGetComponent<PenguinController>(out var other)) return;
             
             // Booster Invisible
-            if (_self.IsPhantom || other.IsPhantom) return;
+            if (_self.IsInvincible || other.IsInvincible) return;
             
             if (_self.GetInstanceID() > other.GetInstanceID())
                 return;

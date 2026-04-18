@@ -21,13 +21,13 @@ public class BoosterExecutor : MonoBehaviour
     {
         _context = context;
         this._penguinPlayerController = penguinPlayerController;
-        GameplayUIManager.Instance.PowerUpSelectionUI.OnBoosterConfirmed += SetCurrentPowerUp;
+        GameplayUIManager.Instance.PowerUpSelectionUI.OnClickCard += SetCurrentPowerUp;
     }
 
     private void OnDestroy()
     {
         if (GameplayUIManager.Instance == null) return;
-        GameplayUIManager.Instance.PowerUpSelectionUI.OnBoosterConfirmed -= SetCurrentPowerUp;
+        GameplayUIManager.Instance.PowerUpSelectionUI.OnClickCard -= SetCurrentPowerUp;
     }
 
     // =============================================

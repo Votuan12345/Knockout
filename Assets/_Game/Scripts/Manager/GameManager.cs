@@ -23,6 +23,7 @@ public class GameManager : Singleton<GameManager>
     public MapId CurrentMapId { get; private set; } = MapId.IceArena;
     public PlayerData PlayerData { get; private set; }
     public VibrationManager VibrationManager => vibrationManager;
+    public BoosterDatabaseSO BoosterDatabase => boosterDatabase;
     
     protected override void Awake()
     {
@@ -110,4 +111,10 @@ public class GameManager : Singleton<GameManager>
     {
         return boosterDatabase.GetUnlockedCards(PlayerData.BoosterData.TotalWins);
     }
+
+    public BoosterCardSO GetNextLockedCard()
+    {
+        return boosterDatabase.GetNextLockedCard(PlayerData.BoosterData);
+    }
+    
 }

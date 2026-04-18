@@ -10,20 +10,20 @@ using UnityEngine;
 public class RewardPopupController : MonoBehaviour
 {
     [Header("Refs")]
-    [SerializeField] private RewardPopup popupPrefab;
-    [SerializeField] private Transform parent;
+    [SerializeField] protected RewardPopup popupPrefab;
+    [SerializeField] protected Transform parent;
 
     [Header("Settings")]
-    [SerializeField] private float delayBetween = 0.25f;
-    [SerializeField] private int poolSize = 1;
+    [SerializeField] protected float delayBetween = 0.25f;
+    [SerializeField] protected int poolSize = 1;
 
-    private readonly Queue<RewardData> _queue = new();
-    private ObjectPool<RewardPopup> _pool;
-    private CancellationTokenSource _cts;
+    protected readonly Queue<RewardData> _queue = new();
+    protected ObjectPool<RewardPopup> _pool;
+    protected CancellationTokenSource _cts;
     
-    private bool _isPlaying;
+    protected bool _isPlaying;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         _pool = new ObjectPool<RewardPopup>(popupPrefab, parent, poolSize);
         _cts = new CancellationTokenSource();
@@ -31,11 +31,11 @@ public class RewardPopupController : MonoBehaviour
 
     // ===== PUBLIC API =====
     [Button("Test")]
-    public void Show(int amount, Sprite icon)
+    public virtual void Show(string value, Sprite icon)
     {
         _queue.Enqueue(new RewardData
         {
-            text = ZString.Concat("Knockout! +", amount), 
+            text  = value, 
             icon = icon
         });
 
@@ -46,7 +46,7 @@ public class RewardPopupController : MonoBehaviour
     }
 
     // ===== CORE =====
-    private async UniTaskVoid ProcessQueue()
+    protected virtual async UniTaskVoid ProcessQueue()
     {
         _isPlaying = true;
 
@@ -64,18 +64,18 @@ public class RewardPopupController : MonoBehaviour
         _isPlaying = false;
     }
     
-    private void ReturnToPool(RewardPopup popup)
+    protected virtual void ReturnToPool(RewardPopup popup)
     {
         _pool.Release(popup);
     }
 
-    private void OnDestroy()
+    protected virtual void OnDestroy()
     {
         _cts?.Cancel();
         _cts?.Dispose();
     }
 
-    private struct RewardData
+    protected struct RewardData
     {
         public string text;
         public Sprite icon;

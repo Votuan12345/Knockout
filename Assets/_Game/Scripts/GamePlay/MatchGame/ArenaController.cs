@@ -20,6 +20,9 @@ public abstract class ArenaController : MonoBehaviour
     public PlatformGroup     PlatformGroup => platformGroup;
     public Vector3           ArenaCenter  => platformGroup.Center;
 
+    public event System.Action OnArenaStart;
+    public event System.Action OnArenaEnd;
+    
     public virtual void Init(
         MatchGameController matchGameController,
         ArenaShrinkSystem shrinkSystem,
@@ -38,7 +41,14 @@ public abstract class ArenaController : MonoBehaviour
         }
     }
 
-    public abstract UniTask OnTurnEnd(int turn, CancellationToken token);
+    public async UniTask OnTurnEnd(int turn, CancellationToken token)
+    {
+        OnArenaStart?.Invoke();
+        await HandleTurnEnd(turn, token);
+        OnArenaEnd?.Invoke();
+    }
+
+    protected abstract UniTask HandleTurnEnd(int turn, CancellationToken token);
     
     public List<Transform> Shuffle(List<Transform> source)
     {

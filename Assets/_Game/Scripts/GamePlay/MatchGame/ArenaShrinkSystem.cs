@@ -16,10 +16,6 @@ public class ArenaShrinkSystem : MonoBehaviour
     // Snapshot
     private int _snapshotStrategyState;
     private Dictionary<Platform, PlatformSnapshot> _platformSnapshot = new();
-
-    public event System.Action OnShrinkWarning;
-    public event System.Action OnShrinkStart;
-    public event System.Action OnShrinkEnd;
     
     public void Init(PlatformGroup group, IShrinkStrategy strategy)
     {
@@ -33,7 +29,6 @@ public class ArenaShrinkSystem : MonoBehaviour
 
     public void WarningNextGroup()
     {
-        OnShrinkWarning?.Invoke();
         _strategy.Warning(_group);
     }
 
@@ -43,9 +38,8 @@ public class ArenaShrinkSystem : MonoBehaviour
 
     public async UniTask ShrinkNext(IReadOnlyList<PenguinController> penguins, CancellationToken token)
     {
-        OnShrinkStart?.Invoke();
         await _strategy.ExecuteNextShrink(_group, penguins, shrinkDuration, token);
-        OnShrinkEnd?.Invoke();
+        Debug.Log("Shrink Complete");
     }
 
     public bool IsFinished() => _strategy.IsFinished(_group);
