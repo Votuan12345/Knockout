@@ -11,6 +11,8 @@ public class ShrinkSO : BoosterEffectSO
     private Tween _scaleTween;
     public override void Apply(BoosterContext context)
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_up);
+        
         var player = context.Player;
         
         _scaleTween?.Kill();

@@ -19,7 +19,8 @@ MonoBehaviour:
     Active: Increased body size, harder to be pushed,
     +50% outgoing knockback force.'
   icon: {fileID: 21300000, guid: 8b4664f1d1914164882951d0baff3fd4, type: 3}
-  price: 25
+  iconWin: {fileID: 21300000, guid: bf6a7355f1daf3049836661196e8909e, type: 3}
+  price: 30
   turnCount: 1
   effect: {fileID: 11400000, guid: a0b3611b738e3f9448bc5b9dabda5543, type: 2}
   unlockAfterWins: 0

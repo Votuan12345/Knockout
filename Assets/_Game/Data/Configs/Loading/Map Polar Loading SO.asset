@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Map Polar Loading SO
   m_EditorClassIdentifier: 
   MapId: 4
-  DisplayName: Find Player...
+  DisplayName: Loading...
   LoadingBackground: {fileID: 21300000, guid: b122281fc4d093248a1a9d1bde590e31, type: 3}

@@ -16,7 +16,7 @@ MonoBehaviour:
     isSoundOn: 1
     isMusicOn: 1
     isVibrateOn: 1
-    money: 159
+    money: 2
     isTutorial: 1
     equippedOutfitId: o1
     equippedPenguinSkinId: Colorful_p_1
@@ -26,5 +26,5 @@ MonoBehaviour:
       - BoosterCard_GiantGrowth
       - BoosterCard_Shrink
       - BoosterCard_Invisible
-      - BoosterCard_FrozenShock
-      totalWins: 10
+      - BoosterCard_AnchorReturn
+      totalWins: 5

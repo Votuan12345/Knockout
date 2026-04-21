@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5186ead8352b451c98ba75df79791a59, type: 3}
+  m_Name: 4_BoosterCard_AnchorReturn
+  m_EditorClassIdentifier: 
+  id: BoosterCard_AnchorReturn
+  cardName: Anchor Return
+  description: "Effect: 1 Turn.\nActive: Place an anchor at current position; return
+    to it next turn (falling off doesn\u2019t lose)."
+  icon: {fileID: 21300000, guid: 7e62a1344b2ed4840b9d77d83ce9ab3b, type: 3}
+  iconWin: {fileID: 21300000, guid: 1372ccc171ca21547a0ae3516997a44d, type: 3}
+  price: 25
+  turnCount: 1
+  effect: {fileID: 11400000, guid: ba09d5e92c038844697464efba22a69a, type: 2}
+  unlockAfterWins: 3

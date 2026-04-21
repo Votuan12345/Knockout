@@ -20,13 +20,9 @@ public class WinUI : PopupUI
     [SerializeField] private TextMeshProUGUI rewardCountText;
     [SerializeField] private CanvasGroup canvasGroupButton;
     [SerializeField] private NewCardUnlockUI newCardUnlockUI;
-
+    [SerializeField] private GameObject cupGameObject;
+    
     private CancellationTokenSource cts;
-
-    private void Awake()
-    {
-        cts = new CancellationTokenSource();
-    }
 
     private void Start()
     {
@@ -92,13 +88,18 @@ public class WinUI : PopupUI
         Time.timeScale = 0;
 
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxVictory);
+        
+        if(cts != null) StopTask();
+        cts = new CancellationTokenSource();
+        
         rewardCountObject.SetActive(true);
-
+        
         claimButton.gameObject.SetActive(false);
         claimx2Button.gameObject.SetActive(true);
         canvasGroupButton.alpha = 0;
         canvasGroupButton.blocksRaycasts = false;
-
+        
+        ShowSequence().Forget();
         base.Show(callback);
     }
 
@@ -133,40 +134,66 @@ public class WinUI : PopupUI
         try
         {
             var database = GameManager.Instance.BoosterDatabase;
-            var nextCard = database.GetNextLockedCard(
-                DataManager.Instance.PlayerData.BoosterData);
-
-            if (nextCard != null)
+            var (justUnlocked, nextLocked) = database.GetUnlockInfo(DataManager.Instance.PlayerData.BoosterData);
+            
+            BoosterCardSO card = null;
+            int totalWins = DataManager.Instance.PlayerData.BoosterData.TotalWins;
+            int winsPerUnlock = database.GetWinsPerUnlock();
+            
+            if (nextLocked != null && GetRateCard(nextLocked, winsPerUnlock, totalWins) > 0f)
             {
-                int totalWins = DataManager.Instance.PlayerData.BoosterData.TotalWins;
-                int winsPerUnlock = database.GetWinsPerUnlock();
-
-                await newCardUnlockUI.ShowNextCardProgress(
-                    nextCard, totalWins, winsPerUnlock, cts.Token);
+                card = nextLocked;
             }
+            else if (justUnlocked != null && totalWins == justUnlocked.unlockAfterWins)
+            {
+                card = justUnlocked;
+            }
+            
+            if (card != null)
+            {
+                cupGameObject.SetActive(false);
+                newCardUnlockUI.gameObject.SetActive(true);
 
-            await UniTask.Delay(500, ignoreTimeScale: true, cancellationToken: cts.Token);
-
-            claimButton.transform.DOKill();
-            claimButton.transform.localScale = Vector3.one * 0.1f;
-            claimButton.gameObject.SetActive(true);
-
-            await claimButton.transform
-                .DOScale(Vector3.one, 0.2f)
-                .SetEase(Ease.OutSine)
-                .SetUpdate(true)
-                .SetLink(claimButton.gameObject)
-                .ToUniTask(cancellationToken: cts.Token);
+                await newCardUnlockUI.ShowCardProgress(
+                    card, totalWins, winsPerUnlock, showDuration, cts.Token);
+            }
+            else
+            {
+                cupGameObject.SetActive(true);
+                newCardUnlockUI.gameObject.SetActive(false);
+            }
         }
         catch (OperationCanceledException)
         {
         }
     }
 
+    private float GetRateCard(BoosterCardSO card, int winsPerUnlock, int totalWins)
+    {
+        if (card == null) return 0f;
+        
+        int startWins   = card.unlockAfterWins - winsPerUnlock;
+        int winsInCycle = totalWins - startWins;
+        return Mathf.Clamp01((float)winsInCycle / winsPerUnlock);
+    }
+    
+    private void StopTask()
+    {
+        if (cts != null)
+        {
+            cts.Cancel();
+            cts.Dispose();
+            cts = null;
+        }
+    }
+    private void OnDisable()
+    {
+        StopTask();
+    }
+
     protected override void OnDestroy()
     {
         base.OnDestroy();
-        cts.Cancel();
-        cts.Dispose();
+        StopTask();
     }
 }

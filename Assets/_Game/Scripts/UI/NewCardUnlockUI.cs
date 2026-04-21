@@ -1,4 +1,6 @@
-﻿using System.Threading;
+﻿using System;
+using System.Threading;
+using Cysharp.Text;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using TMPro;
@@ -8,59 +10,87 @@ using UnityEngine.UI;
 public class NewCardUnlockUI : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private GameObject      panelRoot;
     [SerializeField] private Image           cardIcon;
-    [SerializeField] private TextMeshProUGUI cardNameTxt;
-    [SerializeField] private TextMeshProUGUI descriptionTxt;
     [SerializeField] private TextMeshProUGUI progressTxt;  // "2/3"
     [SerializeField] private Image           progressBar;  // fillAmount
-    [SerializeField] private GameObject      newUnlockBadge; 
-
-    [Header("Animation")]
-    [SerializeField] private RectTransform cardRect;
-    [SerializeField] private CanvasGroup   canvasGroup;
-    [SerializeField] private float         showDuration = 0.4f;
-    [SerializeField] private float         hideDuration = 0.3f;
-
-    private UniTaskCompletionSource _continueTcs;
-
-    private void Awake()
-    {
-        panelRoot.SetActive(false);
-    }
-
+    
     // =============================================
     // Public API
     // =============================================
     
-    public async UniTask ShowNextCardProgress(
+    public async UniTask ShowCardProgress(
         BoosterCardSO nextCard,
         int totalWins,
         int winsPerUnlock,
+        float delay,
         CancellationToken token)
     {
         if (nextCard == null) return;
-        
-        int startWins    = nextCard.unlockAfterWins - winsPerUnlock;
-        int winsInCycle  = totalWins - startWins;          
-        float progress   = (float)winsInCycle / winsPerUnlock; 
-        
-        cardIcon.sprite = nextCard.icon;
-        cardNameTxt.SetText(nextCard.cardName);
-        descriptionTxt.SetText(nextCard.description);
-        progressTxt.gameObject.SetActive((true));
-        progressTxt.SetText($"{winsInCycle}/{winsPerUnlock}");
 
-        if (progressBar != null) progressBar.fillAmount = 0f;
-        if (newUnlockBadge != null) newUnlockBadge.SetActive(false);
+        int startWins   = nextCard.unlockAfterWins - winsPerUnlock;
+        int winsInCycle = totalWins - startWins;
+        float progress  = Mathf.Clamp01((float)winsInCycle / winsPerUnlock);
+        int targetRate  = Mathf.RoundToInt(progress * 100);
         
-        if (progressBar != null)
-        {
-            await progressBar
-                .DOFillAmount(progress, 0.6f)
+        cardIcon.sprite = nextCard.iconWin;
+        progressTxt.gameObject.SetActive(true);
+        progressTxt.SetText(ZString.Concat(0, "%"));
+
+        if (progressBar != null) progressBar.fillAmount = 1f;
+
+        await UniTask.Delay(
+            System.TimeSpan.FromSeconds(delay),
+            ignoreTimeScale: true,
+            cancellationToken: token);
+        
+        var tweenDuration = 0.4f;
+        float current = 0f;
+
+        var fillTween = progressBar != null
+            ? progressBar
+                .DOFillAmount(1 - progress, tweenDuration)
                 .SetEase(Ease.OutCubic)
+                .SetUpdate(true)
+            : null;
+        
+        var textTween = DOTween
+            .To(() => current,
+                x =>
+                {
+                    current = x;
+                    progressTxt.SetText(
+                        ZString.Concat(Mathf.RoundToInt(current), "%"));
+                },
+                targetRate,
+                tweenDuration)
+            .SetEase(Ease.OutCubic)
+            .SetUpdate(true);
+        
+        if (fillTween != null)
+        {
+            await DOTween.Sequence()
+                .Join(fillTween)
+                .Join(textTween)
                 .SetUpdate(true)
                 .ToUniTask(cancellationToken: token);
         }
+        else
+        {
+            await textTween
+                .ToUniTask(cancellationToken: token);
+        }
+        
+        progressTxt.SetText(ZString.Concat(targetRate, "%"));
+
+        if (targetRate == 100)
+        {
+            await UniTask.Delay(TimeSpan.FromSeconds(0.5f), ignoreTimeScale: true, cancellationToken: token);
+            progressTxt.SetText(string.Empty);
+        }
+    }
+
+    private void OnDisable()
+    {
+        transform.DOKill();
     }
 }

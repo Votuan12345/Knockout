@@ -21,8 +21,12 @@ public class PowerUpSelectionUI : MonoBehaviour
     [SerializeField] private float slideInDuration  = 0.35f;
     [SerializeField] private float slideOutDuration = 0.3f;
 
+    // 
+    private BoosterDatabaseSO           _database;
+    private List<BoosterCardSO>         _cachedUnlocked;
+    private int                         _cachedAtWins = -1;
+    
     // Runtime
-    private IReadOnlyList<BoosterCardSO> _allUnlocked;
     private readonly RerollSystem        _reroll       = new();
     private List<BoosterCardSO>          _currentDisplay = new();
     
@@ -31,14 +35,29 @@ public class PowerUpSelectionUI : MonoBehaviour
     private CancellationTokenSource _animCts;
 
     public event Action<BoosterCardSO> OnClickCard;
-
+    
+    // Data Runtime
+    private IReadOnlyList<BoosterCardSO> AllUnlocked
+    {
+        get
+        {
+            int currentWins = DataManager.Instance.PlayerData.BoosterData.TotalWins;
+            if (_cachedUnlocked == null || _cachedAtWins != currentWins)
+            {
+                _cachedUnlocked = _database.GetUnlockedCards(currentWins);
+                _cachedAtWins   = currentWins;
+            }
+            return _cachedUnlocked;
+        }
+    }
+    
     // =============================================
     // Init
     // =============================================
 
-    public void Init(IReadOnlyList<BoosterCardSO> allUnlocked)
+    public void Init(BoosterDatabaseSO database)
     {
-        _allUnlocked = allUnlocked;
+        _database = database;
 
         rerollButton.onClick.AddListener(OnRerollClicked);
         if (rerollAdsButton != null)
@@ -66,7 +85,7 @@ public class PowerUpSelectionUI : MonoBehaviour
 
     public void Show()
     {
-        if (_allUnlocked == null || _allUnlocked.Count == 0) return;
+        if (AllUnlocked == null || AllUnlocked.Count == 0) return;
 
         _reroll.ResetForNewTurn();
         _selectedSlot = null;
@@ -119,6 +138,7 @@ public class PowerUpSelectionUI : MonoBehaviour
         {
             _selectedSlot = null;
             RefreshSlotVisuals();
+            SetRerollInteractable(true);
             OnClickCard?.Invoke(null);
             return;
         }
@@ -129,7 +149,10 @@ public class PowerUpSelectionUI : MonoBehaviour
         if (!hasEnoughMoney)
         {
             if (ManagerAds.ins == null)
+            {
                 SelectSlot(clickedSlot);
+                OnClickCard?.Invoke(clickedSlot.Card);
+            }
             else
                 ManagerAds.ins.ShowRewarded((x) =>
                 {
@@ -138,7 +161,8 @@ public class PowerUpSelectionUI : MonoBehaviour
                 }, "REWARD_BOOSTER");
             return;
         }
-
+        
+        GameManager.Instance.SpendMoney(clickedSlot.Card.price);
         SelectSlot(clickedSlot);
         OnClickCard?.Invoke(clickedSlot.Card);
     }
@@ -148,6 +172,7 @@ public class PowerUpSelectionUI : MonoBehaviour
         _selectedSlot = slot;
         AudioManager.Instance.PlaySFX(AudioManager.Instance.buySFx);
         RefreshSlotVisuals();
+        SetRerollInteractable(false);
     }
     
 
@@ -206,9 +231,15 @@ public class PowerUpSelectionUI : MonoBehaviour
     // Display
     // =============================================
 
+    public void RefreshUnlockedCards()
+    {
+        _cachedAtWins = -1;
+        _cachedUnlocked = null;
+    }
+    
     private void RefreshAllSlots()
     {
-        _currentDisplay = _reroll.GetDisplayCards(_allUnlocked);
+        _currentDisplay = _reroll.GetDisplayCards(AllUnlocked);
 
         for (int i = 0; i < slots.Count; i++)
         {

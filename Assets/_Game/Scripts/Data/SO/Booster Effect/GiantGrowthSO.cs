@@ -11,6 +11,8 @@ public class GiantGrowthEffectSO : BoosterEffectSO
     
     public override void Apply(BoosterContext context)
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_up);
+        
         var player = context.Player;
         
         _scaleTween?.Kill();

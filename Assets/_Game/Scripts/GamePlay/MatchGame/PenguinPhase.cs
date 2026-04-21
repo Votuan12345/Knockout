@@ -14,7 +14,7 @@ public class PenguinPhase : MonoBehaviour
     private PenguinPlayerController penguinPlayerController;
     private BoosterExecutor boosterExecutor;
     
-    private const int countDown = 7;
+    private const int countDown = 8;
     //private Difficulty difficulty;
     private PenguinNpcController npcTutorial;
     private PenguinPhaseTutorial tutorial;

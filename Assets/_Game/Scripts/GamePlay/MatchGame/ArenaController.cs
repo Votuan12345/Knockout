@@ -40,6 +40,8 @@ public abstract class ArenaController : MonoBehaviour
             if (npc != null) npc.SetArenaCenter(ArenaCenter);
         }
     }
+    
+    public abstract bool CheckShinkMap(int turn);
 
     public async UniTask OnTurnEnd(int turn, CancellationToken token)
     {

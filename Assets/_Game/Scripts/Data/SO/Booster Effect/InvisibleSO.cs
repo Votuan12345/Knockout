@@ -11,10 +11,12 @@ public class InvisibleEffectSO : BoosterEffectSO
     
     public override void Apply(BoosterContext context)
     {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_up);
+        
         var player = context.Player;
         
         // Set flag
-        player.SetInvincible(true);
+        player.EffectState.IsInvincible = true;
         player.gameObject.layer = GameConst.InvisibleLayer;
         player.ApplyFade();
 
@@ -30,7 +32,7 @@ public class InvisibleEffectSO : BoosterEffectSO
     {
         var player = context.Player;
         
-        player.SetInvincible(false);
+        player.EffectState.IsInvincible = false;
 
         if(player.gameObject.layer != GameConst.PlayerLayer)
             player.gameObject.layer = GameConst.PlayerLayer;

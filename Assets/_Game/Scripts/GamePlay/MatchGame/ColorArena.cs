@@ -23,4 +23,9 @@ public class ColorArena : ArenaController
         else
             await _shrink.ShrinkNext(_penguins, token);
     }
+
+    public override bool CheckShinkMap(int turn)
+    {
+        return turn % 2 != 1;
+    }
 }

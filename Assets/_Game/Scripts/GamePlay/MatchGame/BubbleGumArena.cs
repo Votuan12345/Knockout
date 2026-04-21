@@ -36,4 +36,9 @@ public class BubbleGumArena : ArenaController
 
         await jellySpawner.ShowAtRandomPositions(token);
     }
+
+    public override bool CheckShinkMap(int turn)
+    {
+        return true;
+    }
 }

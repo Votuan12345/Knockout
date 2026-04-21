@@ -5,8 +5,6 @@ namespace Game.Penguin
 {
     public class PenguinCollision : MonoBehaviour
     {
-//        private const float minImpact = 0.1f;
-
         private PenguinController _self;
         private Rigidbody _rb;
 
@@ -52,30 +50,32 @@ namespace Game.Penguin
                 _self.RegisterHit(other);
                 GameManager.Instance.VibrationManager.PlayVibration();
             }
+            
+            if (_self.IsSuperpowered)
+            {
+                LaunchOutOfArena(_self, other);
+                return;
+            }
+
+            if (other.IsSuperpowered)
+            {
+                LaunchOutOfArena(other, _self);
+                return;
+            }
         }
         
-        // private void ApplyCollisionForce(PenguinController a, PenguinController b, ContactPoint contact)
-        // {
-        //     var rbA = a.Rigidbody;
-        //     var rbB = b.Rigidbody;
-        //
-        //     Vector3 normal = contact.normal;
-        //
-        //     // relative velocity
-        //     Vector3 relativeVel = rbA.velocity - rbB.velocity;
-        //
-        //     float velAlongNormal = Vector3.Dot(relativeVel, normal);
-        //     
-        //     // multiplier
-        //     // float aFactor = b.OutgoingForceMultiplier * a.IncomingForceMultiplier;
-        //     // float bFactor = a.OutgoingForceMultiplier * b.IncomingForceMultiplier;
-        //     
-        //     Vector3 impulseA = -velAlongNormal * normal * (aFactor - 1f);
-        //     Vector3 impulseB =  velAlongNormal * normal * (bFactor - 1f);
-        //     
-        //     GameLogger.Log($"Collision Force: {impulseA} {a.name} vs {impulseB} {b.name}");
-        //     rbA.velocity += impulseA;
-        //     rbB.velocity += impulseB;
-        // }
+        private void LaunchOutOfArena(PenguinController attacker, PenguinController target)
+        {
+            Vector3 dir = (target.transform.position - attacker.transform.position);
+            dir.y = 0f;
+            if (dir.sqrMagnitude < 0.001f) dir = attacker.transform.forward;
+            dir.Normalize();
+            
+            Vector3 launchDir = dir + Vector3.up * 0.3f;
+            launchDir.Normalize();
+
+            target.Rigidbody.velocity = Vector3.zero;
+            target.Rigidbody.AddForce(launchDir * attacker.EffectState.LaunchForce, ForceMode.Impulse);
+        }
     }
 }

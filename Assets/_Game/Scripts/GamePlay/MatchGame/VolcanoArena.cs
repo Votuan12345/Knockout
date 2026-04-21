@@ -18,6 +18,11 @@ public class VolcanoArena : ArenaController
         _shrink.Init(platformGroup, _strategy);
     }
 
+    public override bool CheckShinkMap(int turn)
+    {
+        return turn % 2 != 1;
+    }
+
     protected override async UniTask HandleTurnEnd(int turn, CancellationToken token)
     {
         if (turn % 2 == 1)

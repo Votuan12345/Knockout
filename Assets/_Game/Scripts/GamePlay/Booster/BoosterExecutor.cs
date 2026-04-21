@@ -37,9 +37,6 @@ public class BoosterExecutor : MonoBehaviour
     public bool ApplyBooster()
     {
         if (_isApplied || _boosterCard == null || _boosterCard?.effect == null) return false;
-        
-        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_up);
-        
         _boosterCard.effect.Apply(_context);
         boosterVFXGameObject.transform.position = _penguinPlayerController.transform.position + Vector3.up * 0.03f;
         boosterVFXGameObject.SetActive(true);

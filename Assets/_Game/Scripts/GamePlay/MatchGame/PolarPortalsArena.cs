@@ -38,6 +38,11 @@ public class PolarPortalsArena : ArenaController
         }
     }
 
+    public override bool CheckShinkMap(int turn)
+    {
+        return turn % 3 == 0; 
+    }
+
     // =============================================
     // Khi 1 khu vực bị xóa → xóa portal thuộc khu vực đó
     // =============================================

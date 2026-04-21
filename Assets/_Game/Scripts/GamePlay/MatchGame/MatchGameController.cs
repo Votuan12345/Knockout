@@ -130,7 +130,8 @@ public class MatchGameController : MonoBehaviour
                 _pendingResult = result;
                 
                 DataManager.Instance.OnBoosterWin();
-
+                GameplayUIManager.Instance.PowerUpSelectionUI.RefreshUnlockedCards();
+                
                 if (!DataManager.Instance.PlayerData.IsTutorial)
                 {
                     penguinPhaseTutorial.EndTutorial();
@@ -216,7 +217,7 @@ public class MatchGameController : MonoBehaviour
                 
                 await penguinPhase.RunTurn(_turn, _turnCts.Token);
 
-                if (!DataManager.Instance.PlayerData.IsTutorial)
+                if (arena.CheckShinkMap(_turn) && !DataManager.Instance.PlayerData.IsTutorial)
                 {
                     GameplayUIManager.Instance.TutorialUI.ShowBlinkEffect(true);
                     GameplayUIManager.Instance.TutorialUI.ShowTextObject(true);
@@ -401,7 +402,7 @@ public class MatchGameController : MonoBehaviour
 
     private void OnArenaEnd()
     {
-        if (!DataManager.Instance.PlayerData.IsTutorial)
+        if (arena.CheckShinkMap(_turn) && !DataManager.Instance.PlayerData.IsTutorial)
         {
             GameplayUIManager.Instance.TutorialUI.ShowBlinkEffect(false);
             GameplayUIManager.Instance.TutorialUI.ShowTextObject(false);

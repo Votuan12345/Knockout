@@ -18,7 +18,8 @@ public class BoosterCardSO : ScriptableObject
     [TextArea(3, 6)]
     public string description;
     public Sprite icon;
-
+    public Sprite iconWin;
+    
     [Header("Config")]
     public int price;
     public int turnCount = 1;

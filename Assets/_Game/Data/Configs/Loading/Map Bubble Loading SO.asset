@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Map Bubble Loading SO
   m_EditorClassIdentifier: 
   MapId: 3
-  DisplayName: Find Player...
+  DisplayName: Loading...
   LoadingBackground: {fileID: 21300000, guid: 84a9e1c43a6e5564dadde2bf8a53056d, type: 3}

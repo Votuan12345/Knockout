@@ -55,7 +55,7 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
             rewardPopupController.gameObject.SetActive(true);
         }
 
-        powerUpSelectionUI.Init(GameManager.Instance.GetUnlockedCards());
+        powerUpSelectionUI.Init(GameManager.Instance.BoosterDatabase);
     }
 
     public void RestartGameUI()

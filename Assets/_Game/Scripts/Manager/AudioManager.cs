@@ -5,6 +5,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.Serialization;
 
 public class AudioManager : Singleton<AudioManager>
 {
@@ -42,7 +43,11 @@ public class AudioManager : Singleton<AudioManager>
     public AudioClip sfx_bodyCollide;
     public AudioClip sfx_counDown;
     public AudioClip sfx_up;
-    public AudioClip sfxCollectCard;
+    public AudioClip sfxCollect;
+    
+    public AudioClip sfx_freeze;
+    public AudioClip sfx_mario_up;
+    public AudioClip sfx_saiyan;
     
     public PlayerData AudioData { get; private set; }
     public bool IsMusicOn { get; private set; }

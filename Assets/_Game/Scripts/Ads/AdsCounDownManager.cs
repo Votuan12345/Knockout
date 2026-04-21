@@ -6,11 +6,11 @@ using UnityEngine;
 
 public class AdsCountDownManager : Singleton<AdsCountDownManager>
 {
+    [SerializeField] private bool isIgnoreTimeScale = false;
     [ShowInInspector, ReadOnly]
     private bool canShowAds;
 
     private CancellationTokenSource _cts;
-    private bool _isStarted = false;
 
 #if UNITY_EDITOR
     [BoxGroup("Debug"), ShowInInspector, ReadOnly]
@@ -54,17 +54,8 @@ public class AdsCountDownManager : Singleton<AdsCountDownManager>
     }
 #endif
 
-    protected override void Awake()
-    {
-        base.Awake();
-        DontDestroyOnLoad(gameObject);
-    }
-
     private void Start()
     {
-        if (_isStarted) return;
-        _isStarted = true;
-
         canShowAds = false;
         StartCooldown(true).Forget();
     }
@@ -105,6 +96,7 @@ public class AdsCountDownManager : Singleton<AdsCountDownManager>
         {
             await UniTask.Delay(
                 TimeSpan.FromSeconds(timer),
+                ignoreTimeScale: isIgnoreTimeScale,
                 cancellationToken: _cts.Token
             );
 
@@ -155,6 +147,7 @@ public class AdsCountDownManager : Singleton<AdsCountDownManager>
 
                 await UniTask.Delay(
                     TimeSpan.FromSeconds(1f),
+                    ignoreTimeScale: isIgnoreTimeScale,
                     cancellationToken: token
                 );
             }

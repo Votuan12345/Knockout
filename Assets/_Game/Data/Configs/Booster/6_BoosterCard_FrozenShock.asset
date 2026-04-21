@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5186ead8352b451c98ba75df79791a59, type: 3}
-  m_Name: 4_BoosterCard_FrozenShock
+  m_Name: 6_BoosterCard_FrozenShock
   m_EditorClassIdentifier: 
   id: BoosterCard_FrozenShock
   cardName: Frozen Shock
@@ -19,7 +19,8 @@ MonoBehaviour:
     Active: Freeze yourself in place; cannot move
     or be pushed. Anyone who hits you is knocked back.'
   icon: {fileID: 21300000, guid: 1ad362649e2a75e4ca6aa84e50ef4dd3, type: 3}
-  price: 15
+  iconWin: {fileID: 21300000, guid: b974ddbb87c70374fbb14909a4cf75e1, type: 3}
+  price: 20
   turnCount: 1
   effect: {fileID: 11400000, guid: 39857a50378a70a42b701f62b6b00a7c, type: 2}
-  unlockAfterWins: 3
+  unlockAfterWins: 9

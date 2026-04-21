@@ -20,16 +20,16 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties: 
+  m_LockedProperties: _MainTex
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
     - _Flow1:
-        m_Texture: {fileID: 2800000, guid: 6c6d90e128ec09e40b9f2d730f62f7f5, type: 3}
-        m_Scale: {x: 0.01, y: 5}
+        m_Texture: {fileID: 2800000, guid: ba77a25ba8f4c9d41bee6ecb0b3fc1de, type: 3}
+        m_Scale: {x: 0.01, y: 6}
         m_Offset: {x: 0, y: 0}
     - _Flow2:
-        m_Texture: {fileID: 2800000, guid: fa8769827c8716f4a8158cf6fc4d98ca, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3b1a2af5d5b6ac145b912bdac338c5bb, type: 3}
         m_Scale: {x: 0.01, y: 7}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -52,10 +52,12 @@ Material:
     m_Floats:
     - _Depth: 1
     - _Distortion: 0.3
+    - _Distortion_Speed_X_Y_Power_Z: 0
     - _Emission: 3
     - _QueueControl: 0
     - _QueueOffset: 0
-    m_Colors: []
+    m_Colors:
+    - _Distortion_Speed_X_Y_Power_Z: {r: -1, g: 0, b: 0.3, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &6726819744147214640
 MonoBehaviour:

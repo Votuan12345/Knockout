@@ -14,19 +14,25 @@ namespace Game.Penguin
         [Header("References")] 
         [SerializeField] protected PenguinForceComponent force;
         [SerializeField] protected IceCube iceCube;
-        
+        [SerializeField] protected GameObject superPowerObject;
+        [SerializeField] protected Anchor anchor;
+        [SerializeField] protected SuperCannon superCannon;
         #region Effect Modifier
+
+        private PenguinEffectState effectState;
+        public PenguinEffectState EffectState => effectState;
         protected float alphaInvimcible = 0.7f;
         
-        public bool IsInvincible { get; private set; } = false;
-        public bool IsFreeze { get; private set; } = false;
-        
-        public void SetInvincible(bool value) => IsInvincible = value;
+        public bool  IsInvincible   => EffectState.IsInvincible;
+        public bool  IsFreeze       => EffectState.IsFreeze;
+        public bool  IsSuperpowered => EffectState.IsSuperpowered;
+        public bool  IsAnchorReturn => EffectState.IsAnchorReturn;
+        public bool IsSuperCannon => EffectState.IsSuperCannon;
         
         public void ResetEffectModifiers()
         {
-            IsInvincible = false;
-            IsFreeze = false;
+            EffectState.Reset();
+            ApplyEffectVisuals();
         }
 
         public PenguinForceComponent ForceComponent => force;
@@ -39,7 +45,8 @@ namespace Game.Penguin
         public Vector3 ScaleOrigin { get; protected set; }
         public Rigidbody Rigidbody => _rb;
         public float MassOrigin { get; protected set; } = 1f;
-
+        public Anchor GetAnchor => anchor;
+        
         private Vector3 startPosition;
         private Vector3 startRotation;
 
@@ -66,7 +73,8 @@ namespace Game.Penguin
         {
             startPosition = transform.position;
             startRotation = transform.eulerAngles;
-
+            effectState = new PenguinEffectState();
+            
             if (_rb == null)
             {
                 _rb = GetComponent<Rigidbody>();
@@ -90,6 +98,15 @@ namespace Game.Penguin
                 return;
 
             direction.Normalize();
+            
+            if (IsSuperCannon)
+            {
+                if (superCannon != null)
+                {
+                    superCannon.Shoot(direction * force.CurrentForce);
+                }
+                return; 
+            }
             
             float currentMass = _rb.mass;
             float impulse = force.CurrentForce * (currentMass / MassOrigin);
@@ -134,7 +151,7 @@ namespace Game.Penguin
 
         public virtual void Kill()
         {
-            if (!IsAlive)
+            if (!IsAlive || IsAnchorReturn)
                 return;
 
             AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_Water);
@@ -406,17 +423,24 @@ namespace Game.Penguin
 
         #endregion
 
-        #region Freeze
+        #region Booster
 
-        public void SetFreeze(bool freeze)
+        public virtual void ApplyEffectVisuals()
         {
-            if(iceCube != null) iceCube.gameObject.SetActive(freeze);
-            IsFreeze = freeze;
-            
-            if(IsFreeze) EnterTweenMode();
-            else ExitTweenMode();
-        }
+            if (superPowerObject != null && superPowerObject.activeSelf != IsSuperpowered)
+                superPowerObject.SetActive(IsSuperpowered);
 
+            if (anchor != null && anchor.gameObject.activeSelf != IsAnchorReturn)
+                anchor.gameObject.SetActive(EffectState.IsAnchorReturn);
+            
+            if(iceCube != null && iceCube.gameObject.activeSelf != IsFreeze) 
+                iceCube.gameObject.SetActive(EffectState.IsFreeze);
+
+            if (superCannon != null && superCannon.gameObject.activeSelf != IsSuperCannon)
+            {
+                superCannon.gameObject.SetActive(EffectState.IsSuperCannon);
+            }
+        }
         #endregion
     }
 }

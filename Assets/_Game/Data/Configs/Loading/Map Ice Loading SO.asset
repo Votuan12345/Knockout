@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Map Ice Loading SO
   m_EditorClassIdentifier: 
   MapId: 1
-  DisplayName: Find Player...
+  DisplayName: Loading...
   LoadingBackground: {fileID: 21300000, guid: e83e9302689b0b549aa6bf1ddd726510, type: 3}

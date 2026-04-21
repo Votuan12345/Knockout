@@ -26,4 +26,9 @@ public class IceArena : ArenaController
     {
         await _shrink.ShrinkNext(_penguins, token);
     }
+
+    public override bool CheckShinkMap(int turn)
+    {
+        return true;
+    }
 }

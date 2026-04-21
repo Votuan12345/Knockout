@@ -70,10 +70,35 @@ public class BoosterDatabaseSO : ScriptableObject
         return null; 
     }
     
+    public (BoosterCardSO justUnlocked, BoosterCardSO nextLocked) GetUnlockInfo(
+        BoosterRuntimeData runtimeData)
+    {
+        BoosterCardSO lastUnlocked = null;
+        BoosterCardSO nextLocked   = null;
+
+        foreach (var card in allCards)
+        {
+            if (card == null) continue;
+
+            if (runtimeData.IsUnlocked(card.id))
+            {
+                lastUnlocked = card;
+            }
+            else
+            {
+                nextLocked = card;
+                break;
+            }
+        }
+
+        return (lastUnlocked, nextLocked);
+    }
+    
     // Moc unlock
     public int GetWinsPerUnlock() => WinsPerUnlock;
     
     public int TotalCount => allCards.Count;
+    public BoosterCardSO GetCardLast() => allCards[allCards.Count - 1];
 
 #if UNITY_EDITOR
     [Button("Rebuild & Validate")]
