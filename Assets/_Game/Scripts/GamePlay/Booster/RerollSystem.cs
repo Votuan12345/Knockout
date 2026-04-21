@@ -17,7 +17,6 @@ public class RerollSystem
 
     public void ResetForNewTurn()
     {
-        _usedFreeReroll = false;
         _shownThisTurn.Clear();
         _usedThisTurn.Clear();
     }

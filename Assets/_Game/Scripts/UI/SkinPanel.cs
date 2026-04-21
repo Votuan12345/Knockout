@@ -29,7 +29,11 @@ public class SkinPanel : PopupUI
         this.navigator = navigator;
         this.cameraRender = cameraRender;
         
-        exitButton.onClick.AddListener(() => this.navigator.GoToMenu());
+        exitButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
+            this.navigator.GoToMenu();
+        });
 
         foreach (var tap in skinTaps)
         {

@@ -187,7 +187,13 @@ public class MatchGameController : MonoBehaviour
         await penguinPhase.DisablePenguins();
 
         await characterPhase.Run(matchToken);
-
+        
+        var fadeUI = GameplayUIManager.Instance.FadeUI;
+        
+        // Fade In
+        fadeUI.FadeIn(duration: 0.4f);
+        await UniTask.Delay(400, cancellationToken: matchToken);
+        
         // disable character
         playerCharacter.SetActive(false);
         
@@ -202,7 +208,11 @@ public class MatchGameController : MonoBehaviour
         }
         
         penguinPhase.EnablePenguins();
-
+        
+        // Fade Out
+        GameplayUIManager.Instance.FadeUI.FadeOut(duration: 0.4f, delay: 0.15f);
+        await UniTask.Delay(550, cancellationToken: matchToken);
+        
         while (true)
         {
             _turn++;

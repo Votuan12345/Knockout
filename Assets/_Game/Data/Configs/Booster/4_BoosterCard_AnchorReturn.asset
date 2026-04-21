@@ -18,7 +18,7 @@ MonoBehaviour:
     to it next turn (falling off doesn\u2019t lose)."
   icon: {fileID: 21300000, guid: 7e62a1344b2ed4840b9d77d83ce9ab3b, type: 3}
   iconWin: {fileID: 21300000, guid: 1372ccc171ca21547a0ae3516997a44d, type: 3}
-  price: 25
+  price: 30
   turnCount: 1
   effect: {fileID: 11400000, guid: ba09d5e92c038844697464efba22a69a, type: 2}
   unlockAfterWins: 3

@@ -245,7 +245,7 @@ MonoBehaviour:
   renderStyle: 1
   outlineParameters:
     enabled: 1
-    color: {r: 0.8490566, g: 0.06007475, b: 0.06007475, a: 1}
+    color: {r: 1, g: 0.91764706, b: 0, a: 1}
     dilateShift: 1
     blurShift: 1
     fillPass:
@@ -386,6 +386,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   force: {fileID: 2399277185005920157}
+  iceCube: {fileID: 0}
+  superPowerObject: {fileID: 0}
+  anchor: {fileID: 0}
+  superCannon: {fileID: 0}
   rotateSpeed: 720
   platformLayerMask:
     serializedVersion: 2

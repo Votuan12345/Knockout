@@ -20,7 +20,11 @@ public class BoosterPanel : PopupUI
 
     public void Init(HomeNavigator navigator)
     {
-        exitButton.onClick.AddListener(() => navigator.GoToMenu());
+        exitButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
+            navigator.GoToMenu();
+        });
 
         // Pre-spawn đủ item
         int total = database.TotalCount;

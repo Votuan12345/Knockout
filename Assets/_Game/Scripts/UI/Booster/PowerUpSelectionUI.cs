@@ -180,7 +180,8 @@ public class PowerUpSelectionUI : MonoBehaviour
     {
         if (!_reroll.CanReroll) return;
         if (!_reroll.TryReroll()) return;
-
+        
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
         DoReroll(destroyCancellationToken).Forget();
     }
 

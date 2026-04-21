@@ -39,7 +39,11 @@ public class GachaShopUI : PopupUI
 
     private void Start()
     {
-        closeButton.onClick.AddListener(() => navigator.GoToMenu());
+        closeButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
+            navigator.GoToMenu();
+        });
     }
 
     public void Init(HomeNavigator navigator, CameraRender cameraRender)

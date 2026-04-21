@@ -15,7 +15,11 @@ public class MapSelectUI : PopupUI
 
     private void Start()
     {
-        exitBtn.onClick.AddListener(() => homeNavigator.GoToMenu());
+        exitBtn.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
+            homeNavigator.GoToMenu();
+        });
     }
 
     public void Init(HomeNavigator homeNavigator)

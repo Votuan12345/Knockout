@@ -22,7 +22,7 @@ MonoBehaviour:
     Bypass: Ineffective against Invisible or Statue targets.'
   icon: {fileID: 21300000, guid: 202141e0801071545ad6a38c4ff27b07, type: 3}
   iconWin: {fileID: 21300000, guid: 11bf6929650ec0e4297fdfdb26975b04, type: 3}
-  price: 25
+  price: 30
   turnCount: 1
   effect: {fileID: 11400000, guid: 390ca1d5ddb25ea418fc4e402f8f4690, type: 2}
   unlockAfterWins: 6

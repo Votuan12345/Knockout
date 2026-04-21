@@ -44,7 +44,6 @@ public class GameplayManager : Singleton<GameplayManager>
         mapManager.SpawnMap(GameManager.Instance.CurrentMapId);
         matchGameController.Initialize(mapManager.CurrentMap, mapManager.PenguinNpcs, mapManager.PenguinPlayer);
         
-        matchGameController.StartGame(); 
         _penguinFollow = cameraPenguin.GetCinemachineComponent<Cinemachine3rdPersonFollow>();
 
         _oldDampingCameraPenguin = _penguinFollow.Damping;
@@ -63,6 +62,8 @@ public class GameplayManager : Singleton<GameplayManager>
                 _hitVFXPools.Add(i, new ObjectPool<GameObject>(hitEffects[i], hitEffectParent, 1));
             }
         }
+        
+        matchGameController.StartGame(); 
     }
     
     public void ChangeTier(int tier)
