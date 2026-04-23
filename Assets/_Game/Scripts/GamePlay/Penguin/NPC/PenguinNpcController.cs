@@ -92,11 +92,11 @@ namespace Game.Penguin
             // Force theo behavior
             int tier = _behavior switch
             {
-                BotBehavior.Attack => Random.Range(force.MinTier + 2, force.MaxTier), // mạnh
-                BotBehavior.Hide   => Random.Range(force.MinTier + 1, force.CenterTier + 1), // vừa
-                BotBehavior.Random => Random.Range(force.MinTier + 1, force.MaxTier),    // bất kỳ
+                BotBehavior.Attack => Random.Range(force.MinTier + 2, force.SoftMaxTier), // mạnh
+                BotBehavior.Hide   => Random.Range(force.MinTier + 1, force.MidTier + 1), // vừa
+                BotBehavior.Random => Random.Range(force.MinTier + 1, force.SoftMaxTier),    // bất kỳ
                 BotBehavior.Tutorial => force.MinTier,
-                _                  => Random.Range(force.MinTier + 1, force.MaxTier)
+                _                  => Random.Range(force.MinTier + 1, force.SoftMaxTier)
             };
 
             force.SetTier(tier);

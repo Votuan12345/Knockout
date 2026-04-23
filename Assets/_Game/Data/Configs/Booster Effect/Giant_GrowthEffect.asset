@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3f8355dfa7e48419ecef2450a4ce39, type: 3}
   m_Name: Giant_GrowthEffect
   m_EditorClassIdentifier: 
+  scaleMultiplier: 2

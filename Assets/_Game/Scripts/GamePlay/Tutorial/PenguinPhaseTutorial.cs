@@ -20,12 +20,11 @@ public class PenguinPhaseTutorial : MonoBehaviour
     /// Run the entire 3-step tutorial.
     /// Return when finished, the caller continues with the Planning Phase as normal.
     /// </summary>
-    public async UniTask RunTutorial(PenguinNpcController npc, CancellationToken token)
+    public async UniTask RunTutorialBasic(PenguinNpcController npc, CancellationToken token)
     {
         var tutorialUI = GameplayUIManager.Instance.TutorialUI;
         var penguinUI  = GameplayUIManager.Instance.InGameUI.PenguinUI;
-        var boosterSelectionUI = GameplayUIManager.Instance.PowerUpSelectionUI;
-        
+
         // ── Step 1: Swipe camera ────────────────────────────────────────
         GameplayUIManager.Instance.InGameUI.ShowPlanUI(false);
         tutorialUI.ShowSwipe(true);
@@ -41,29 +40,12 @@ public class PenguinPhaseTutorial : MonoBehaviour
 
         tutorialUI.ShowSwipe(false);
         
-        // == Step 2: Click Booster Card
-        await UniTask.Delay(500, cancellationToken: token);
-            
-        boosterSelectionUI.Show();
-        tutorialUI.ShowBoosterObject(true);
-        boosterSelectionUI.OnClickCard += HandleClickCard;
-            
-        await UniTask.WaitUntil(
-            () => boosterConfirmed,
-            cancellationToken: token
-        );
-            
-        tutorialUI.ShowBoosterObject(false);
-        boosterSelectionUI.OnClickCard -= HandleClickCard;
-        
-        // ── Transition: Briefly play PlanUI (0.5s) then pause ──────────
+        // ── Step 2: Tap Add Power ───────────────────────────────────────
         GameplayUIManager.Instance.InGameUI.ShowPlanUI(true);
         penguinUI.SetRemoveInteractable(false);
         penguinUI.SetAddInteractable(false);
         await UniTask.Delay(1000, cancellationToken: token);
         
-        // ── Step 3: Tap Add Power ───────────────────────────────────────
-
         tutorialUI.ShowAddPower(true);
         penguinUI.SetAddInteractable(true);
         
@@ -76,7 +58,7 @@ public class PenguinPhaseTutorial : MonoBehaviour
 
         tutorialUI.ShowAddPower(false);
 
-        // ── Step 4: Tap Remove Power ────────────────────────────────────
+        // ── Step 3: Tap Remove Power ────────────────────────────────────
         penguinUI.SetRemoveInteractable(true);
         tutorialUI.ShowRemovePower(true);
 
@@ -95,15 +77,18 @@ public class PenguinPhaseTutorial : MonoBehaviour
     {
         if (show)
         {
-            npc?.ShowOutLine(true);
-            Vector3 pos = npc.transform.position;
-            Vector3 rot = npc.transform.eulerAngles;
+            if (npc != null)
+            {
+                npc.ShowOutLine(true);
+                Vector3 pos = npc.transform.position;
+                Vector3 rot = npc.transform.eulerAngles;
 
-            arrowTutorial.position = new Vector3(pos.x, pos.y + heightArrow, pos.z);
-            arrowTutorial.rotation = Quaternion.Euler(90f, rot.y, rot.z);
-            arrowTutorial.gameObject.SetActive(true);
+                arrowTutorial.position = new Vector3(pos.x, pos.y + heightArrow, pos.z);
+                arrowTutorial.rotation = Quaternion.Euler(90f, rot.y, rot.z);
+                arrowTutorial.gameObject.SetActive(true);
 
-            textTutorial.position = new Vector3(pos.x + 0.2f, pos.y + heightText, pos.z);
+                textTutorial.position = new Vector3(pos.x + 0.2f, pos.y + heightText, pos.z);
+            }
             textTutorial.gameObject.SetActive(true);
         }
         else
@@ -115,14 +100,54 @@ public class PenguinPhaseTutorial : MonoBehaviour
         }
     }
     
-
-    public void EndTutorial()
+    // =============================================
+    // Match 2 — Tutorial PowerUp
+    // =============================================
+    public async UniTask RunTutorialPowerUp(
+        PenguinNpcController npc,
+        CancellationToken token)
     {
-        if(DataManager.Instance.PlayerData.IsTutorial) return;
+        var tutorialUI     = GameplayUIManager.Instance.TutorialUI;
+        var boosterUI      = GameplayUIManager.Instance.PowerUpSelectionUI;
+        var database       = GameManager.Instance.BoosterDatabase;
         
-        DataManager.Instance.PlayerData.IsTutorial = true;
+        var defaultCards = database.GetUnlockedCards(0);
+        
+        var powerUpGiftPopup = GameplayUIManager.Instance.PowerUpGiftPopup;
+        await powerUpGiftPopup.ShowAsync(defaultCards, token);
+        
+        await UniTask.Delay(500, cancellationToken: token);
+
+        boosterUI.Show();
+        tutorialUI.ShowBoosterObject(true);
+        boosterConfirmed = false;
+        boosterUI.OnClickCard += HandleClickCard;
+
+        await UniTask.WaitUntil(
+            () => boosterConfirmed,
+            cancellationToken: token);
+
+        tutorialUI.ShowBoosterObject(false);
+        boosterUI.OnClickCard -= HandleClickCard;
+    }
+
+    public void EndTutorialBasic()
+    {
+        if (DataManager.Instance.PlayerData.IsTutorialBasicDone) return;
+
+        DataManager.Instance.PlayerData.IsTutorialBasicDone = true;
         ShowTutorialObject(null, false);
         GameplayUIManager.Instance.TutorialUI.HideAll();
+        DataManager.Instance.SavePlayerData();
+    }
+
+    public void EndTutorialPowerUp()
+    {
+        if (DataManager.Instance.PlayerData.IsTutorialPowerUpDone) return;
+
+        DataManager.Instance.PlayerData.IsTutorialPowerUpDone = true;
+        GameplayUIManager.Instance.TutorialUI.HideAll();
+        DataManager.Instance.SavePlayerData();
     }
 
     private void HandleClickCard(BoosterCardSO boosterCard)

@@ -50,6 +50,26 @@ public class BoosterRuntimeData
         return newlyUnlocked;
     }
 
+    public List<BoosterCardSO> OnUnlockedAll(BoosterDatabaseSO database)
+    {
+        if (_unlockSet == null) Init();
+
+        totalWins = 100;
+        
+        var newlyUnlocked = new List<BoosterCardSO>();
+
+        foreach (var card in database.GetAllUnlockedCards())
+        {
+            if (_unlockSet.Add(card.id))
+            {
+                unlockedIds.Add(card.id);
+                newlyUnlocked.Add(card);
+            }
+        }
+        
+        return newlyUnlocked;
+    }
+
     // =============================================
     // Internal
     // =============================================

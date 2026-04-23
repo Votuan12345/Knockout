@@ -5,6 +5,7 @@ public static class GameConst
     public const string PlayerTag = "Player";
     public const string NpcTag = "NPC";
     public const string WallTag = "Wall";
+    public const string PenguinTag = "Penguin";
     
     public const int PlayerLayer = 7;
     public const int NPCLayer = 8;

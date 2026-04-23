@@ -4,7 +4,6 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Game.Penguin
 {
@@ -17,6 +16,10 @@ namespace Game.Penguin
         [SerializeField] protected GameObject superPowerObject;
         [SerializeField] protected Anchor anchor;
         [SerializeField] protected SuperCannon superCannon;
+        [SerializeField] protected Spinjitzu spinjitzu;
+        [SerializeField] protected GameObject fireAura;
+        [SerializeField] protected Mushroom mushroom;
+        
         #region Effect Modifier
 
         private PenguinEffectState effectState;
@@ -28,6 +31,9 @@ namespace Game.Penguin
         public bool  IsSuperpowered => EffectState.IsSuperpowered;
         public bool  IsAnchorReturn => EffectState.IsAnchorReturn;
         public bool IsSuperCannon => EffectState.IsSuperCannon;
+        public bool IsSpinjitzu =>  EffectState.IsSpinjitzu;
+        public bool IsGiantGrowth => EffectState.IsGiantGrowth;
+        public bool IsMushroom => EffectState.IsMushroom;
         
         public void ResetEffectModifiers()
         {
@@ -46,6 +52,8 @@ namespace Game.Penguin
         public Rigidbody Rigidbody => _rb;
         public float MassOrigin { get; protected set; } = 1f;
         public Anchor GetAnchor => anchor;
+        public Mushroom GetMushroom => mushroom;
+        public Spinjitzu GetSpinjitzu => spinjitzu;
         
         private Vector3 startPosition;
         private Vector3 startRotation;
@@ -81,8 +89,10 @@ namespace Game.Penguin
                 MassOrigin = _rb.mass;
             }
             
+            if (spinjitzu != null) spinjitzu.Init(transform);
+            
             var coll = GetComponent<Collider>();
-            if(iceCube != null && coll != null) iceCube.IgnoreCollider(coll);
+            if(mushroom != null) mushroom.IgnoreCollider(coll);
         }
 
         public virtual void ExecuteAction()
@@ -427,6 +437,9 @@ namespace Game.Penguin
 
         public virtual void ApplyEffectVisuals()
         {
+            if (fireAura != null && fireAura.gameObject.activeSelf != IsGiantGrowth)
+                fireAura.SetActive(IsGiantGrowth);
+            
             if (superPowerObject != null && superPowerObject.activeSelf != IsSuperpowered)
                 superPowerObject.SetActive(IsSuperpowered);
 
@@ -439,6 +452,18 @@ namespace Game.Penguin
             if (superCannon != null && superCannon.gameObject.activeSelf != IsSuperCannon)
             {
                 superCannon.gameObject.SetActive(EffectState.IsSuperCannon);
+                
+                if(!IsSuperCannon) superCannon.Stop();
+            }
+
+            if (spinjitzu != null && spinjitzu.gameObject.activeSelf != IsSpinjitzu)
+            {
+                spinjitzu.gameObject.SetActive(EffectState.IsSpinjitzu);
+            }
+
+            if (mushroom != null && mushroom.gameObject.activeSelf != IsMushroom)
+            {
+                mushroom.gameObject.SetActive(EffectState.IsMushroom);
             }
         }
         #endregion

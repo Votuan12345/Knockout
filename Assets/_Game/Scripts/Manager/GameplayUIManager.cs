@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Cysharp.Text;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class GameplayUIManager : Singleton<GameplayUIManager>
@@ -13,6 +14,8 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     [SerializeField] private WinUI winUI;
     [SerializeField] private PowerUpSelectionUI powerUpSelectionUI;
     [SerializeField] private NotificationController notificationController;
+    [SerializeField] private PowerUpReviewUI  powerUpReviewUI;
+    [SerializeField] private PowerUpGiftPopup  powerUpGiftPopup;
     
     //[SerializeField] private PauseUI pauseUI;
     [SerializeField] private RewardPopupController rewardPopupController;
@@ -20,10 +23,12 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     [SerializeField] private int rewardValue = 15;
     [SerializeField] private Button marketingButton;
     [SerializeField] private MarketingSkinPanel marketingPanel;
-    [SerializeField] private Button disableUI;
+    [FormerlySerializedAs("disableUI")] [SerializeField] private Button disableButton;
     [SerializeField] private List<GameObject> marketingObjects;
     [SerializeField] private TutorialUI tutorialUI;
     [SerializeField] private RewardPopupController collectedCoinUI;
+    [SerializeField] private Button hackIceButton;
+    [SerializeField] private HackCoin hackIcePanel;
     
     private bool isDisableUI;
     
@@ -36,26 +41,49 @@ public class GameplayUIManager : Singleton<GameplayUIManager>
     public RewardPopupController RewardPopupController => rewardPopupController;
     public TutorialUI TutorialUI => tutorialUI;
     public PowerUpSelectionUI PowerUpSelectionUI => powerUpSelectionUI;
+    public PowerUpReviewUI PowerUpReviewUI => powerUpReviewUI;
+    public PowerUpGiftPopup  PowerUpGiftPopup => powerUpGiftPopup;
     
     private void Start()
     {
-        if (marketingButton != null && marketingPanel != null && marketingButton.gameObject.activeSelf)
+        if (marketingButton != null)
         {
-            marketingButton.onClick.AddListener(marketingPanel.Show);
-        }
-        
-        if (disableUI != null && marketingObjects != null && disableUI.gameObject.activeSelf)
-        {
-            isDisableUI = true;
-            disableUI.onClick.AddListener(OnClickDisableUI);
+            if (marketingPanel != null && ManagerAds.ins != null && ManagerAds.ins.isMaketing)
+            {
+                marketingButton.onClick.AddListener(marketingPanel.Show);
+                marketingButton.gameObject.SetActive(true);
+            }
+            else marketingButton.gameObject.SetActive(false);
         }
 
+        if (disableButton != null)
+        {
+            if (marketingObjects != null && ManagerAds.ins != null && ManagerAds.ins.isMaketing)
+            {
+                disableButton.gameObject.SetActive(true);
+                isDisableUI = true;
+                disableButton.onClick.AddListener(OnClickDisableUI);
+            }
+            else disableButton.gameObject.SetActive(false);
+        }
+
+        if (hackIceButton != null)
+        {
+            if (hackIcePanel != null && ManagerAds.ins != null && ManagerAds.ins.isMaketing)
+            {
+                hackIceButton.onClick.AddListener(() => hackIcePanel.Show());
+                hackIceButton.gameObject.SetActive(true);
+            }
+            else hackIceButton.gameObject.SetActive(false);
+        }
+        
         if (!rewardPopupController.gameObject.activeSelf)
         {
             rewardPopupController.gameObject.SetActive(true);
         }
 
-        powerUpSelectionUI.Init(GameManager.Instance.BoosterDatabase);
+        powerUpSelectionUI.Init(GameManager.Instance.BoosterDatabase, GameplayManager.Instance.BoosterExecutor);
+        powerUpGiftPopup.Init();
     }
 
     public void RestartGameUI()

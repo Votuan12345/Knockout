@@ -12,15 +12,11 @@ namespace Game.Penguin
         
         protected readonly Dictionary<Renderer, Material[]> mapFadeMaterials = new Dictionary<Renderer, Material[]>();
         protected readonly Dictionary<Renderer, Material[]> mapOrginalMaterials = new Dictionary<Renderer, Material[]>();
-        
-        private void OnEnable()
-        {
-            GameplayManager.Instance.OnTierChange += force.SetTier;
-        }
 
-        private void OnDisable()
+        public override void Init()
         {
-            GameplayManager.Instance.OnTierChange -= force.SetTier;
+            base.Init();
+            GameplayManager.Instance.OnTierChange += force.SetTier;
         }
 
         private void Start()
@@ -41,6 +37,11 @@ namespace Game.Penguin
                 var newMaterials = CreateFadeMaterials(item.sharedMaterials, alphaInvimcible);
                 mapFadeMaterials.Add(item, newMaterials);
             }
+        }
+
+        public void SetDefaultForce()
+        {
+            force.SetTier(3);
         }
         
         public void ApplyFade()
@@ -63,6 +64,12 @@ namespace Game.Penguin
                 
                 renderer.sharedMaterials = mats;
             }
+        }
+
+        private void OnDestroy()
+        {
+            if(GameplayManager.Instance != null)
+                GameplayManager.Instance.OnTierChange -= force.SetTier;
         }
     }
 }

@@ -74,6 +74,9 @@ MonoBehaviour:
   sfx_counDown: {fileID: 8300000, guid: 97929549e65c5654896e069e38e9a6cd, type: 3}
   sfx_up: {fileID: 8300000, guid: 4b9ba15ce32861d43b5f02364542c03b, type: 3}
   sfxCollect: {fileID: 8300000, guid: c8eefec5bcfb7584888b7e00a054167c, type: 3}
+  sfx_Shoot: {fileID: 8300000, guid: 649cc30ce95324e4aa79774acc1090b1, type: 3}
+  sfx_GrenadeExplosion: {fileID: 8300000, guid: e219c672c25d9c34f8a950442c83b9d2,
+    type: 3}
   sfx_freeze: {fileID: 0}
   sfx_mario_up: {fileID: 0}
   sfx_saiyan: {fileID: 0}

@@ -1,19 +1,36 @@
 ﻿using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using Game.Penguin;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Game/Booster/Effects/Anchor Return", fileName = "Anchor_ReturnEffect")]
 public class AnchorReturnSO : BoosterEffectSO
 {
+    [SerializeField] private float teleportDelay = 0.3f;
+    
     private bool telePort;
+    private Sequence effectSequence;
     
     public override void Apply(BoosterContext context)
     {
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_up);
+        var anchor = context.Player.GetAnchor;
+        
         context.Player.EffectState.IsAnchorReturn = true;
-        context.Player.GetAnchor.SetEndPoint(context.Player.transform);
-        context.Player.GetAnchor.transform.position = context.Player.transform.position;
+        anchor.SetEndPoint(context.Player.transform);
+        anchor.transform.position = context.Player.transform.position;
         context.Player.ApplyEffectVisuals();
+        
+        effectSequence?.Kill();
+        effectSequence = DOTween.Sequence();
+        
+        float endY1 = context.Player.transform.position.y + 2.5f;
+        float endY2 = context.Player.transform.position.y;
+        
+        effectSequence.Append(anchor.transform.DOMoveY(endY1, 0.3f)
+            .SetEase(Ease.OutSine));
+        effectSequence.Append(anchor.transform.DOMoveY(endY2, 0.3f).SetEase(Ease.InSine));
+        
         telePort = false;
     }
 
@@ -26,6 +43,8 @@ public class AnchorReturnSO : BoosterEffectSO
     {
         if (telePort) return;
         telePort = true;
+        
+        effectSequence?.Kill();
         context.Player.EffectState.IsAnchorReturn = false;
         context.Player.GetAnchor.ResetEndPoint();
         context.Player.ApplyEffectVisuals();
@@ -41,7 +60,7 @@ public class AnchorReturnSO : BoosterEffectSO
         player.gameObject.SetActive(false);
 
         await UniTask.Delay(
-            System.TimeSpan.FromSeconds(0.3f),
+            System.TimeSpan.FromSeconds(teleportDelay),
             ignoreTimeScale: true,
             cancellationToken: player.destroyCancellationToken
         );

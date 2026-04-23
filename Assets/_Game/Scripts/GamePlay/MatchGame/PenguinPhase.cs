@@ -44,6 +44,7 @@ public class PenguinPhase : MonoBehaviour
         foreach (var p in penguinNpcs)
             p.gameObject.SetActive(true);
         
+        penguinPlayerController.SetDefaultForce();
         penguinPlayerController.gameObject.SetActive(true);
     }
 
@@ -64,15 +65,6 @@ public class PenguinPhase : MonoBehaviour
     
     public async UniTask RunTurn(int turn, CancellationToken token)
     {
-        // penguinPlayerController.Rigidbody.isKinematic = true;
-        // penguinPlayerController.Rigidbody.interpolation = RigidbodyInterpolation.None;
-        //
-        // await UniTask.Yield(PlayerLoopTiming.FixedUpdate, token);
-        //
-        // penguinPlayerController.Rigidbody.position = penguinPlayerController.transform.position;        
-        // penguinPlayerController.Rigidbody.rotation = penguinPlayerController.transform.rotation;  
-        // Physics.SyncTransforms();         
-        
         penguinPlayerController.EnterTweenMode();
         GameplayManager.Instance.CameraController.PenguinRotation = true;
         
@@ -80,13 +72,6 @@ public class PenguinPhase : MonoBehaviour
     
         GameplayManager.Instance.CameraController.PenguinRotation = false;
         GameplayManager.Instance.CameraController.SyncYawWithPenguin();
-        
-        // penguinPlayerController.Rigidbody.position = penguinPlayerController.transform.position;
-        // penguinPlayerController.Rigidbody.rotation = penguinPlayerController.transform.rotation;
-        // Physics.SyncTransforms();
-        //
-        // penguinPlayerController.Rigidbody.isKinematic = false;  
-        // penguinPlayerController.Rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
         
         penguinPlayerController.ExitTweenMode();
         
@@ -110,8 +95,10 @@ public class PenguinPhase : MonoBehaviour
         
         BotBehaviorAssigner.Assign(aliveNpcs);
 
+        var playerData = DataManager.Instance.PlayerData;
+        
         // Tutorial set npc tutorial
-        if (!DataManager.Instance.PlayerData.IsTutorial)
+        if (!playerData.IsTutorialBasicDone)
         {
             npcTutorial = null;
             
@@ -138,13 +125,28 @@ public class PenguinPhase : MonoBehaviour
         }
         
         // Tutorial
-        if (turn == 1 && !DataManager.Instance.PlayerData.IsTutorial)
+        if (turn == 1)
         {
-            await tutorial.RunTutorial(npcTutorial, token);
+            if (!playerData.IsTutorialBasicDone)
+            {
+                // Match 1 — tutorial cơ bản, KHÔNG show PowerUp
+                await tutorial.RunTutorialBasic(npcTutorial, token);
+            }
+            else if (!playerData.IsTutorialPowerUpDone)
+            {
+                // Match 2 — popup tặng thẻ + tutorial PowerUp
+                await tutorial.RunTutorialPowerUp(npcTutorial, token);
+            }
+            else
+            {
+                // Match 3+ — bình thường
+                GameplayUIManager.Instance.PowerUpSelectionUI.Show();
+            }
         }
         else
         {
-            GameplayUIManager.Instance.PowerUpSelectionUI.Show();
+            if (playerData.IsTutorialBasicDone)
+                GameplayUIManager.Instance.PowerUpSelectionUI.Show();
         }
         
         Countdown(countDown, token).Forget();
@@ -155,7 +157,16 @@ public class PenguinPhase : MonoBehaviour
     private async UniTask ExecutePhase(CancellationToken token)
     {
         GameLogger.Log("Execute phase");
+        var card = GameplayUIManager.Instance.PowerUpSelectionUI.GetSelectedCard();
         await GameplayUIManager.Instance.PowerUpSelectionUI.ApplyAndHideAsync(token);
+        
+        // Review
+        if (card != null)
+        {
+            await UniTask.Delay(200, cancellationToken: token);
+            await GameplayUIManager.Instance.PowerUpReviewUI.ShowAsync(card, token);
+        }
+        //
         
         await UniTask.Delay(550, cancellationToken: token);
         
@@ -192,7 +203,7 @@ public class PenguinPhase : MonoBehaviour
             p.ShowArrow(false);
         }
 
-        if (npcTutorial != null && !DataManager.Instance.PlayerData.IsTutorial)
+        if (npcTutorial != null && !DataManager.Instance.PlayerData.IsTutorialBasicDone)
         {
             tutorial.ShowTutorialObject(npcTutorial, false);
         }
@@ -212,9 +223,9 @@ public class PenguinPhase : MonoBehaviour
         
         if (checkBooster)
         {
-            await UniTask.Delay(750, cancellationToken: token);
+            await GameplayUIManager.Instance.PowerUpReviewUI.HideAsync(token);
+            await UniTask.Delay(350, cancellationToken: token);
         }
-        
     }
 
     private async UniTask Countdown(int seconds, CancellationToken token)

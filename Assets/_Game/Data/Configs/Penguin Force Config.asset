@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Penguin Force Config
   m_EditorClassIdentifier: 
   minTier: 1
-  maxTier: 10
+  maxTier: 15
   baseForce: 5.5
   tierMultiplier: 1.2

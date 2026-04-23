@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -26,14 +27,13 @@ public class MarketingSkinPanel : MonoBehaviour
     private void Start()
     {
         exitButton.onClick.AddListener(Hide);
-
+        
         foreach (var tap in skinTaps)
         {
             tap.Init();
             tap.OnTapClicked += OnTapClicked;
         }
-
-        // Pre-spawn đủ item cho tab nhiều nhất
+        
         int maxCount = 0;
         foreach (var tap in skinTaps)
             if (tap.SkinDatabase.GetAll().Count > maxCount)
@@ -41,8 +41,7 @@ public class MarketingSkinPanel : MonoBehaviour
 
         for (int i = 0; i < maxCount; i++)
             SpawnItem();
-
-        // Show tab đầu tiên
+        
         if (skinTaps.Count > 0)
             ShowTab(skinTaps[0]);
     }

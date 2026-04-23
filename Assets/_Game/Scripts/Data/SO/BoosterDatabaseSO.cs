@@ -5,7 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Game/Booster/Booster Database", fileName = "BoosterDatabase")]
 public class BoosterDatabaseSO : ScriptableObject
 {
-    private const int DefaultUnlockCount = 3;
+    private const int DefaultUnlockCount = 5;
     private const int WinsPerUnlock = 3;
 
     [SerializeField] private List<BoosterCardSO> allCards = new();
@@ -55,6 +55,17 @@ public class BoosterDatabaseSO : ScriptableObject
         foreach (var card in allCards)
             if (card != null && card.unlockAfterWins <= totalWins)
                 result.Add(card);
+
+        return result;
+    }
+
+    public List<BoosterCardSO> GetAllUnlockedCards()
+    {
+        if (_cardMap == null) Build();
+
+        var result = new List<BoosterCardSO>();
+        foreach (var card in allCards)
+            result.Add(card);
 
         return result;
     }

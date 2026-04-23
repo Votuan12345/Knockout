@@ -8,31 +8,32 @@ public class SuperCannon : MonoBehaviour
     [SerializeField] protected Bullet bulletPrefab;
     [SerializeField] protected Transform boosterParent;
     [SerializeField] protected Transform spawnPoint;
-    
+    [SerializeField] private GameObject shootVfx;
+    [SerializeField] private ExplosionEffect explosionPrefab;
+    [SerializeField] private Transform explosionParent;
+
+    private ObjectPool<ExplosionEffect> _explosionPool;
     private ObjectPool<Bullet> bulletPool;
     private readonly HashSet<Bullet> activeBullets = new HashSet<Bullet>();
-    
+
     private void Awake()
     {
-        if (bulletPool == null)
-        {
-            bulletPool = new ObjectPool<Bullet>(bulletPrefab, boosterParent, 1);
-        }
+        bulletPool = new ObjectPool<Bullet>(bulletPrefab, boosterParent, 1);
+        _explosionPool = new ObjectPool<ExplosionEffect>(explosionPrefab, explosionParent, 1);
     }
 
     public void Shoot(Vector3 force)
     {
-        if (bulletPool == null)
-        {
-            bulletPool = new ObjectPool<Bullet>(bulletPrefab, boosterParent, 1);
-        }
-        
         var bullet = bulletPool.Get();
         bullet.transform.position = spawnPoint.position;
-        bullet.transform.rotation = Quaternion.identity;
-        
+        bullet.transform.rotation = transform.rotation;
+
         activeBullets.Add(bullet);
+        bullet.OnHit += HandleBulletHit;
         bullet.OnStop += HandleBulletStop;
+        
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_Shoot);
+        shootVfx.SetActive(true);
         bullet.AddForce(force);
     }
 
@@ -44,9 +45,17 @@ public class SuperCannon : MonoBehaviour
             activeBullets.Remove(bullet);
         }
     }
-    
+
+    private void HandleBulletHit(Bullet bullet, Vector3 hitPos)
+    {
+        var effect = _explosionPool.Get();
+        effect.Play(hitPos, () => _explosionPool.Release(effect)).Forget();
+    }
+
     public void Stop()
     {
+        if (activeBullets.Count == 0) return;
+
         var bullets = new List<Bullet>(activeBullets);
 
         foreach (var bullet in bullets)

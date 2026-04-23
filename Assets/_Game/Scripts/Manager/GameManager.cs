@@ -40,6 +40,11 @@ public class GameManager : Singleton<GameManager>
     private void Start()
     {
         PlayerData = DataManager.Instance.PlayerData;
+        
+        if (ManagerAds.ins != null && ManagerAds.ins.isMaketing)
+        {
+            DataManager.Instance.UnlockAllBoosters();
+        }
     }
 
     public void EquipSkin(string id, SkinType type)

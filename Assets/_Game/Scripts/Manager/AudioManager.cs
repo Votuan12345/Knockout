@@ -44,7 +44,9 @@ public class AudioManager : Singleton<AudioManager>
     public AudioClip sfx_counDown;
     public AudioClip sfx_up;
     public AudioClip sfxCollect;
-    
+
+    public AudioClip sfx_Shoot;
+    public AudioClip sfx_GrenadeExplosion;
     public AudioClip sfx_freeze;
     public AudioClip sfx_mario_up;
     public AudioClip sfx_saiyan;

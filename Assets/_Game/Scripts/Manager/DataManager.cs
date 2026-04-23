@@ -175,12 +175,6 @@ public class DataManager : Singleton<DataManager>
 
         return changed;
     }
-    
-    public List<BoosterCardSO> OnBoosterWin()
-    {
-        var newCards = PlayerData.BoosterData.OnWin(boosterDatabaseSO);
-        return newCards;
-    }
 
     #endregion
 
@@ -271,6 +265,19 @@ public class DataManager : Singleton<DataManager>
             SkinType.PenguinSkin   => GetPenguinSkin(id),
             _                      => null
         };
+    }
+    
+    // Marketing
+    public List<BoosterCardSO> UnlockAllBoosters()
+    {
+        var newCards = PlayerData.BoosterData.OnUnlockedAll(boosterDatabaseSO);
+        return newCards;
+    }
+    
+    public List<BoosterCardSO> OnBoosterWin()
+    {
+        var newCards = PlayerData.BoosterData.OnWin(boosterDatabaseSO);
+        return newCards;
     }
 
     #endregion

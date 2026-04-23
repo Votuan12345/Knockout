@@ -9,10 +9,12 @@ namespace Game.Penguin
         
         [Header("Scale Settings")]
         [SerializeField] private float minScale = 0.5f;
-        [SerializeField] private float maxScale = 1f;
+        [SerializeField] private float maxScale = 1.3f;
 
         public void UpdateScale(int tier, int minTier, int maxTier)
         {
+            if (arrowVisual == null) arrowVisual = transform;
+            
             float t      = Mathf.InverseLerp(minTier, maxTier, tier);
             float scaleZ = Mathf.Lerp(minScale, maxScale, t);
             
