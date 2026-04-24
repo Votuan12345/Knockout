@@ -23,7 +23,10 @@ public class RerollSystem
 
     public void ResetForNewMatch()
     {
-        _usedFreeReroll = false;
+        //_usedFreeReroll = false;
+        
+        // luon luon ads
+        _usedFreeReroll = true;
         _bonusRerolls   = 0;
         _shownThisTurn.Clear();
         _usedThisTurn.Clear();

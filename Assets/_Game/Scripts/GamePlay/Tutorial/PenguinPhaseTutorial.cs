@@ -126,7 +126,8 @@ public class PenguinPhaseTutorial : MonoBehaviour
         await UniTask.WaitUntil(
             () => boosterConfirmed,
             cancellationToken: token);
-
+        
+        EndTutorialPowerUp();
         tutorialUI.ShowBoosterObject(false);
         boosterUI.OnClickCard -= HandleClickCard;
     }

@@ -16,7 +16,7 @@ MonoBehaviour:
     isSoundOn: 1
     isMusicOn: 1
     isVibrateOn: 1
-    money: 16
+    money: 18
     isTutorialBasicDone: 1
     isTutorialPowerUpDone: 1
     equippedOutfitId: o1
@@ -29,9 +29,4 @@ MonoBehaviour:
       - BoosterCard_Invisible
       - BoosterCard_FrozenShock
       - BoosterCard_AnchorReturn
-      - BoosterCard_SuperPower
-      - BoosterCard_SuperCannon
-      - BoosterCard_Spinjitzu
-      - BoosterCard_Mushroom
-      - BoosterCard_Shuffle
-      totalWins: 100
+      totalWins: 0

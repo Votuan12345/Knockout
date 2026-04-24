@@ -1168,7 +1168,7 @@ MonoBehaviour:
   rewardedAdsAdUnitId: 83e453de868affea
   firstOpenTime: 90
   timeShowAds: 60
-  isMaketing: 1
+  isMaketing: 0
   showAds: 1
   isShowInterEndTurn: 0
   AppOpenAdUnitId: a98cdae81601a9cd

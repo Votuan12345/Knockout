@@ -135,8 +135,6 @@ public class MatchGameController : MonoBehaviour
         
         if (!playerData.IsTutorialBasicDone)
             penguinPhaseTutorial.EndTutorialBasic();
-        else if (!playerData.IsTutorialPowerUpDone)
-            penguinPhaseTutorial.EndTutorialPowerUp();
     }
 
     public void StartGame()

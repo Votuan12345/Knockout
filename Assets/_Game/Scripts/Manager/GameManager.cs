@@ -13,6 +13,7 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private PenguinSkinDatabaseSO penguinSkinDatabase;
     [SerializeField] private VibrationManager vibrationManager;
     [SerializeField] private BoosterDatabaseSO boosterDatabase;
+    [SerializeField] private bool isUnlockAllBooster;
     
 #if UNITY_EDITOR
     [SerializeField] private MapId _debugMapId = MapId.IceArena;
@@ -41,7 +42,7 @@ public class GameManager : Singleton<GameManager>
     {
         PlayerData = DataManager.Instance.PlayerData;
         
-        if (ManagerAds.ins != null && ManagerAds.ins.isMaketing)
+        if ((ManagerAds.ins != null && ManagerAds.ins.isMaketing) || isUnlockAllBooster)
         {
             DataManager.Instance.UnlockAllBoosters();
         }

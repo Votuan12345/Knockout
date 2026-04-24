@@ -143,11 +143,17 @@ public class PenguinUI : MonoBehaviour
     private void UpdateButtons()
     {
         //bool atSoftMax = _currentPower >= config.softMaxTier;
-
-        if (_hardUnlocked && unlockPowerButton.gameObject.activeSelf)
+        var playerData = DataManager.Instance.PlayerData;
+        bool isTutorial = playerData.IsTutorialBasicDone && playerData.IsTutorialPowerUpDone;
+        
+        if ((!isTutorial || _hardUnlocked) && unlockPowerButton.gameObject.activeSelf)
         {
             //tapAdd.gameObject.SetActive(true);
             unlockPowerButton.gameObject.SetActive(false);
+        }
+        else if (isTutorial && !_hardUnlocked && !unlockPowerButton.gameObject.activeSelf)
+        {
+            unlockPowerButton.gameObject.SetActive(true);
         }
         // else
         // {
