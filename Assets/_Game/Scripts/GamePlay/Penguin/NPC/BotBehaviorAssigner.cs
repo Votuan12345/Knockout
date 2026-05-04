@@ -5,18 +5,18 @@ namespace Game.Penguin
 {
     public static class BotBehaviorAssigner
     {
-        private const int HideCountMin = 1;
+        private const int HideCountMin = 0;
         private const int HideCountMax = 2; 
 
         public static void Assign(IReadOnlyList<PenguinNpcController> npcs)
         {
             if (npcs == null || npcs.Count == 0) return;
 
-            int total     = npcs.Count;
+            int total = npcs.Count;
             int hideCount = Mathf.Min(Random.Range(HideCountMin, HideCountMax + 1), total);
             int remaining = total - hideCount;
 
-            // 50/50 Attack vs Random trong phần còn lại
+            // 50/50 Attack vs Random
             int attackCount = Mathf.RoundToInt(remaining * 0.5f);
             int randomCount = remaining - attackCount;
 

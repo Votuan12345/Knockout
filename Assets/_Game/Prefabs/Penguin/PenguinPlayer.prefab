@@ -560,8 +560,10 @@ MonoBehaviour:
   superCannon: {fileID: 2264250703438621134}
   spinjitzu: {fileID: 7935209330878321383}
   fireAura: {fileID: 3672938351689676707}
+  mushroom: {fileID: 0}
   playerArrowManager: {fileID: 7559965025651157468}
   playerModelPenguinManager: {fileID: 4047764868707869300}
+  cloningClonePool: {fileID: 0}
 --- !u!114 &9050037240972725502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -650,6 +652,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Spinjitzu
+      objectReference: {fileID: 0}
+    - target: {fileID: 9115633615069655930, guid: ed1c682be71721845b6d8847abc40358,
+        type: 3}
+      propertyPath: m_Layer
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 9115633615069655930, guid: ed1c682be71721845b6d8847abc40358,
         type: 3}
@@ -1520,6 +1527,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Cube_Ice
+      objectReference: {fileID: 0}
+    - target: {fileID: 7627543799523642542, guid: cec0375c70679f6438ea23a608cb3975,
+        type: 3}
+      propertyPath: m_Layer
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 7627543799523642542, guid: cec0375c70679f6438ea23a608cb3975,
         type: 3}

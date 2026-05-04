@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5186ead8352b451c98ba75df79791a59, type: 3}
-  m_Name: 9_BoosterCard_Shuffle
+  m_Name: 11_BoosterCard_Shuffle
   m_EditorClassIdentifier: 
   id: BoosterCard_Shuffle
   cardName: Shuffle
@@ -23,4 +23,4 @@ MonoBehaviour:
   price: 25
   turnCount: 1
   effect: {fileID: 11400000, guid: 4920e7983364bdd44a7ca825a2da6289, type: 2}
-  unlockAfterWins: 12
+  unlockAfterWins: 18

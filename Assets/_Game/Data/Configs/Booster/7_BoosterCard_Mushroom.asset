@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5186ead8352b451c98ba75df79791a59, type: 3}
-  m_Name: 10_BoosterCard_Mushroom
+  m_Name: 7_BoosterCard_Mushroom
   m_EditorClassIdentifier: 
   id: BoosterCard_Mushroom
   cardName: Mushroom
@@ -23,4 +23,4 @@ MonoBehaviour:
   price: 20
   turnCount: 1
   effect: {fileID: 11400000, guid: 52784395672128c4f8172e101636a017, type: 2}
-  unlockAfterWins: 15
+  unlockAfterWins: 6

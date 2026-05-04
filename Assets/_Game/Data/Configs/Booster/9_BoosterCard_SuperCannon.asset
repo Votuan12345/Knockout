@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5186ead8352b451c98ba75df79791a59, type: 3}
-  m_Name: 7_BoosterCard_SuperCannon
+  m_Name: 9_BoosterCard_SuperCannon
   m_EditorClassIdentifier: 
   id: BoosterCard_SuperCannon
   cardName: Super Cannon
@@ -24,4 +24,4 @@ MonoBehaviour:
   price: 20
   turnCount: 1
   effect: {fileID: 11400000, guid: 391729d8ee492674da46b1322b04d900, type: 2}
-  unlockAfterWins: 6
+  unlockAfterWins: 12

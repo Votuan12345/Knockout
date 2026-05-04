@@ -32,6 +32,7 @@ public class Jelly : MonoBehaviour
         
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_bodyCollide);
         Bounce(penguin, collision, isAnimate);
+        HandleCollision(penguin);
     }
 
     protected virtual void Bounce(PenguinController penguin, Collision collision, bool animate = true)
@@ -55,6 +56,11 @@ public class Jelly : MonoBehaviour
         rb.AddForce(force * bounceDir, ForceMode.Impulse);
 
         if(animate) BounceAnimation();
+    }
+
+    protected virtual void HandleCollision(PenguinController penguin)
+    {
+        
     }
 
     [Button("Test Animation")]

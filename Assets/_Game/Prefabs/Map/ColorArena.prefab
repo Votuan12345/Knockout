@@ -533,7 +533,7 @@ GameObject:
   - component: {fileID: 592148046258011617}
   m_Layer: 10
   m_Name: DeadZone
-  m_TagString: Untagged
+  m_TagString: DeadZone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

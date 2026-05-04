@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Game.Penguin;
 using UnityEngine;
 
 public class SuperCannon : MonoBehaviour
@@ -14,6 +15,7 @@ public class SuperCannon : MonoBehaviour
 
     private ObjectPool<ExplosionEffect> _explosionPool;
     private ObjectPool<Bullet> bulletPool;
+    private PenguinController  _owner;
     private readonly HashSet<Bullet> activeBullets = new HashSet<Bullet>();
 
     private void Awake()
@@ -21,7 +23,12 @@ public class SuperCannon : MonoBehaviour
         bulletPool = new ObjectPool<Bullet>(bulletPrefab, boosterParent, 1);
         _explosionPool = new ObjectPool<ExplosionEffect>(explosionPrefab, explosionParent, 1);
     }
-
+    
+    public void Init(PenguinController owner)
+    {
+        _owner = owner;
+    }
+    
     public void Shoot(Vector3 force)
     {
         var bullet = bulletPool.Get();
@@ -46,8 +53,13 @@ public class SuperCannon : MonoBehaviour
         }
     }
 
-    private void HandleBulletHit(Bullet bullet, Vector3 hitPos)
+    private void HandleBulletHit(Bullet bullet, Vector3 hitPos, PenguinController penguinHit)
     {
+        if (penguinHit != null)
+        {
+            penguinHit.RegisterHit(_owner);
+        }
+        
         var effect = _explosionPool.Get();
         effect.Play(hitPos, () => _explosionPool.Release(effect)).Forget();
     }

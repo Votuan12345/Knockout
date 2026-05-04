@@ -20,7 +20,7 @@ public class MatchGameController : MonoBehaviour
     [SerializeField] private GameObject playerCharacter;
     [SerializeField] private List<GameObject> npcCharacters;
     [SerializeField] private PenguinPhaseTutorial penguinPhaseTutorial;
-
+    
     [Header("Revive")] 
     [SerializeField] private int maxReviveCount = 1;
 
@@ -91,9 +91,8 @@ public class MatchGameController : MonoBehaviour
         {
             penguinNpcController.Init();
         }
-
         penguinPlayerController.Init();
-
+        
         playerStartPosition = playerCharacter.transform.position;
     }
 

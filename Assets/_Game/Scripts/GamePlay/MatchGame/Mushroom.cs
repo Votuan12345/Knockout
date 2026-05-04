@@ -1,14 +1,21 @@
-﻿using UnityEngine;
+﻿using Game.Penguin;
+using UnityEngine;
 
 public class Mushroom : Jelly
 {
-    [SerializeField] private Collider _collider;
-
-    public void IgnoreCollider(Collider targetCollider)
+    private PenguinController _owner;
+    public void Init(PenguinController owner)
     {
-        if (targetCollider != null && _collider != null && targetCollider != _collider)
+        _owner = owner;
+    }
+
+    protected override void HandleCollision(PenguinController penguin)
+    {
+        base.HandleCollision(penguin);
+        
+        if (penguin != null && penguin != _owner)
         {
-            Physics.IgnoreCollision(_collider, targetCollider);
+            penguin.RegisterHit(_owner);
         }
     }
 }

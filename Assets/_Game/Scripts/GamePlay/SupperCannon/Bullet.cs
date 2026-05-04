@@ -11,8 +11,8 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float rotateSpeed = 10f;
     
     public event Action<Bullet> OnStop;
-    public event Action<Bullet, Vector3> OnHit;
-
+    public event Action<Bullet, Vector3, PenguinController> OnHit;
+    
     private bool isGravity = false;
     private bool isStoped = false;
     private bool isPlaySfx = false;
@@ -60,7 +60,8 @@ public class Bullet : MonoBehaviour
         Stop();
         
         Vector3 hitPos = other.contacts[0].point;
-        OnHit?.Invoke(this, hitPos);
+        OnHit?.Invoke(this, hitPos, other.gameObject.GetComponent<PenguinController>());
+        OnHit = null;
     }
 
     public void Stop()

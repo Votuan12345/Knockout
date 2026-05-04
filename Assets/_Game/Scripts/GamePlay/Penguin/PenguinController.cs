@@ -19,6 +19,7 @@ namespace Game.Penguin
         [SerializeField] protected Spinjitzu spinjitzu;
         [SerializeField] protected GameObject fireAura;
         [SerializeField] protected Mushroom mushroom;
+        [SerializeField] private MeteorSpawner meteorSpawner;
         
         #region Effect Modifier
 
@@ -42,7 +43,10 @@ namespace Game.Penguin
         }
 
         public PenguinForceComponent ForceComponent => force;
-
+        public MeteorSpawner MeteorSpawner => meteorSpawner;
+        public Meteor GetMeteor() => meteorSpawner.Get();
+        public IReadOnlyList<Transform> GetMeteorSpawnPoints() => meteorSpawner.GetMeteorSpawnPoints();
+        
         #endregion
 
         protected Rigidbody _rb;
@@ -89,10 +93,11 @@ namespace Game.Penguin
                 MassOrigin = _rb.mass;
             }
             
-            if (spinjitzu != null) spinjitzu.Init(transform);
-            
-            var coll = GetComponent<Collider>();
-            if(mushroom != null) mushroom.IgnoreCollider(coll);
+            if(mushroom != null) mushroom.Init(this);
+            if (spinjitzu != null) spinjitzu.Init(this);
+            if(iceCube != null) iceCube.Init(this);
+            if(superCannon != null) superCannon.Init(this);
+            if(meteorSpawner != null) meteorSpawner.Init(this);
         }
 
         public virtual void ExecuteAction()
@@ -146,6 +151,8 @@ namespace Game.Penguin
 
         public void RegisterHit(PenguinController attacker)
         {
+            if(attacker == this) return;
+            
             LastAttacker = attacker;
             LastHitTime = Time.time;
         }
@@ -158,8 +165,8 @@ namespace Game.Penguin
         #endregion
 
         #region Kill
-
-        public virtual void Kill()
+        
+        public virtual void Kill(bool showEffect = true)
         {
             if (!IsAlive || IsAnchorReturn)
                 return;
@@ -167,22 +174,16 @@ namespace Game.Penguin
             AudioManager.Instance.PlaySFX(AudioManager.Instance.sfx_Water);
 
             IsAlive = false;
-
-            // _rb.velocity = Vector3.zero;
-            // _rb.angularVelocity = Vector3.zero;
-            // _rb.isKinematic = true;
-            // _rb.useGravity = false;
-            // _rb.interpolation = RigidbodyInterpolation.None;
-            // _rb.rotation = transform.rotation;
-            // Physics.SyncTransforms();
-
+            
             EnterTweenMode();
 
             SetFreezeRositionX(_rb, false);
             SetFreezeRositionZ(_rb, false);
             ShowArrow(false);
 
-            PlayDeathEffect().Forget();
+            if(showEffect) PlayDeathEffect().Forget();
+            else gameObject.SetActive(false);
+            
             OnDeath?.Invoke();
         }
 
@@ -216,10 +217,7 @@ namespace Game.Penguin
                     .ToUniTask(cancellationToken: _deadCTS.Token);
 
                 _rb.rotation = transform.rotation;
-                // Physics.SyncTransforms();
-
-                //ExitTweenMode();
-
+                
                 await UniTask.Delay(2000, cancellationToken: _deadCTS.Token);
 
                 gameObject.SetActive(false);

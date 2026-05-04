@@ -163,7 +163,7 @@ namespace Game.Penguin
             }
         }
 
-        public override void Kill()
+        public override void Kill(bool showEffect = true)
         {
             if (WasRecentlyHit() && LastAttacker != null && IsAlive)
             {
@@ -175,7 +175,7 @@ namespace Game.Penguin
                 }
             }
             
-            base.Kill();
+            base.Kill(showEffect);
         }
 
         public override void ResetGame()
@@ -184,16 +184,13 @@ namespace Game.Penguin
             _behavior = BotBehavior.Random; 
         }
         
-        //========Editor========
-        // Thêm vào PenguinNpcController.cs
     #if UNITY_EDITOR
     private void OnDrawGizmosSelected()
     {
         if (evaluator == null) return;
 
         Vector3 origin = transform.position;
-
-        // ── Vẽ 8 hướng raycast check ────────────────────────────────
+        
         int   dirCount  = 8;
         float stepSize  = 1.5f;
         int   checkSteps = 3;
@@ -211,22 +208,18 @@ namespace Game.Penguin
                 Vector3 rayOrigin = new Vector3(checkPos.x, checkPos.y + rayOriginY, checkPos.z);
 
                 bool grounded = Physics.Raycast(rayOrigin, Vector3.down, rayDist);
-
-                // Xanh = có ground, Đỏ = hố
+                
                 Gizmos.color = grounded ? new Color(0f, 1f, 0f, 0.4f) : new Color(1f, 0f, 0f, 0.6f);
                 Gizmos.DrawSphere(checkPos, 0.15f);
                 
-                // Vẽ tia raycast xuống dưới
                 Gizmos.color = grounded ? new Color(0f, 1f, 0f, 0.2f) : new Color(1f, 0f, 0f, 0.3f);
                 Gizmos.DrawLine(rayOrigin, rayOrigin + Vector3.down * rayDist);
-                if (!grounded) break; // dừng như logic thật
+                if (!grounded) break; 
             }
         }
-
-        // ── Vẽ hướng được chọn ──────────────────────────────────────
+        
         if (_chosenDirection != Vector3.zero)
         {
-            // Mũi tên hướng chọn — màu theo behavior
             Gizmos.color = _behavior switch
             {
                 BotBehavior.Hide   => Color.cyan,
@@ -239,8 +232,7 @@ namespace Game.Penguin
             Gizmos.DrawLine(origin + Vector3.up * 0.5f, end);
             Gizmos.DrawSphere(end, 0.2f);
         }
-
-        // ── Label thông tin ─────────────────────────────────────────
+        
         UnityEditor.Handles.color = Color.white;
         UnityEditor.Handles.Label(
             origin + Vector3.up * 2f,
@@ -250,10 +242,9 @@ namespace Game.Penguin
             $"Dir: {_chosenDirection:F2}"
         );
 
-        // ── Vẽ target positions ──────────────────────────────────────
         if (_targetPositions != null)
         {
-            Gizmos.color = new Color(1f, 0.5f, 0f, 0.8f); // cam
+            Gizmos.color = new Color(1f, 0.5f, 0f, 0.8f); 
             foreach (var tPos in _targetPositions)
             {
                 if (tPos == Vector3.zero) continue;

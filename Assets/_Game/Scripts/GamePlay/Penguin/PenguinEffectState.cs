@@ -11,6 +11,7 @@ public class PenguinEffectState
     public bool IsSpinjitzu { get; set; } = false;
     public float SpinjitzuForce { get; set; } = 0f;
     public bool IsMushroom {get; set;} = false;
+    public bool IsCloningTechnique { get; set; } = false;
     
     public void Reset()
     {
@@ -24,5 +25,6 @@ public class PenguinEffectState
         LaunchForce    = 0f;
         SpinjitzuForce = 0f;
         IsMushroom = false;
+        IsCloningTechnique = false;
     }
 }

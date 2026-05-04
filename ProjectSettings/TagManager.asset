@@ -10,6 +10,7 @@ TagManager:
   - FxTemporaire
   - Wall
   - Missile
+  - DeadZone
   layers:
   - Default
   - TransparentFX
@@ -28,7 +29,7 @@ TagManager:
   - Arrow
   - Invisible
   - Bullet
-  - 
+  - Booster
   - 
   - 
   - 

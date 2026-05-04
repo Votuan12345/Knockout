@@ -20,4 +20,9 @@ public class ExplosionEffect : MonoBehaviour
         
         callback?.Invoke();
     }
+
+    public void Stop()
+    {
+        particle.Stop(true);
+    }
 }

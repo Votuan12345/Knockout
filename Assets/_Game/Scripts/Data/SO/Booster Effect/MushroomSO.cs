@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
 using DG.Tweening;
 
-
 [CreateAssetMenu(menuName = "Game/Booster/Effects/Mushroom", fileName = "MushroomEffect")]
 public class MushroomSO : BoosterEffectSO
 {

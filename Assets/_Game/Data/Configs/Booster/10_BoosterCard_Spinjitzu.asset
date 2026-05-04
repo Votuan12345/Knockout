@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5186ead8352b451c98ba75df79791a59, type: 3}
-  m_Name: 8_BoosterCard_Spinjitzu
+  m_Name: 10_BoosterCard_Spinjitzu
   m_EditorClassIdentifier: 
   id: BoosterCard_Spinjitzu
   cardName: Spinjitzu
@@ -23,4 +23,4 @@ MonoBehaviour:
   price: 35
   turnCount: 1
   effect: {fileID: 11400000, guid: 6a87a878b872da84f975ed07c4ce7310, type: 2}
-  unlockAfterWins: 9
+  unlockAfterWins: 15

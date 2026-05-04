@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 5405136942980795888}
   m_Layer: 10
   m_Name: DeadZone
-  m_TagString: Untagged
+  m_TagString: DeadZone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -160,6 +160,15 @@ MonoBehaviour:
   - {fileID: 8354965153139078889}
   groundY: -3.05
   platformGroup: {fileID: 244799966022131474}
+  meteorSpawnPoints:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   scaleReducePerTurn: 0.1
   minScale: 0.1
   jellySpawner: {fileID: 5384742269785951845}

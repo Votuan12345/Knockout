@@ -1,28 +1,30 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 using Game.Penguin;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public abstract class ArenaController : MonoBehaviour
 {
-    public MapId    mapId;
+    public MapId mapId;
     public List<Transform> spawnPoints = new List<Transform>();
     public float groundY;
-    
+
     [SerializeField] protected PlatformGroup platformGroup;
     
     protected ArenaShrinkSystem _shrink;
     protected readonly List<PenguinController> _penguins = new();
     protected MatchGameController matchGameController;
-    
-    public ArenaShrinkSystem Shrink       => _shrink;
-    public PlatformGroup     PlatformGroup => platformGroup;
-    public Vector3           ArenaCenter  => platformGroup.Center;
 
+    public ArenaShrinkSystem Shrink => _shrink;
+    public PlatformGroup PlatformGroup => platformGroup;
+    public Vector3 ArenaCenter => platformGroup.Center;
+    
     public event System.Action OnArenaStart;
     public event System.Action OnArenaEnd;
-    
+
     public virtual void Init(
         MatchGameController matchGameController,
         ArenaShrinkSystem shrinkSystem,
@@ -40,7 +42,7 @@ public abstract class ArenaController : MonoBehaviour
             if (npc != null) npc.SetArenaCenter(ArenaCenter);
         }
     }
-    
+
     public abstract bool CheckShinkMap(int turn);
 
     public async UniTask OnTurnEnd(int turn, CancellationToken token)
@@ -51,7 +53,7 @@ public abstract class ArenaController : MonoBehaviour
     }
 
     protected abstract UniTask HandleTurnEnd(int turn, CancellationToken token);
-    
+
     public List<Transform> Shuffle(List<Transform> source)
     {
         if (source == null || source.Count <= 1)
