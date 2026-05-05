@@ -79,7 +79,7 @@ public class MatchGameController : MonoBehaviour
             ShrinkSystem = arenaShrinkSystem
         }, penguinPlayerController);
 
-        penguinPhase.Init(penguinNpcs, penguinPlayerController, penguinPhaseTutorial, boosterExecutor);
+        penguinPhase.Init(penguinNpcs, penguinPlayerController, penguinPhaseTutorial, boosterExecutor, arena);
         resultChecker.Init(this, penguinNpcs, penguinPlayerController);
 
         // Event

@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class MoveEffect2 : MonoBehaviour
 {
+    [SerializeField] private float targetX;
     [SerializeField] private float targetZ;
     [SerializeField] private float duration = 0.5f;
 
@@ -14,10 +15,14 @@ public class MoveEffect2 : MonoBehaviour
     {
         moveTween?.Kill();
 
-        Vector3 startPos = transform.position;
-        Vector3 targetPos = startPos + transform.forward * targetZ;
+        Vector3 localTarget = new Vector3(
+            transform.localPosition.x + targetX,  
+            transform.localPosition.y,             
+            transform.localPosition.z + targetZ    
+        );
 
-        moveTween = transform.DOMove(targetPos, duration)
+        moveTween = transform
+            .DOLocalMove(localTarget, duration)
             .SetEase(Ease.InOutSine)
             .SetLink(gameObject)
             .SetLoops(-1, LoopType.Yoyo);

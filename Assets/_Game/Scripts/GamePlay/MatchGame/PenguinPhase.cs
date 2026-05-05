@@ -13,7 +13,8 @@ public class PenguinPhase : MonoBehaviour
     private readonly List<PenguinNpcController> aliveNpcs = new List<PenguinNpcController>();
     private PenguinPlayerController penguinPlayerController;
     private BoosterExecutor boosterExecutor;
-
+    private ArenaController arenaController;
+    
     private const int countDown = 8;
 
     //private Difficulty difficulty;
@@ -21,13 +22,13 @@ public class PenguinPhase : MonoBehaviour
     private PenguinPhaseTutorial tutorial;
 
     public void Init(IReadOnlyList<PenguinNpcController> penguinNpcs, PenguinPlayerController penguinPlayerController,
-        PenguinPhaseTutorial tutorial, BoosterExecutor boosterExecutor)
+        PenguinPhaseTutorial tutorial, BoosterExecutor boosterExecutor, ArenaController arenaController)
     {
         this.penguinNpcs.AddRange(penguinNpcs);
         this.penguinPlayerController = penguinPlayerController;
         this.tutorial = tutorial;
         this.boosterExecutor = boosterExecutor;
-        //this.difficulty = GameManager.Instance.GetCurrentDifficulty();
+        this.arenaController = arenaController;
 
         // Initialize the number of targets by the number of penguins in the map
         allPenguins.Clear();
@@ -93,12 +94,15 @@ public class PenguinPhase : MonoBehaviour
         {
             if (p.IsAlive) aliveNpcs.Add(p);
         }
-
+        
+        // Update Bot Behavior
         BotBehaviorAssigner.Assign(aliveNpcs);
 
-        var playerData = DataManager.Instance.PlayerData;
-
+        // map override Bot Behaviors
+        arenaController.OverrideBotBehaviors(aliveNpcs);
+        
         // Tutorial set npc tutorial
+        var playerData = DataManager.Instance.PlayerData;
         if (!playerData.IsTutorialBasicDone)
         {
             npcTutorial = null;
@@ -167,7 +171,6 @@ public class PenguinPhase : MonoBehaviour
             await UniTask.Delay(200, cancellationToken: token);
             await GameplayUIManager.Instance.PowerUpReviewUI.ShowAsync(card, token);
         }
-        //
 
         await UniTask.Delay(550, cancellationToken: token);
 

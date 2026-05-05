@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 5626512452957683177}
   - component: {fileID: 5988177391468908991}
   - component: {fileID: 4318369675634223414}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Mushroom
   m_TagString: Untagged
   m_Icon: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
@@ -152,4 +152,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 018dac99f2634c31ae1d4323388f3682, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _collider: {fileID: 5988177391468908991}

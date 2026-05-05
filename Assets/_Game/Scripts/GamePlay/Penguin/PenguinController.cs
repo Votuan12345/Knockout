@@ -19,7 +19,8 @@ namespace Game.Penguin
         [SerializeField] protected Spinjitzu spinjitzu;
         [SerializeField] protected GameObject fireAura;
         [SerializeField] protected Mushroom mushroom;
-        [SerializeField] private MeteorSpawner meteorSpawner;
+        [SerializeField] protected MeteorSpawner meteorSpawner;
+        [SerializeField] protected Transform model;
         
         #region Effect Modifier
 
@@ -55,13 +56,15 @@ namespace Game.Penguin
         public Vector3 ScaleOrigin { get; protected set; }
         public Rigidbody Rigidbody => _rb;
         public float MassOrigin { get; protected set; } = 1f;
+        
+        public Transform Model => model;
         public Anchor GetAnchor => anchor;
         public Mushroom GetMushroom => mushroom;
         public Spinjitzu GetSpinjitzu => spinjitzu;
         
         private Vector3 startPosition;
         private Vector3 startRotation;
-
+        
         public event Action OnDeath;
 
         protected CancellationTokenSource _deadCTS;
@@ -85,6 +88,7 @@ namespace Game.Penguin
         {
             startPosition = transform.position;
             startRotation = transform.eulerAngles;
+            
             effectState = new PenguinEffectState();
             
             if (_rb == null)

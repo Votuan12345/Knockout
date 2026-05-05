@@ -4,6 +4,12 @@ using UnityEngine;
 public class Mushroom : Jelly
 {
     private PenguinController _owner;
+
+    protected override void Start()
+    {
+        isAnimate = false;
+    }
+
     public void Init(PenguinController owner)
     {
         _owner = owner;

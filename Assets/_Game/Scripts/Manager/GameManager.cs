@@ -44,6 +44,7 @@ public class GameManager : Singleton<GameManager>
         
         if ((ManagerAds.ins != null && ManagerAds.ins.isMaketing) || isUnlockAllBooster)
         {
+            DataManager.Instance.PlayerData.AddMoney(1000);
             DataManager.Instance.UnlockAllBoosters();
         }
     }

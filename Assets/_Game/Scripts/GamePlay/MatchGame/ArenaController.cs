@@ -53,7 +53,10 @@ public abstract class ArenaController : MonoBehaviour
     }
 
     protected abstract UniTask HandleTurnEnd(int turn, CancellationToken token);
-
+    
+    public virtual void OverrideBotBehaviors(
+        IReadOnlyList<PenguinNpcController> aliveNpcs) { }
+    
     public List<Transform> Shuffle(List<Transform> source)
     {
         if (source == null || source.Count <= 1)

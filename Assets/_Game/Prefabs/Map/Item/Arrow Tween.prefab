@@ -96,5 +96,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d169585e2868444788806abdb5609955, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  targetX: 0.55
   targetZ: 0.55
   duration: 0.5

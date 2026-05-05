@@ -5,6 +5,7 @@
         Hide,
         Random,
         Attack,
-        Tutorial
+        Tutorial,
+        Portal
     }
 }

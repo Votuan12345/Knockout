@@ -30,7 +30,7 @@ public class MushroomSO : BoosterEffectSO
     {
         context.Player.EffectState.IsMushroom = false;
         var mushroom = context.Player.GetMushroom;
-        
+
         effectTween?.Kill();
         if (animated)
         {

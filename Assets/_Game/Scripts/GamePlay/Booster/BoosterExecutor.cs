@@ -6,6 +6,7 @@ public class BoosterExecutor : MonoBehaviour
 {
     [SerializeField] private GameObject boosterVFXGameObject;
 
+    private const int priceIncreasePerUse = 10;
     private BoosterContext _context;
     private BoosterCardSO _boosterCard;
     private bool _isApplied;
@@ -29,7 +30,7 @@ public class BoosterExecutor : MonoBehaviour
     public int GetRuntimePrice(BoosterCardSO card)
     {
         _usageCount.TryGetValue(card.id, out int count);
-        return card.price + count * 5;
+        return card.price + count * priceIncreasePerUse;
     }
 
     private void IncrementUsage(BoosterCardSO card)
@@ -101,7 +102,7 @@ public class BoosterExecutor : MonoBehaviour
     public void OnReset()
     {
         RemoveCurrentEffect(false);
-        ResetUsageCount();
+        //ResetUsageCount();
         
         GameplayUIManager.Instance.PowerUpReviewUI.Hide();
     }

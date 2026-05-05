@@ -152,6 +152,8 @@ public class NpcController : MonoBehaviour, ICharacterActor
             targetsTemp.Add(t);
         }
         
+        if (targetsTemp.Count == 0) return null;
+        
         int index = UnityEngine.Random.Range(0, targetsTemp.Count);
         return targetsTemp[index];
     }

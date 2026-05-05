@@ -16,7 +16,7 @@ MonoBehaviour:
   warningDuration: 1.5
   meteorFallSpeed: 15
   spawnHeight: 20
-  groundCheckDist: 0.7
+  groundCheckDist: 2
   platformLayer:
     serializedVersion: 2
     m_Bits: 4096

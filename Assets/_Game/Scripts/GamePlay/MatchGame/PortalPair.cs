@@ -6,8 +6,8 @@ public class PortalPair
 {
     public Portal PortalA;
     public Portal PortalB;
-    public int    GroupId; 
-    
+    public int GroupId;
+
     public void Init()
     {
         PortalA.Init(PortalB, GroupId);

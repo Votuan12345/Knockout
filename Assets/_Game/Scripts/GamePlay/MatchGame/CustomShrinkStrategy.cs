@@ -9,12 +9,12 @@ public class CustomShrinkStrategy : IShrinkStrategy
 {
     private int _currentGroup = 0;
     private int _currentGroupSnapShot = 0;
-    
+
     private readonly List<Platform> _warningPlatforms = new();
-    
+
     public event Action<int, float> OnGroupDeactivated;
     public event Action OnRestart;
-    
+
     public void Warning(PlatformGroup group)
     {
         foreach (var p in _warningPlatforms) p.ResetWarning();
@@ -29,30 +29,30 @@ public class CustomShrinkStrategy : IShrinkStrategy
     }
 
     public async UniTask ExecuteNextShrink(
-        PlatformGroup                    group,
+        PlatformGroup group,
         IReadOnlyList<PenguinController> penguins,
-        float                            duration,
-        CancellationToken                token)
+        float duration,
+        CancellationToken token)
     {
         foreach (var p in _warningPlatforms) p.ResetWarning();
         _warningPlatforms.Clear();
 
         var platforms = group.GetByGroup(_currentGroup);
-        var tasks     = new UniTask[platforms.Count];
+        var tasks = new UniTask[platforms.Count];
 
         for (int i = 0; i < platforms.Count; i++)
             tasks[i] = platforms[i].DeactivateSink(duration, token);
 
         int deactivatedGroup = _currentGroup;
-        
+
         // Event Action
         OnGroupDeactivated?.Invoke(deactivatedGroup, duration);
-        
+
         await UniTask.WhenAll(tasks);
-        
+
         // Wait for objects to settle after falling
         await UniTask.Delay(1000, cancellationToken: token);
-        
+
         _currentGroup++;
     }
 
@@ -68,7 +68,7 @@ public class CustomShrinkStrategy : IShrinkStrategy
     {
         _currentGroup = _currentGroupSnapShot;
     }
-    
+
     public void Reset()
     {
         _currentGroup = 0;

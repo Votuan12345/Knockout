@@ -19,10 +19,7 @@ public class PortalManager : MonoBehaviour
             pair.OnRestoreFromSnapshot += RestoreFromSnapshot;
         }
     }
-
-    /// <summary>
-    /// Deactivate tất cả portal thuộc groupId bị xóa
-    /// </summary>
+    
     public async UniTask DeactivateGroup(int groupId, float duration, CancellationToken token)
     {
         var tasks = new List<UniTask>();
@@ -31,7 +28,6 @@ public class PortalManager : MonoBehaviour
         {
             if (pair.GroupId != groupId) continue;
             
-            // Chỉ deactivate cái còn active
             if (pair.PortalA.IsActive) tasks.Add(pair.PortalA.Deactivate(duration, token));
             if (pair.PortalB.IsActive) tasks.Add(pair.PortalB.Deactivate(duration, token));
         }
@@ -49,6 +45,17 @@ public class PortalManager : MonoBehaviour
                 pair.Restart();
             }
         }
+    }
+    
+    public List<Vector3> GetActivePortalPositions()
+    {
+        var result = new List<Vector3>();
+        foreach (var pair in portalPairs)
+        {
+            if (pair.PortalA.IsActive) result.Add(pair.PortalA.TelePoint);
+            if (pair.PortalB.IsActive) result.Add(pair.PortalB.TelePoint);
+        }
+        return result;
     }
     
     public void Restart()

@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: SpinjitzuEffect
   m_EditorClassIdentifier: 
   force: 15
+  spinDuration: 0.4

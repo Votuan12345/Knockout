@@ -13,7 +13,7 @@ public class SummoningChaosEffectSO : BoosterEffectSO
     [SerializeField] private float warningDuration = 1.5f; 
     [SerializeField] private float meteorFallSpeed = 15f; 
     [SerializeField] private float spawnHeight = 20f;
-    [SerializeField] private float groundCheckDist = 0.7f;
+    [SerializeField] private float groundCheckDist = 2f;
     [SerializeField] private LayerMask platformLayer;
 
     public override void Apply(BoosterContext context)

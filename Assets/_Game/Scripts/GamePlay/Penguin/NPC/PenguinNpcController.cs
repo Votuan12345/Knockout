@@ -28,10 +28,12 @@ namespace Game.Penguin
         private BotBehavior _behavior = BotBehavior.Random;
         private Vector3[]   _targetPositions;
         private Vector3 targetTutorial;
-
+        private Vector3 _portalTarget;
+        
         public void SetBehavior(BotBehavior behavior) => _behavior = behavior;
         public BotBehavior Behavior => _behavior;
-
+        public void SetPortalTarget(Vector3 target) => _portalTarget = target;
+        
         // =============================================
         // Public API
         // =============================================
@@ -86,6 +88,7 @@ namespace Game.Penguin
                 BotBehavior.Attack => ChooseAttackDirection(),
                 BotBehavior.Random => ChooseRandomDirection(),
                 BotBehavior.Tutorial => ChooseTutorialDirection(),
+                BotBehavior.Portal => ChoosePortalDirection(),
                 _                  => ChooseRandomDirection()
             };
 
@@ -94,7 +97,8 @@ namespace Game.Penguin
             {
                 BotBehavior.Attack => Random.Range(force.MinTier + 2, force.SoftMaxTier), // mạnh
                 BotBehavior.Hide   => Random.Range(force.MinTier + 1, force.MidTier + 1), // vừa
-                BotBehavior.Random => Random.Range(force.MinTier + 1, force.SoftMaxTier),    // bất kỳ
+                BotBehavior.Portal  => Random.Range(force.MinTier + 2, force.MidTier + 2), // vừa
+                BotBehavior.Random => Random.Range(force.MinTier + 1, force.SoftMaxTier),  // bất kỳ
                 BotBehavior.Tutorial => force.MinTier,
                 _                  => Random.Range(force.MinTier + 1, force.SoftMaxTier)
             };
@@ -137,6 +141,9 @@ namespace Game.Penguin
         private Vector3 ChooseTutorialDirection()
             => (targetTutorial - transform.position).normalized;
 
+        private Vector3 ChoosePortalDirection()
+            => (_portalTarget - transform.position).normalized;
+        
         public void ShowOutLine(bool showOutLine)
         {
             if(outlinable == null) return;

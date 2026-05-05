@@ -1328,13 +1328,29 @@ PrefabInstance:
     - target: {fileID: 1797686487982698299, guid: d7b821e5e20b79f4e93bb55dd1627070,
         type: 3}
       propertyPath: m_Name
-      value: Arrow Tween
+      value: Arrow Tween - p4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4335982764700070480, guid: d7b821e5e20b79f4e93bb55dd1627070,
+        type: 3}
+      propertyPath: targetX
+      value: -0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 4335982764700070480, guid: d7b821e5e20b79f4e93bb55dd1627070,
+        type: 3}
+      propertyPath: targetZ
+      value: -0.55
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d7b821e5e20b79f4e93bb55dd1627070, type: 3}
+--- !u!1 &1304968335665881137 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1797686487982698299, guid: d7b821e5e20b79f4e93bb55dd1627070,
+    type: 3}
+  m_PrefabInstance: {fileID: 787716104486457098}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2300691467309687359 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1514112365791096117, guid: d7b821e5e20b79f4e93bb55dd1627070,
@@ -1402,7 +1418,12 @@ PrefabInstance:
     - target: {fileID: 1797686487982698299, guid: d7b821e5e20b79f4e93bb55dd1627070,
         type: 3}
       propertyPath: m_Name
-      value: Arrow Tween
+      value: Arrow Tween - P1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4335982764700070480, guid: d7b821e5e20b79f4e93bb55dd1627070,
+        type: 3}
+      propertyPath: targetZ
+      value: -0.55
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1412,6 +1433,12 @@ PrefabInstance:
 --- !u!4 &535922164642411098 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1514112365791096117, guid: d7b821e5e20b79f4e93bb55dd1627070,
+    type: 3}
+  m_PrefabInstance: {fileID: 1327664079703498607}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &765160192772911188 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1797686487982698299, guid: d7b821e5e20b79f4e93bb55dd1627070,
     type: 3}
   m_PrefabInstance: {fileID: 1327664079703498607}
   m_PrefabAsset: {fileID: 0}
@@ -1476,7 +1503,12 @@ PrefabInstance:
     - target: {fileID: 1797686487982698299, guid: d7b821e5e20b79f4e93bb55dd1627070,
         type: 3}
       propertyPath: m_Name
-      value: Arrow Tween
+      value: Arrow Tween - p2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4335982764700070480, guid: d7b821e5e20b79f4e93bb55dd1627070,
+        type: 3}
+      propertyPath: targetX
+      value: -0.55
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1486,6 +1518,12 @@ PrefabInstance:
 --- !u!4 &489259945255647931 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1514112365791096117, guid: d7b821e5e20b79f4e93bb55dd1627070,
+    type: 3}
+  m_PrefabInstance: {fileID: 1425677900757800846}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &809429851536718005 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1797686487982698299, guid: d7b821e5e20b79f4e93bb55dd1627070,
     type: 3}
   m_PrefabInstance: {fileID: 1425677900757800846}
   m_PrefabAsset: {fileID: 0}
@@ -1600,6 +1638,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2919026467239518464, guid: 4d87aabfe8ebd8d4e858acf344e641e3,
         type: 3}
+      propertyPath: m_Name
+      value: P3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2919026467239518464, guid: 4d87aabfe8ebd8d4e858acf344e641e3,
+        type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -1667,6 +1710,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalPosition.z
       value: 2.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 5822696297727331564, guid: 4d87aabfe8ebd8d4e858acf344e641e3,
+        type: 3}
+      propertyPath: m_Name
+      value: P4
       objectReference: {fileID: 0}
     - target: {fileID: 5822696297727331564, guid: 4d87aabfe8ebd8d4e858acf344e641e3,
         type: 3}
@@ -1969,6 +2017,7 @@ MonoBehaviour:
   teleportDelay: 0.3
   cooldown: 0.25
   telePoint: {fileID: 8504959385279975853}
+  arrowTutorial: {fileID: 765160192772911188}
   animator: {fileID: 0}
 --- !u!136 &4602583796424447730
 CapsuleCollider:
@@ -2014,6 +2063,7 @@ MonoBehaviour:
   teleportDelay: 0.3
   cooldown: 0.25
   telePoint: {fileID: 2161678564399355900}
+  arrowTutorial: {fileID: 8689263099870949192}
   animator: {fileID: 0}
 --- !u!136 &1500851566400885569
 CapsuleCollider:
@@ -2111,6 +2161,7 @@ MonoBehaviour:
   teleportDelay: 0.3
   cooldown: 0.25
   telePoint: {fileID: 2681366117689951622}
+  arrowTutorial: {fileID: 1304968335665881137}
   animator: {fileID: 0}
 --- !u!136 &426849275452575768
 CapsuleCollider:
@@ -2202,6 +2253,7 @@ MonoBehaviour:
   teleportDelay: 0.3
   cooldown: 0.25
   telePoint: {fileID: 7833577178568105490}
+  arrowTutorial: {fileID: 809429851536718005}
   animator: {fileID: 0}
 --- !u!136 &3177971025899160900
 CapsuleCollider:
@@ -2569,7 +2621,7 @@ PrefabInstance:
     - target: {fileID: 1514112365791096117, guid: d7b821e5e20b79f4e93bb55dd1627070,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.344
+      value: 6.894
       objectReference: {fileID: 0}
     - target: {fileID: 1514112365791096117, guid: d7b821e5e20b79f4e93bb55dd1627070,
         type: 3}
@@ -2609,7 +2661,7 @@ PrefabInstance:
     - target: {fileID: 1797686487982698299, guid: d7b821e5e20b79f4e93bb55dd1627070,
         type: 3}
       propertyPath: m_Name
-      value: Arrow Tween
+      value: Arrow Tween - p3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2619,6 +2671,12 @@ PrefabInstance:
 --- !u!4 &8459987413585685830 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1514112365791096117, guid: d7b821e5e20b79f4e93bb55dd1627070,
+    type: 3}
+  m_PrefabInstance: {fileID: 6945919064230183027}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8689263099870949192 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1797686487982698299, guid: d7b821e5e20b79f4e93bb55dd1627070,
     type: 3}
   m_PrefabInstance: {fileID: 6945919064230183027}
   m_PrefabAsset: {fileID: 0}

@@ -20,7 +20,7 @@ MonoBehaviour:
     on the arena.'
   icon: {fileID: 21300000, guid: f63c87c5db5bcb54f96ac3ff22270425, type: 3}
   iconWin: {fileID: 21300000, guid: e92649df31cbd9c41ac565da23518677, type: 3}
-  price: 25
+  price: 35
   turnCount: 1
   effect: {fileID: 11400000, guid: 4920e7983364bdd44a7ca825a2da6289, type: 2}
   unlockAfterWins: 18
