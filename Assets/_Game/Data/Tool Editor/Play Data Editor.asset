@@ -16,7 +16,7 @@ MonoBehaviour:
     isSoundOn: 1
     isMusicOn: 1
     isVibrateOn: 1
-    money: 2112827392
+    money: 30
     isTutorialBasicDone: 1
     isTutorialPowerUpDone: 1
     equippedOutfitId: 
@@ -24,4 +24,4 @@ MonoBehaviour:
     equippedArrowSkinId: 
     boosterData:
       unlockedIds: []
-      totalWins: 100
+      totalWins: 0
